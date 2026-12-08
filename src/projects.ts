@@ -725,7 +725,7 @@ export const projects: ProjectDetail[] = [
   },
   {
     slug: "content-cards",
-    brand: { name: "Magnific" },
+    brand: { name: "Magnific", icon: "/magnific-icon.png" },
     num: "04",
     title: "In-product Notifications: multi-channel strategy",
     company: "In-product · Notifications",
@@ -761,7 +761,7 @@ export const projects: ProjectDetail[] = [
   // the write-up already exists and paraphrasing it here would only let the two drift.
   {
     slug: "bark",
-    brand: { name: "Bark" },
+    brand: { name: "Bark", icon: "/bark-icon.png" },
     num: "05",
     title: "Marketplace onboarding review, and the AI workflow behind it",
     company: "Marketplace · Lifecycle × AI",
