@@ -9,6 +9,8 @@ import styles from "./App.module.css";
 import { projects, type ProjectDetail } from "./projects";
 import { spotlight } from "./spotlight";
 import { captureEvent } from "./posthog";
+import { PhaseRow } from "./ChannelMockups";
+import { GlassButton } from "./components/liquid-glass/glass-button";
 
 const DOC_TITLE = "Mario Calvo — CRM & Lifecycle Marketing Consultant";
 
@@ -95,16 +97,20 @@ export default function App() {
           <a href="/resources">Resources</a>
         </div>
         <div className={styles.navSocials}>
-          <a
-            href="https://www.linkedin.com/in/mariocalvocastillo/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn <span className={styles.tinyArrow}>↗</span>
-          </a>
-          <a href="mailto:mariocalvocst@gmail.com" data-analytics-name="Contactar por email - Hero">
-            Email <span className={styles.tinyArrow}>↗</span>
-          </a>
+          <GlassButton asChild size="sm">
+            <a
+              href="https://www.linkedin.com/in/mariocalvocastillo/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <span className={styles.tinyArrow}>↗</span>
+            </a>
+          </GlassButton>
+          <GlassButton asChild size="sm">
+            <a href="mailto:mariocalvocst@gmail.com" data-analytics-name="Contactar por email - Hero">
+              Email <span className={styles.tinyArrow}>↗</span>
+            </a>
+          </GlassButton>
         </div>
         <button
           type="button"
@@ -168,6 +174,16 @@ export default function App() {
                   <em>automation.</em>
                 </span>
               </h1>
+              <div className={styles.heroCtas}>
+                <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
+                  <a href="#work">See the work</a>
+                </GlassButton>
+                <GlassButton asChild size="lg">
+                  <a href="mailto:mariocalvocst@gmail.com" data-analytics-name="Contactar por email - Hero CTA">
+                    Get in touch
+                  </a>
+                </GlassButton>
+              </div>
               <p className={styles.heroSub}>
                 CRM &amp; Lifecycle Consultant. Based in Spain.
                 <span className={styles.heroSubMuted}>
@@ -395,6 +411,13 @@ function LifecycleProjectCard({ project }: { project: ProjectDetail }) {
             <h4 className={styles.lifeScrollTitle}>{phase.title}</h4>
             <p className={styles.lifeScrollDesc}>{phase.desc}</p>
           </div>
+
+          <PhaseRow
+            key={`row-${currentIdx}`}
+            phase={phase}
+            brand={project.brand}
+            className={styles.lifeScrollRow}
+          />
 
           <div className={styles.lifeScrollTimeline}>
             <div className={styles.lifeScrollTrack}>

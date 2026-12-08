@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import styles from "./AppProject.module.css";
 import { spotlight } from "./spotlight";
 import { getProjectBySlug, getNeighbours } from "./projects";
+import ChannelMockups from "./ChannelMockups";
 
 export default function AppProject({ slug }: { slug: string }) {
   const project = getProjectBySlug(slug);
@@ -91,20 +92,23 @@ export default function AppProject({ slug }: { slug: string }) {
           </ul>
         </section>
 
-        {/* ============ GALLERY ============ */}
+        {/* ============ CHANNELS ============ */}
+        {project.phases?.some((p) => p.artifacts?.length) && (
+          <section className={styles.gallery}>
+            <p className={styles.sectionLabel}>Channels, phase by phase</p>
+            <ChannelMockups phases={project.phases} brand={project.brand} />
+          </section>
+        )}
+
+        {/* ============ REAL SENDS ============ */}
         {project.galleryKind === "none" ? null : project.galleryKind === "transactional" && project.transactionalEmails ? (
           <section className={styles.gallery}>
             <p className={styles.sectionLabel}>Transactional emails</p>
             <TransactionalEmails emails={project.transactionalEmails} />
           </section>
-        ) : project.phases ? (
+        ) : project.gallery.length > 0 ? (
           <section className={styles.gallery}>
-            <p className={styles.sectionLabel}>Channel mockups</p>
-            <ChannelMockups emailImg={project.gallery[0]?.src ?? project.thumb} />
-          </section>
-        ) : (
-          <section className={styles.gallery}>
-            <p className={styles.sectionLabel}>Gallery</p>
+            <p className={styles.sectionLabel}>{project.phases ? "Real sends" : "Gallery"}</p>
             <div className={styles.galleryGrid}>
               {project.gallery.map((g, i) => (
                 <figure
@@ -117,7 +121,7 @@ export default function AppProject({ slug }: { slug: string }) {
               ))}
             </div>
           </section>
-        )}
+        ) : null}
 
         {/* ============ PREV / NEXT ============ */}
         <nav className={styles.pager} aria-label="Project navigation">
@@ -147,88 +151,6 @@ export default function AppProject({ slug }: { slug: string }) {
           <span className={styles.footerCopy}>© {new Date().getFullYear()} Mario Calvo</span>
         </footer>
       </main>
-    </div>
-  );
-}
-
-/* ============ Channel mockups (email + push + whatsapp) ============ */
-function ChannelMockups({ emailImg }: { emailImg: string }) {
-  return (
-    <div className={styles.mockups}>
-      {/* Email — uses a real event email image inside browser-style chrome */}
-      <article className={`${styles.mockup} ${styles.mockupEmail} spotlight`} {...spotlight}>
-        <div className={styles.mockupEmailChrome}>
-          <span
-            className={styles.mockupChromeDot}
-            style={{ background: "#ff5f57" }}
-          />
-          <span
-            className={styles.mockupChromeDot}
-            style={{ background: "#febc2e" }}
-          />
-          <span
-            className={styles.mockupChromeDot}
-            style={{ background: "#28c840" }}
-          />
-          <span className={styles.mockupChromeMeta}>
-            <img
-              src="/fever-logo.png"
-              alt="Fever"
-              className={styles.mockupChromeLogo}
-            />
-            <span className={styles.mockupChromeSep}>·</span>
-            Tickets are live
-          </span>
-        </div>
-        <img
-          src={emailImg}
-          alt="Email mockup"
-          className={styles.mockupEmailImg}
-          loading="lazy"
-        />
-        <span className={styles.mockupChannelTag}>Email</span>
-      </article>
-
-      {/* Push — iOS-style notification card on a dark glass surface */}
-      <article className={`${styles.mockup} ${styles.mockupPush} spotlight`} {...spotlight}>
-        <div className={styles.mockupPushTop}>
-          <span className={styles.mockupPushIcon}>
-            <img src="/fever-icon.png" alt="" />
-          </span>
-          <span className={styles.mockupPushApp}>FEVER</span>
-          <span className={styles.mockupPushTime}>now</span>
-        </div>
-        <p className={styles.mockupPushTitle}>Tickets just dropped 🎟</p>
-        <p className={styles.mockupPushBody}>
-          Your waitlist link is open for the next 60 minutes. Pick your night
-          before the rest.
-        </p>
-        <span className={styles.mockupChannelTag}>Push</span>
-      </article>
-
-      {/* WhatsApp — green-themed message bubble in a chat client frame */}
-      <article className={`${styles.mockup} ${styles.mockupWa} spotlight`} {...spotlight}>
-        <div className={styles.mockupWaHeader}>
-          <span className={styles.mockupWaAvatar}>
-            <img src="/fever-icon.png" alt="" />
-          </span>
-          <div className={styles.mockupWaHeaderText}>
-            <span className={styles.mockupWaName}>Fever</span>
-            <span className={styles.mockupWaStatus}>online</span>
-          </div>
-        </div>
-        <div className={styles.mockupWaBody}>
-          <div className={styles.mockupWaBubble}>
-            <p>Hey 👋</p>
-            <p>
-              Tickets for <strong>Candlelight in Madrid</strong> just went live.
-              Want me to send the link?
-            </p>
-            <span className={styles.mockupWaTime}>14:23 ✓✓</span>
-          </div>
-        </div>
-        <span className={styles.mockupChannelTag}>WhatsApp</span>
-      </article>
     </div>
   );
 }

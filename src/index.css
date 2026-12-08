@@ -1,3 +1,11 @@
+/* Tailwind for the Liquid Glass components only: theme + utilities, no preflight, so the
+   reset never touches the site's own CSS-module styles. The site is always dark, so the
+   `dark:` variant follows the `dark` class on <html> rather than the OS setting. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@custom-variant dark (&:where(.dark, .dark *));
+
 *,
 *::before,
 *::after {

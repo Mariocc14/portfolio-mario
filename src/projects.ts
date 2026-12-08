@@ -1,7 +1,7 @@
 // Project data for /v2 — used by both the list page and project detail pages.
 
 export type PhaseArtifact = {
-  channel: "email" | "push" | "whatsapp" | "in-app";
+  channel: "email" | "push" | "whatsapp" | "in-app" | "sms";
   title: string;
   body: string;
   meta?: string;
@@ -33,6 +33,9 @@ export type ProjectDetail = {
   outcome: string[];
   thumb: string;
   thumbDark?: boolean;
+  // Who the channel mockups are sent from. Icon is optional: without one the mockup shows
+  // the name's initial.
+  brand?: { name: string; icon?: string };
   gallery: { src: string; alt: string; dark?: boolean }[];
   // Optional custom visual instead of the mockup row
   visualKind?: "lifecycle";
@@ -229,6 +232,22 @@ const tourismPhases: Phase[] = [
       label: "Discover",
       text: "Plan your weekend in Madrid — dates, neighborhoods, must-sees.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Weekend ideas",
+        title: "Plan your weekend in Madrid",
+        body: "Dates, neighbourhoods and the must-sees, picked for the days you're looking at.",
+        cta: "Start planning",
+      },
+      {
+        channel: "in-app",
+        meta: "In-app · For your trip",
+        title: "Your Madrid shortlist",
+        body: "Saved 3 experiences? Here are the dates that fit your trip.",
+        cta: "See dates",
+      },
+    ],
   },
   {
     num: "02",
@@ -240,6 +259,15 @@ const tourismPhases: Phase[] = [
       label: "Confirmation",
       text: "Your Madrid trip is booked. Want to add Candlelight while you're here?",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Booking confirmed",
+        title: "Your Madrid trip is booked",
+        body: "Everything for your stay in one place. Want to add Candlelight while you're here?",
+        cta: "Add an experience",
+      },
+    ],
   },
   {
     num: "03",
@@ -251,6 +279,21 @@ const tourismPhases: Phase[] = [
       label: "Almost there",
       text: "Madrid in 24h. We've handpicked tonight's experiences for you.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Before you go",
+        title: "Madrid in 24h",
+        body: "Getting there, where to stay close to your plans, and tonight's handpicked experiences.",
+        cta: "See tonight's picks",
+      },
+      {
+        channel: "push",
+        meta: "Fever · 1h ago",
+        title: "Almost there",
+        body: "Madrid in 24h. We've handpicked tonight's experiences for you.",
+      },
+    ],
   },
   {
     num: "04",
@@ -262,6 +305,21 @@ const tourismPhases: Phase[] = [
       label: "Tonight",
       text: "Your Candlelight experience starts at 19:30. Doors at 19:00.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Tonight",
+        title: "Your ticket for tonight",
+        body: "Candlelight starts at 19:30, doors at 19:00. Your QR is ready in the app.",
+        cta: "Open ticket",
+      },
+      {
+        channel: "push",
+        meta: "Fever · now",
+        title: "Doors open in 30 minutes",
+        body: "Your Candlelight experience starts at 19:30. Your QR is one tap away.",
+      },
+    ],
   },
   {
     num: "05",
@@ -273,6 +331,15 @@ const tourismPhases: Phase[] = [
       label: "While you're here",
       text: "You've got 2 nights left. 3 experiences open in your area.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · While you're here",
+        title: "2 nights left in Madrid",
+        body: "Three experiences open near you this week, with seats left for tomorrow.",
+        cta: "Make the most of it",
+      },
+    ],
   },
   {
     num: "06",
@@ -284,6 +351,21 @@ const tourismPhases: Phase[] = [
       label: "Plan your next",
       text: "Your saved cities just dropped 12 new experiences. Time to pack again?",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Your saved cities",
+        title: "Time to pack again?",
+        body: "Your saved cities just dropped 12 new experiences.",
+        cta: "Plan your next trip",
+      },
+      {
+        channel: "push",
+        meta: "Fever · 2d ago",
+        title: "12 new experiences in your saved cities",
+        body: "Lisbon and Paris just added new dates. Take a look.",
+      },
+    ],
   },
 ];
 
@@ -298,6 +380,15 @@ const transactionalPhases: Phase[] = [
       label: "Reminder",
       text: "Your next great experience awaits — Broadway Sings Taylor Swift.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Still thinking?",
+        title: "Your next great experience awaits",
+        body: "Broadway Sings Taylor Swift, same city, same seats you picked. Finish in two taps.",
+        cta: "Complete booking",
+      },
+    ],
   },
   {
     num: "02",
@@ -309,6 +400,15 @@ const transactionalPhases: Phase[] = [
       label: "Confirmation",
       text: "Your tickets for Candlelight: Tributo ai Queen are ready.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Tickets confirmed",
+        title: "Your tickets are ready",
+        body: "Candlelight: Tributo ai Queen. Add them to your wallet, transfer one to a friend or bring someone along.",
+        cta: "Add to Wallet",
+      },
+    ],
   },
   {
     num: "03",
@@ -320,6 +420,21 @@ const transactionalPhases: Phase[] = [
       label: "Tomorrow",
       text: "It's coming soon — Van Gogh: The Immersive Experience tomorrow at 5:00 PM.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · Tomorrow",
+        title: "It's coming soon",
+        body: "Van Gogh: The Immersive Experience, tomorrow at 5:00 PM. Your QR, the address and how to get in.",
+        cta: "View ticket",
+      },
+      {
+        channel: "push",
+        meta: "Fever · now",
+        title: "Tomorrow at 5:00 PM",
+        body: "Van Gogh: The Immersive Experience. Your QR ticket is ready.",
+      },
+    ],
   },
   {
     num: "04",
@@ -331,6 +446,15 @@ const transactionalPhases: Phase[] = [
       label: "Rate",
       text: "How was Candlelight: A Tribute to Coldplay? Tap to rate.",
     },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Fever · How was it?",
+        title: "Rate your experience",
+        body: "How was Candlelight: A Tribute to Coldplay? Tap a star, share a photo and see what to book next.",
+        cta: "Rate it",
+      },
+    ],
   },
 ];
 
@@ -346,6 +470,15 @@ const barkPhases: Phase[] = [
       "Day 0. Confirm the account and say what happens next — and nothing more, because at this point there is genuinely nothing to show yet.",
     channels: ["Email"],
     sample: { label: "Welcome", text: "You're in. Next: finish your profile so customers can find you." },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Bark · Welcome",
+        title: "You're in",
+        body: "Next: finish your profile so customers can find you. That's the only thing to do today.",
+        cta: "Finish profile",
+      },
+    ],
   },
   {
     num: "02",
@@ -354,6 +487,21 @@ const barkPhases: Phase[] = [
       "Day 1. The first real milestone: the Pro stops being invisible and becomes findable. This is the moment Bark starts existing for them.",
     channels: ["Email", "Push"],
     sample: { label: "Now visible", text: "You're live in search. Here's how customers see you." },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Bark · Now visible",
+        title: "You're live in search",
+        body: "Customers in your area can find you from today. Here's how your profile looks to them.",
+        cta: "See your profile",
+      },
+      {
+        channel: "push",
+        meta: "Bark · now",
+        title: "You're live in search",
+        body: "Here's how customers see you.",
+      },
+    ],
   },
   {
     num: "03",
@@ -362,6 +510,14 @@ const barkPhases: Phase[] = [
       "The first objective proof that demand is real — and today this signal exists but is never used. It turns a promise into something the Pro can check.",
     channels: ["Push"],
     sample: { label: "Profile view", text: "Someone just viewed your profile. See who's looking." },
+    artifacts: [
+      {
+        channel: "push",
+        meta: "Bark · 2m ago",
+        title: "Someone just viewed your profile",
+        body: "See who's looking and what they searched for.",
+      },
+    ],
   },
   {
     num: "04",
@@ -370,6 +526,20 @@ const barkPhases: Phase[] = [
       "The value moment: the product keeps its promise for the first time. It reaches the Pro by push and SMS in minutes, with the job inside — not by email a day later.",
     channels: ["Push", "SMS"],
     sample: { label: "New enquiry", text: "New job in your area. Reply now — first to answer usually wins." },
+    artifacts: [
+      {
+        channel: "push",
+        meta: "Bark · now",
+        title: "New job in your area",
+        body: "Reply now: the first to answer usually wins.",
+      },
+      {
+        channel: "sms",
+        meta: "Bark · SMS",
+        title: "New enquiry",
+        body: "New job in your area. Reply now, the first to answer usually wins. Open: [LINK]",
+      },
+    ],
   },
   {
     num: "05",
@@ -378,6 +548,21 @@ const barkPhases: Phase[] = [
       "The same ask the current flow makes on day 1, moved to after the Pro has seen real demand in their own data. The evidence goes first.",
     channels: ["Email", "Push"],
     sample: { label: "Start trial", text: "You've had 3 enquiries. Start your 7-day trial and keep them coming." },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Bark · Your first week",
+        title: "You've had 3 enquiries",
+        body: "Start your 7-day trial and keep them coming.",
+        cta: "Start trial",
+      },
+      {
+        channel: "push",
+        meta: "Bark · 1h ago",
+        title: "3 enquiries so far",
+        body: "Start your 7-day trial and keep them coming.",
+      },
+    ],
   },
   {
     num: "06",
@@ -386,12 +571,28 @@ const barkPhases: Phase[] = [
       "Day 5 justifies the price with the Pro's own numbers. Day 6 says what will be charged and what it includes, with cancel as a visible action — which is what keeps chargebacks down.",
     channels: ["Email", "Push"],
     sample: { label: "Your week", text: "12 people found you this week. Your plan starts tomorrow." },
+    artifacts: [
+      {
+        channel: "email",
+        meta: "Bark · Your week",
+        title: "12 people found you this week",
+        body: "Your plan starts tomorrow. Here's what it includes, what you'll be charged and how to cancel.",
+        cta: "Review your plan",
+      },
+      {
+        channel: "push",
+        meta: "Bark · now",
+        title: "Your plan starts tomorrow",
+        body: "12 people found you this week. Review what's included.",
+      },
+    ],
   },
 ];
 
 export const projects: ProjectDetail[] = [
   {
     slug: "event-lifecycle-automation",
+    brand: { name: "Fever", icon: "/fever-icon.png" },
     num: "01",
     title: "Event Lifecycle: design, build & automation at scale",
     company: "Lifecycle Design · SFMC",
@@ -430,6 +631,7 @@ export const projects: ProjectDetail[] = [
   },
   {
     slug: "transactional-comms-redesign",
+    brand: { name: "Fever", icon: "/fever-icon.png" },
     num: "02",
     title: "Transactional Comms: design, build & Product Integration",
     company: "Transactional · Product × CRM",
@@ -489,6 +691,7 @@ export const projects: ProjectDetail[] = [
   },
   {
     slug: "tourism-lifecycle",
+    brand: { name: "Fever", icon: "/fever-icon.png" },
     num: "03",
     title: "New Business Vertical (Tourism): Lifecycle design & build",
     company: "Fever",
@@ -522,6 +725,7 @@ export const projects: ProjectDetail[] = [
   },
   {
     slug: "content-cards",
+    brand: { name: "Magnific" },
     num: "04",
     title: "In-product Notifications: multi-channel strategy",
     company: "In-product · Notifications",
@@ -557,6 +761,7 @@ export const projects: ProjectDetail[] = [
   // the write-up already exists and paraphrasing it here would only let the two drift.
   {
     slug: "bark",
+    brand: { name: "Bark" },
     num: "05",
     title: "Marketplace onboarding review, and the AI workflow behind it",
     company: "Marketplace · Lifecycle × AI",
