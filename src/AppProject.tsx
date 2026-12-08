@@ -4,6 +4,7 @@ import { spotlight } from "./spotlight";
 import { getProjectBySlug, getNeighbours } from "./projects";
 import ChannelMockups from "./ChannelMockups";
 import PhoneCarousel from "./PhoneCarousel";
+import PanelSwitcher from "./PanelSwitcher";
 
 export default function AppProject({ slug }: { slug: string }) {
   const project = getProjectBySlug(slug);
@@ -107,27 +108,10 @@ export default function AppProject({ slug }: { slug: string }) {
             <p className={styles.sectionLabel}>Transactional emails</p>
             <TransactionalEmails emails={project.transactionalEmails} />
           </section>
-        ) : project.galleryKind === "panel" && project.gallery[0] ? (
+        ) : project.galleryKind === "panel" && project.panelViews?.length ? (
           <section className={styles.gallery}>
-            <p className={styles.sectionLabel}>Gallery</p>
-            <div className={styles.panelLayout}>
-              <figure className={`${styles.panelFeed} spotlight`} {...spotlight}>
-                <img src={project.gallery[0].src} alt={project.gallery[0].alt} loading="lazy" />
-                <figcaption>The feed</figcaption>
-              </figure>
-              {project.panelCards && project.panelCards.length > 0 && (
-                <div className={styles.panelCardsWrap}>
-                  <p className={styles.panelCardsLabel}>Cards from it, one per launch</p>
-                  <div className={styles.panelCards}>
-                    {project.panelCards.map((c) => (
-                      <figure key={c.src} className={`${styles.panelCard} spotlight`} {...spotlight}>
-                        <img src={c.src} alt={c.alt} loading="lazy" />
-                      </figure>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            <p className={styles.sectionLabel}>In the product</p>
+            <PanelSwitcher views={project.panelViews} />
           </section>
         ) : project.gallery.length > 0 ? (
           <section className={styles.gallery}>

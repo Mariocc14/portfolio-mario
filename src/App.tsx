@@ -16,8 +16,9 @@ const DOC_TITLE = "Mario Calvo — CRM & Lifecycle Marketing Consultant";
 
 const HEADLINE_WORDS = ["I", "build", "systems,", "journeys", "&"];
 
-/* Reveals any element carrying the `reveal` class as it scrolls into view. */
-function useScrollReveal() {
+/* Reveals any element carrying the `reveal` class as it scrolls into view. Runs again when
+   `key` changes, so elements mounted later (the work list behind its button) are picked up. */
+function useScrollReveal(key: unknown) {
   useEffect(() => {
     const els = Array.from(
       document.querySelectorAll<HTMLElement>(`.${styles.reveal}`)
@@ -62,7 +63,7 @@ function useScrollReveal() {
       window.clearTimeout(failsafe);
       io.disconnect();
     };
-  }, []);
+  }, [key]);
 }
 
 export default function App() {
@@ -81,7 +82,35 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  useScrollReveal();
+  // The work list stays behind a button until asked for: the home reads hero, about, then
+  // one clear way into the case studies. A link to #work opens it too.
+  const [workOpen, setWorkOpen] = useState(false);
+  const openWork = useCallback((e?: ReactMouseEvent) => {
+    e?.preventDefault();
+    setWorkOpen(true);
+    captureEvent("work_opened");
+    requestAnimationFrame(() => {
+      document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.location.hash !== "#work") history.replaceState(null, "", "#work");
+    });
+  }, []);
+
+  useEffect(() => {
+    const fromHash = () => {
+      if (window.location.hash !== "#work") return;
+      setWorkOpen(true);
+      // The section only exists once open, so the browser's own jump to #work missed it.
+      requestAnimationFrame(() => document.getElementById("work")?.scrollIntoView({ block: "start" }));
+    };
+    const raf = requestAnimationFrame(fromHash);
+    window.addEventListener("hashchange", fromHash);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", fromHash);
+    };
+  }, []);
+
+  useScrollReveal(workOpen);
 
   return (
     <div className={styles.page}>
@@ -176,7 +205,7 @@ export default function App() {
               </h1>
               <div className={styles.heroCtas}>
                 <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
-                  <a href="#work">See the work</a>
+                  <a href="#work" onClick={openWork}>See the work</a>
                 </GlassButton>
                 <GlassButton asChild size="lg">
                   <a href="mailto:mariocalvocst@gmail.com" data-analytics-name="Contactar por email - Hero CTA">
@@ -227,11 +256,31 @@ export default function App() {
         </section>
 
         {/* ============ WORK ============ */}
-        <section id="work" className={styles.work}>
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </section>
+        {workOpen ? (
+          <section id="work" className={styles.work}>
+            {projects.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </section>
+        ) : (
+          <section className={styles.workGate} aria-labelledby="work-gate-title">
+            <p className={styles.aboutLabel}>Selected work</p>
+            <h2 id="work-gate-title" className={styles.workGateTitle}>
+              {projects.length} case studies from Fever, Magnific and Bark.
+            </h2>
+            <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
+              <a href="#work" onClick={openWork}>See the work</a>
+            </GlassButton>
+            {/* Crawlers and no-JS readers still get a way into every case study. */}
+            <noscript>
+              <ul>
+                {projects.map((p) => (
+                  <li key={p.slug}><a href={`/${p.slug}`}>{p.title}</a></li>
+                ))}
+              </ul>
+            </noscript>
+          </section>
+        )}
 
         {/* ============ FOOTER ============ */}
         <footer id="info" className={styles.footer}>

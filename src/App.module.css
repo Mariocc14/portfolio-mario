@@ -1408,3 +1408,24 @@
   .heroBody { padding-top: 2.5rem; padding-bottom: 3.5rem; }
   .heroSub { position: static; text-align: left; max-width: 34rem; margin-top: 1.75rem; }
 }
+
+/* ============ Work gate: one way into the case studies ============ */
+.workGate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 5rem 1.5rem 6rem;
+}
+.workGate .aboutLabel { margin: 0; }
+.workGate a { text-decoration: none; font-weight: 500; }
+.workGateTitle {
+  margin: 0 0 0.75rem;
+  max-width: 30rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
