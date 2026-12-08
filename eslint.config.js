@@ -6,7 +6,9 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // The Liquid Glass components are copied verbatim from the library's registry and must
+  // stay untouched, so they are not linted against this project's rules.
+  globalIgnores(['dist', 'src/components/liquid-glass']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
