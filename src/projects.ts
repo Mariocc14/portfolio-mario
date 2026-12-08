@@ -44,7 +44,10 @@ export type ProjectDetail = {
   // lifecycle cards don't set it and render exactly as before.
   flowLabel?: string;
   // For the detail page: transactional case shows 4 email mockups
-  galleryKind?: "channels" | "transactional" | "none";
+  galleryKind?: "channels" | "transactional" | "panel" | "none";
+  // "panel": the first gallery image is a tall feed shown whole, at its own width, and these
+  // are the single cards from it, in a grid beside it.
+  panelCards?: { src: string; alt: string }[];
   transactionalEmails?: { src: string; label: string; subject: string }[];
 };
 
@@ -752,8 +755,19 @@ export const projects: ProjectDetail[] = [
     ],
     thumb: "/magnific/notifications-panel.png",
     thumbDark: true,
+    galleryKind: "panel",
     gallery: [
       { src: "/magnific/notifications-panel.png", alt: "Magnific notification panel — full feed", dark: true },
+    ],
+    panelCards: [
+      { src: "/magnific/freepik-magnific.png", alt: "Content card: Freepik is now Magnific" },
+      { src: "/magnific/gpt-2.png", alt: "Content card: GPT 2" },
+      { src: "/magnific/kling-3-4k.png", alt: "Content card: Kling 3.0 in 4K" },
+      { src: "/magnific/seedance-1080p.png", alt: "Content card: Seedance 2.0 in 1080p, live now" },
+      { src: "/magnific/pixverse-v6.png", alt: "Content card: PixVerse V6, sharper, longer, louder videos" },
+      { src: "/magnific/wan-2-7.png", alt: "Content card: Wan 2.7, image-guided video generation" },
+      { src: "/magnific/multi-reference.png", alt: "Content card: AI video with multi-reference control" },
+      { src: "/magnific/chronicles-bone.png", alt: "Content card: The Chronicles of Bone" },
     ],
   },
   // Served as a static page, not through the SPA. /bark is an exception in vercel.json,
