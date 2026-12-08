@@ -6,7 +6,14 @@ export type PhaseArtifact = {
   body: string;
   meta?: string;
   cta?: string;
+  // Fever sent many messages as the event's own brand (Candlelight, Van Gogh...), with its
+  // logo and sender name. Unset, the message comes from the project's brand.
+  sender?: Sender;
 };
+
+export type Sender = { name: string; icon?: string };
+export const CANDLELIGHT: Sender = { name: "Candlelight" };
+export const VAN_GOGH: Sender = { name: "Van Gogh Experience" };
 
 export type Phase = {
   num: string;
@@ -134,6 +141,7 @@ const lifecyclePhases: Phase[] = [
         meta: "Fever · WhatsApp",
         title: "Hey 👋",
         body: "Tickets for Candlelight in Madrid just went live. Want me to send you the link?",
+        sender: CANDLELIGHT,
       },
     ],
   },
@@ -314,6 +322,7 @@ const tourismPhases: Phase[] = [
         meta: "Fever · Tonight",
         title: "Your ticket for tonight",
         body: "Candlelight starts at 19:30, doors at 19:00. Your QR is ready in the app.",
+        sender: CANDLELIGHT,
         cta: "Open ticket",
       },
       {
@@ -321,6 +330,7 @@ const tourismPhases: Phase[] = [
         meta: "Fever · now",
         title: "Doors open in 30 minutes",
         body: "Your Candlelight experience starts at 19:30. Your QR is one tap away.",
+        sender: CANDLELIGHT,
       },
     ],
   },
@@ -409,6 +419,7 @@ const transactionalPhases: Phase[] = [
         meta: "Fever · Tickets confirmed",
         title: "Your tickets are ready",
         body: "Candlelight: Tributo ai Queen. Add them to your wallet, transfer one to a friend or bring someone along.",
+        sender: CANDLELIGHT,
         cta: "Add to Wallet",
       },
     ],
@@ -429,6 +440,7 @@ const transactionalPhases: Phase[] = [
         meta: "Fever · Tomorrow",
         title: "It's coming soon",
         body: "Van Gogh: The Immersive Experience, tomorrow at 5:00 PM. Your QR, the address and how to get in.",
+        sender: VAN_GOGH,
         cta: "View ticket",
       },
       {
@@ -436,6 +448,7 @@ const transactionalPhases: Phase[] = [
         meta: "Fever · now",
         title: "Tomorrow at 5:00 PM",
         body: "Van Gogh: The Immersive Experience. Your QR ticket is ready.",
+        sender: VAN_GOGH,
       },
     ],
   },
@@ -455,6 +468,7 @@ const transactionalPhases: Phase[] = [
         meta: "Fever · How was it?",
         title: "Rate your experience",
         body: "How was Candlelight: A Tribute to Coldplay? Tap a star, share a photo and see what to book next.",
+        sender: CANDLELIGHT,
         cta: "Rate it",
       },
     ],

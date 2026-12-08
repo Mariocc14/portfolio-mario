@@ -71,7 +71,9 @@ function contextOf(meta?: string) {
   return parts.length > 1 ? parts.slice(1).join(" · ") : meta;
 }
 
-function Mockup({ artifact: a, brand }: { artifact: PhaseArtifact; brand: Brand }) {
+function Mockup({ artifact: a, brand: projectBrand }: { artifact: PhaseArtifact; brand: Brand }) {
+  // The event's own sender when the message was branded as it, otherwise the project's.
+  const brand = a.sender ?? projectBrand;
   const tag = <span className={styles.tag}>{CHANNEL_LABEL[a.channel]}</span>;
   const context = contextOf(a.meta);
 
