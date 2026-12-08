@@ -187,11 +187,42 @@ export default function App() {
               <p className={styles.heroSub}>
                 CRM &amp; Lifecycle Consultant. Based in Spain.
                 <span className={styles.heroSubMuted}>
-                  Currently working at Magnific. Formerly at Fever and Freepik.
+                  Currently working at The Knot Worldwide. Formerly at Magnific, Fever and Freepik.
                 </span>
               </p>
               <span className={styles.heroScroll} aria-hidden="true">↓</span>
             </div>
+          </div>
+        </section>
+
+        {/* ============ ABOUT ============ */}
+        <section className={styles.about} aria-labelledby="about-title">
+          <figure className={styles.aboutPhoto}>
+            <img src="/mario-portrait.jpg" alt="Mario Calvo" width={1200} height={1200} loading="lazy" />
+            <figcaption className={styles.aboutPhotoTag}>
+              <span className={styles.aboutDot} aria-hidden="true" />
+              Based in Spain
+            </figcaption>
+          </figure>
+          <div className={styles.aboutText}>
+            <p className={styles.aboutLabel}>About</p>
+            <h2 id="about-title" className={styles.aboutTitle}>
+              Hi, I&rsquo;m Mario. I build the systems <em>under the journey.</em>
+            </h2>
+            <p className={styles.aboutBody}>
+              Lifecycle and CRM across email, push and in-app: designed in Salesforce Marketing
+              Cloud and Braze, segmented with SQL and rolled out across markets. I trained in Law
+              before moving into marketing and automation, and I tie every campaign back to a
+              business outcome.
+            </p>
+            <ul className={styles.aboutFacts}>
+              <li><span>Now</span>The Knot Worldwide</li>
+              <li><span>Before</span>Magnific, Fever, Freepik</li>
+              <li><span>Stack</span>SFMC, Braze, SQL</li>
+            </ul>
+            <a href="/info" className={styles.aboutMore}>
+              More about me <span aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 

@@ -133,19 +133,10 @@ export default function AppInfo() {
 
         <Section label="Currently">
           <p>
-            Part of the team at{" "}
-            <a
-              href="https://magnific.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.inlineLink}
-            >
-              Magnific
-            </a>
-            , applying my CRM and lifecycle experience to a fast-moving AI
-            product. In parallel, I'm exploring how AI can sharpen automation
-            work — practical solutions that ship fast and generate real business
-            impact.
+            Part of the team at The Knot Worldwide, applying my CRM and lifecycle experience there.
+            Before that I was at Magnific, an AI creative platform. In parallel, I&rsquo;m exploring
+            how AI can sharpen automation work — practical solutions that ship fast and generate real
+            business impact.
           </p>
         </Section>
 

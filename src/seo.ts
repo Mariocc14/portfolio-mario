@@ -83,7 +83,7 @@ export function metaForPath(pathname: string): PageMeta {
     return {
       title: "Info — Mario Calvo",
       description:
-        "Background, how I work, and what I've built across CRM and lifecycle marketing — from Law to automation, via Fever, Freepik and Magnific.",
+        "Background, how I work, and what I've built across CRM and lifecycle marketing — from Law to automation, via Fever, Freepik, Magnific and The Knot Worldwide.",
       canonical,
       image: `${SITE_URL}/imagen_perfil/mario-avatar.png`,
       ogType: "profile",

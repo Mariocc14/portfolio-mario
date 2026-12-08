@@ -1239,3 +1239,172 @@
     transform: none;
   }
 }
+
+/* ============ About (short, right after the hero) ============ */
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 3rem;
+  padding: 1.25rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(55% 70% at 0% 0%, rgba(139, 123, 255, 0.22), transparent 70%),
+    radial-gradient(45% 60% at 100% 100%, rgba(86, 200, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, #161616 0%, #0b0b0b 100%);
+  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+@media (min-width: 820px) {
+  .about {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3.5rem;
+    padding: 1.5rem 3.5rem 1.5rem 1.5rem;
+  }
+}
+
+.aboutPhoto {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.aboutPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 30%;
+}
+/* Glass chip over the photo, same CSS glass as the channel mockups. */
+.aboutPhotoTag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}
+.aboutDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+}
+
+.aboutText { display: flex; flex-direction: column; gap: 1.25rem; padding: 0.5rem 0.25rem 1rem; }
+.aboutLabel {
+  margin: 0;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b3a8ff;
+}
+.aboutTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.aboutTitle em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  background: linear-gradient(90deg, #b3a8ff, #56c8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.aboutBody {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+.aboutFacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.aboutFacts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #fafafa;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.aboutFacts li span {
+  font-family: "Geist Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.aboutMore {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.aboutMore:hover { color: #fff; border-color: #b3a8ff; }
+
+/* ============ Lifecycle panel on short viewports ============ */
+/* The pinned panel is exactly one viewport tall. On a short screen, or with the browser
+   zoomed in, the header, the phase and the timeline tighten so the channel cards keep room. */
+@media (max-height: 820px) {
+  .lifecycleSticky { padding-top: calc(var(--nav-h) + 0.75rem); padding-bottom: 0.75rem; }
+  .lifeScroll { gap: 1.1rem; }
+  .lifeScrollHeader { gap: 0.5rem; }
+  .lifeScrollTitle { font-size: clamp(1.5rem, 3.2vw, 2.25rem); }
+  .lifeScrollDesc { font-size: 0.85rem; }
+  .lifecycleSticky .projectMeta {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+@media (max-height: 680px) {
+  .lifeScroll { gap: 0.8rem; }
+  .lifeScrollDesc { display: none; }
+  .lifeScrollLabelName { display: none; }
+  .lifeScrollLabels { height: 1.5rem; margin-top: 0.5rem; }
+  .lifecycleSticky .projectMeta { -webkit-line-clamp: 1; }
+}
+
+/* Short viewports: the bottom-right subtitle would climb into the headline, so it joins the
+   flow under the buttons instead. */
+@media (min-width: 721px) and (max-height: 760px) {
+  .heroBody { padding-top: 2.5rem; padding-bottom: 3.5rem; }
+  .heroSub { position: static; text-align: left; max-width: 34rem; margin-top: 1.75rem; }
+}

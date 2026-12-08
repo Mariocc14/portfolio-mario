@@ -3,6 +3,7 @@ import styles from "./AppProject.module.css";
 import { spotlight } from "./spotlight";
 import { getProjectBySlug, getNeighbours } from "./projects";
 import ChannelMockups from "./ChannelMockups";
+import PhoneCarousel from "./PhoneCarousel";
 
 export default function AppProject({ slug }: { slug: string }) {
   const project = getProjectBySlug(slug);
@@ -131,17 +132,7 @@ export default function AppProject({ slug }: { slug: string }) {
         ) : project.gallery.length > 0 ? (
           <section className={styles.gallery}>
             <p className={styles.sectionLabel}>{project.phases ? "Real sends" : "Gallery"}</p>
-            <div className={styles.galleryGrid}>
-              {project.gallery.map((g, i) => (
-                <figure
-                  key={`${g.src}-${i}`}
-                  className={`${styles.galleryItem} ${g.dark ? styles.galleryItemDark : ""} spotlight`}
-                  {...spotlight}
-                >
-                  <img src={g.src} alt={g.alt} loading="lazy" />
-                </figure>
-              ))}
-            </div>
+            <PhoneCarousel slides={project.gallery} />
           </section>
         ) : null}
 
