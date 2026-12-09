@@ -246,7 +246,7 @@ export default function App() {
             </p>
             <ul className={styles.aboutFacts}>
               <li><span>Now</span>The Knot Worldwide</li>
-              <li><span>Before</span>Magnific, Fever, Freepik</li>
+              <li><span>Before</span>Fever, Magnific (Freepik)</li>
               <li><span>Stack</span>SFMC, Braze, SQL</li>
             </ul>
             <a href="/info" className={styles.aboutMore}>
@@ -264,9 +264,9 @@ export default function App() {
           </section>
         ) : (
           <section className={styles.workGate} aria-labelledby="work-gate-title">
-            <p className={styles.aboutLabel}>Selected work</p>
+            <p className={styles.aboutLabel}>Case studies</p>
             <h2 id="work-gate-title" className={styles.workGateTitle}>
-              {projects.length} case studies from Fever, Magnific and Bark.
+              What I do.
             </h2>
             <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
               <a href="#work" onClick={openWork}>See the work</a>
