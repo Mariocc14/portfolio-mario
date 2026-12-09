@@ -11,6 +11,7 @@ import { spotlight } from "./spotlight";
 import { captureEvent } from "./posthog";
 import { PhaseRow } from "./ChannelMockups";
 import { GlassButton } from "./components/liquid-glass/glass-button";
+import Builds from "./Builds";
 
 const DOC_TITLE = "Mario Calvo — CRM & Lifecycle Marketing Consultant";
 
@@ -281,6 +282,9 @@ export default function App() {
             </noscript>
           </section>
         )}
+
+        {/* ============ THINGS I BUILD ============ */}
+        <Builds />
 
         {/* ============ FOOTER ============ */}
         <footer id="info" className={styles.footer}>
