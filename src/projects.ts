@@ -12,7 +12,7 @@ export type PhaseArtifact = {
 };
 
 export type Sender = { name: string; icon?: string };
-export const CANDLELIGHT: Sender = { name: "Candlelight", icon: "/candlelight-icon.png" };
+export const CANDLELIGHT: Sender = { name: "Candlelight", icon: "/candlelight-icon.svg" };
 export const VAN_GOGH: Sender = { name: "Van Gogh Experience", icon: "/vangogh-icon.png" };
 
 export type Phase = {
