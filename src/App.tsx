@@ -216,7 +216,7 @@ export default function App() {
               <p className={styles.heroSub}>
                 CRM &amp; Lifecycle Consultant. Based in Spain.
                 <span className={styles.heroSubMuted}>
-                  Currently working at The Knot Worldwide. Formerly at Magnific, Fever and Freepik.
+                  Currently working at The Knot Worldwide. Formerly at Fever and Magnific (Freepik).
                 </span>
               </p>
               <span className={styles.heroScroll} aria-hidden="true">↓</span>
