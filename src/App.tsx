@@ -15,6 +15,16 @@ import Builds from "./Builds";
 
 const DOC_TITLE = "Mario Calvo — CRM & Lifecycle Marketing Consultant";
 
+/* Brands I've worked for or with, as one-colour wordmarks. Heights are tuned by eye so
+   each mark reads at the same size, whatever its proportions. */
+const BRANDS = [
+  { name: "The Knot Worldwide", src: "/brands/tkww.png", ratio: 1119 / 96, h: 18 },
+  { name: "Fever", src: "/brands/fever.svg", ratio: 230 / 70, h: 25 },
+  { name: "Candlelight", src: "/brands/candlelight.svg", ratio: 956 / 210, h: 29 },
+  { name: "Magnific", src: "/brands/magnific.svg", ratio: 3278 / 538, h: 20 },
+  { name: "Freepik", src: "/brands/freepik.svg", ratio: 712 / 105, h: 15 },
+];
+
 const HEADLINE_WORDS = ["I", "build", "systems,", "journeys", "&"];
 
 /* Reveals any element carrying the `reveal` class as it scrolls into view. Runs again when
@@ -223,6 +233,23 @@ export default function App() {
               <span className={styles.heroScroll} aria-hidden="true">↓</span>
             </div>
           </div>
+        </section>
+
+        {/* ============ BRANDS ============ */}
+        <section className={styles.brands} aria-labelledby="brands-title">
+          <h2 id="brands-title" className={styles.brandsLabel}>Brands I&rsquo;ve worked with</h2>
+          <ul className={styles.brandsList}>
+            {BRANDS.map((b) => (
+              <li key={b.name}>
+                <span
+                  role="img"
+                  aria-label={b.name}
+                  className={styles.brand}
+                  style={{ "--logo": `url(${b.src})`, "--ratio": b.ratio, "--h": `${b.h}px` } as React.CSSProperties}
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ============ ABOUT ============ */}

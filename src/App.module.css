@@ -1240,6 +1240,49 @@
   }
 }
 
+/* ============ Brands (one-colour wordmarks between the hero and About) ============ */
+.brands {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 2.5rem 0 1rem;
+}
+.brandsLabel {
+  margin: 0;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+.brandsList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem clamp(2rem, 5vw, 4.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brandsList li { display: flex; }
+/* The file is only a mask: the colour comes from the page, so every mark is one tone. */
+.brand {
+  display: block;
+  height: var(--h);
+  aspect-ratio: var(--ratio);
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  transition: background-color 0.25s;
+}
+.brandsList li:hover .brand { background: rgba(255, 255, 255, 0.92); }
+@media (max-width: 520px) {
+  .brand { height: calc(var(--h) * 0.82); }
+}
+
 /* ============ About (short, right after the hero) ============ */
 .about {
   position: relative;
