@@ -228,7 +228,7 @@ export default function App() {
         {/* ============ ABOUT ============ */}
         <section className={styles.about} aria-labelledby="about-title">
           <figure className={styles.aboutPhoto}>
-            <img src="/mario-portrait.jpg" alt="Mario Calvo" width={1200} height={1200} loading="lazy" />
+            <img src="/mario-portrait-bw.jpg" alt="Mario Calvo, sitting on a chair" width={1200} height={1200} loading="lazy" />
             <figcaption className={styles.aboutPhotoTag}>
               <span className={styles.aboutDot} aria-hidden="true" />
               Based in Spain
