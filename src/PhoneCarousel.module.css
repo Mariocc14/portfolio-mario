@@ -19,6 +19,7 @@
 .carousel:focus-visible { box-shadow: 0 0 0 2px #8b7bff; }
 
 .stage {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -193,8 +194,12 @@
 .arrow:hover { transform: scale(1.06); background: linear-gradient(135deg, rgba(158, 144, 255, 0.55), rgba(110, 92, 255, 0.35)); }
 .arrow:active { transform: scale(0.96); }
 .arrow:focus-visible { outline: 2px solid #b3a8ff; outline-offset: 3px; }
+/* On a phone the arrows can't sit beside the mockup without overflowing: they float over
+   its edges instead. */
 @media (max-width: 520px) {
-  .arrow { width: 42px; height: 42px; }
+  .arrow { position: absolute; z-index: 2; width: 42px; height: 42px; }
+  .arrowPrev { left: 0; }
+  .arrowNext { right: 0; }
 }
 
 /* ---- caption, dots ---- */
