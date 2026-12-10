@@ -4,7 +4,7 @@ import { captureEvent } from "./posthog";
 import RemiteDemo from "./builds/RemiteDemo";
 import SprintiaDemo from "./builds/SprintiaDemo";
 import MonkwayDemo from "./builds/MonkwayDemo";
-import PhoodieDemo from "./builds/PhoodieDemo";
+import PhoodieShots from "./builds/PhoodieShots";
 
 type Build = {
   name: string;
@@ -65,10 +65,10 @@ const BUILDS: Build[] = [
     kind: "Food diary · iOS",
     what: "Finds the food photos in your camera roll, groups them by outing and saves the places you love, city by city.",
     angle: "Activation built in: the camera roll writes the first entries, so day one is never empty.",
-    tryIt: "Swipe right to save, left to skip.",
+    tryIt: "Scroll through the App Store screenshots.",
     href: "https://phoodie.app",
     linkLabel: "phoodie.app",
-    Demo: PhoodieDemo,
+    Demo: PhoodieShots,
     tint: "#cdb2fb",
     logo: "/builds/logos/phoodie.png",
   },
