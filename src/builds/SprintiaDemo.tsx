@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Demos.module.css";
+import { captureEvent } from "../posthog";
 
 // Sprintia's call screen, from its landing (project_deploy/app/templates/landing.html): the
 // rotating "key moment" quotes with the English copy from landing_i18n.py, the waveform and
@@ -42,6 +43,11 @@ const QUOTES = [
   },
 ];
 const TABS = ["Transcript", "Actions", "Context"] as const;
+
+// The live call: the same page Sprintia's landing opens in its "Talk to Ana" modal
+// (/gemini-demo?embed=1). Ana runs on Gemini Live behind Sprintia's own server.
+const LIVE_URL = "https://web-production-98b02b.up.railway.app/gemini-demo";
+const LIVE_ORIGIN = new URL(LIVE_URL).origin;
 const BARS = 38;
 
 export default function SprintiaDemo() {
@@ -51,6 +57,28 @@ export default function SprintiaDemo() {
   const [fade, setFade] = useState(false);
   const wave = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  // The iframe's src while the call is open. Emptied on close, as the landing does,
+  // so the microphone, the socket and the audio all stop.
+  const [live, setLive] = useState<string | null>(null);
+
+  const openLive = () => {
+    const q = new URLSearchParams({ embed: "1", lang: "en", t: String(Date.now()) });
+    setLive(`${LIVE_URL}?${q}`);
+    dialog.current?.showModal();
+    document.documentElement.style.overflow = "hidden";
+    captureEvent("build_live_opened", { build: "Sprintia" });
+  };
+  const closeLive = () => dialog.current?.close();
+
+  // Hanging up inside the demo asks the parent to close: postMessage 'sprintia-demo:close'.
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin === LIVE_ORIGIN && e.data?.type === "sprintia-demo:close") dialog.current?.close();
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   // The landing's loop: a new key moment every 4.2 s, faded in. Pauses while hovered.
   useEffect(() => {
@@ -167,13 +195,45 @@ export default function SprintiaDemo() {
         </div>
       </div>
 
-      <div className={s.spTabs} role="tablist" aria-label="Call view">
-        {TABS.map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>
-            {t}
-          </button>
-        ))}
+      <div className={s.spBottom}>
+        <div className={s.spTabs} role="tablist" aria-label="Call view">
+          {TABS.map((t) => (
+            <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <button type="button" className={s.spCall} onClick={openLive}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" />
+          </svg>
+          Call Ana
+        </button>
       </div>
+
+      <dialog
+        ref={dialog}
+        className={s.spLive}
+        aria-label="Live call with Ana, Sprintia's voice assistant"
+        onClose={() => {
+          setLive(null);
+          document.documentElement.style.overflow = "";
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeLive();
+        }}
+      >
+        <div className={s.spLiveCard}>
+          {live && (
+            <iframe src={live} title="Talk to Ana, live" allow="microphone; autoplay" />
+          )}
+          <button type="button" className={s.spLiveClose} aria-label="Hang up and close" onClick={closeLive}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 }

@@ -247,7 +247,10 @@
   transition: transform 0.09s linear;
 }
 .spWave span.spHi { background: var(--accent); }
+.spBottom { display: flex; gap: 6px; }
 .spTabs {
+  flex: 1;
+  min-width: 0;
   display: flex;
   padding: 4px;
   border-radius: 999px;
@@ -264,8 +267,71 @@
   transition: background 0.2s, color 0.2s;
 }
 .spTabs button[aria-selected="true"] { background: var(--accent); color: var(--bone); font-weight: 500; }
+.spCall {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bone);
+  color: #15161a;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.12s;
+}
+.spCall:hover { background: #fff; }
+.spCall:active { transform: scale(0.96); }
+.spCall svg { width: 13px; height: 13px; color: var(--accent); }
 @container (max-width: 380px) {
   .spWave { max-width: 90px; }
+  .spTabs button { padding-inline: 0.2rem; font-size: 0.68rem; }
+  .spCall { padding: 0 0.7rem; }
+}
+
+/* The live call, after the landing's demo modal (.demo-modal) */
+.spLive {
+  width: 780px;
+  max-width: calc(100vw - 40px);
+  height: 760px;
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #15161a;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 80px -30px rgba(0, 0, 0, 0.5);
+}
+.spLive[open] { animation: spLiveIn 0.3s cubic-bezier(0.2, 0.7, 0.3, 1); }
+@keyframes spLiveIn { from { opacity: 0; transform: translateY(12px); } }
+.spLive::backdrop {
+  background: color-mix(in oklab, #15161a 78%, transparent);
+  backdrop-filter: blur(10px);
+}
+.spLiveCard { position: relative; width: 100%; height: 100%; }
+.spLiveCard iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #15161a; }
+.spLiveClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4efe6;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+.spLiveClose:hover { background: rgba(255, 255, 255, 0.2); }
+.spLiveClose:active { transform: scale(0.94); }
+.spLiveClose svg { width: 16px; height: 16px; }
+@media (max-width: 520px) {
+  .spLive { max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; border-radius: 0; }
 }
 
 /* ============ Monkway — Today, dark palette (lib/palette.ts) ============ */
