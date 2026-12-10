@@ -93,9 +93,6 @@ export default function Builds() {
       <div className={styles.grid}>
         {BUILDS.map(({ Demo, ...b }, i) => (
           <article key={b.name} className={styles.card} style={{ "--tint": b.tint } as React.CSSProperties}>
-            <div className={styles.media}>
-              <Demo />
-            </div>
             <div className={styles.body}>
               <div className={styles.nameRow}>
                 <img className={styles.logo} src={b.logo} alt="" width={40} height={40} loading="lazy" />
@@ -119,6 +116,9 @@ export default function Builds() {
                   {b.linkLabel} <span aria-hidden="true">↗</span>
                 </a>
               </div>
+            </div>
+            <div className={styles.media}>
+              <Demo />
             </div>
           </article>
         ))}

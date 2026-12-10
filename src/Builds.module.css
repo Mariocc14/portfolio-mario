@@ -73,7 +73,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding: 1.35rem 1rem 0.9rem;
+  padding: 1.1rem 1rem 1rem;
   flex: 1;
 }
 .nameRow {
@@ -121,6 +121,8 @@
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.52);
 }
+/* The foot sits on top of the demo; margin-top:auto keeps every demo in a row
+   on the same line however long the copy above it runs. */
 .foot {
   margin-top: auto;
   padding-top: 0.9rem;
