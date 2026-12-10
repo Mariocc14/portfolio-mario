@@ -292,25 +292,55 @@ export default function App() {
           </section>
         ) : (
           <section className={styles.workGate} aria-labelledby="work-gate-title">
-            <p className={styles.aboutLabel}>Case studies</p>
-            <h2 id="work-gate-title" className={styles.workGateTitle}>
-              What I do.
-            </h2>
+            <header className={styles.workGateHead}>
+              <div className={styles.workGateHeadLeft}>
+                <p className={styles.aboutLabel}>Case studies · {String(projects.length).padStart(2, "0")}</p>
+                <h2 id="work-gate-title" className={styles.workGateTitle}>
+                  What I <em>do.</em>
+                </h2>
+              </div>
+              <p className={styles.workGateLede}>
+                Lifecycle, transactional, in-product and AI work. Open one, or see them all in full.
+              </p>
+            </header>
+            {/* The index is always there, so scrolling past the button still shows the work. */}
+            <ol className={styles.workIndex}>
+              {projects.map((p) => (
+                <li key={p.slug}>
+                  <a
+                    className={styles.workRow}
+                    href={`/${p.slug}`}
+                    onClick={() =>
+                      captureEvent("project_opened", {
+                        project_slug: p.slug,
+                        project_title: p.title,
+                        from: "index",
+                      })
+                    }
+                  >
+                    <span className={styles.workRowNum}>{p.num}</span>
+                    {p.brand?.icon ? (
+                      <img className={styles.workRowIcon} src={p.brand.icon} alt="" width={32} height={32} loading="lazy" />
+                    ) : (
+                      <span className={styles.workRowIcon} aria-hidden="true" />
+                    )}
+                    <span className={styles.workRowTitle}>{p.title}</span>
+                    <span className={styles.workRowMeta}>{p.company}</span>
+                    <span className={styles.workRowYear}>{p.year}</span>
+                    <span className={styles.workRowArrow} aria-hidden="true">→</span>
+                    <img className={styles.workRowThumb} src={p.thumb} alt="" loading="lazy" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ol>
             <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
-              <a href="#work" onClick={openWork}>See the work</a>
+              <a href="#work" onClick={openWork}>See the work in full</a>
             </GlassButton>
-            {/* Crawlers and no-JS readers still get a way into every case study. */}
-            <noscript>
-              <ul>
-                {projects.map((p) => (
-                  <li key={p.slug}><a href={`/${p.slug}`}>{p.title}</a></li>
-                ))}
-              </ul>
-            </noscript>
           </section>
         )}
 
         {/* ============ THINGS I BUILD ============ */}
+        <p className={styles.dayJob} aria-hidden="true">Outside the day job</p>
         <Builds />
 
         {/* ============ FOOTER ============ */}

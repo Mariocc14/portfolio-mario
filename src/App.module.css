@@ -1450,18 +1450,141 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 1.25rem;
-  padding: 5rem 1.5rem 6rem;
+  gap: 2.5rem;
+  padding: 6rem 0 2rem;
 }
-.workGate .aboutLabel { margin: 0; }
-.workGate a { text-decoration: none; font-weight: 500; }
+.workGate a { text-decoration: none; }
+.workGateHead {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+}
+.workGateHeadLeft { display: flex; flex-direction: column; gap: 0.9rem; }
+.workGateHead .aboutLabel { margin: 0; }
 .workGateTitle {
-  margin: 0 0 0.75rem;
-  max-width: 30rem;
-  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
+.workGateTitle em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.workGateLede {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---- the index: one row per case study ---- */
+.workIndex {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.workRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem 2rem minmax(0, 1fr) minmax(0, 15rem) 2.5rem 1.25rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background-color 0.25s, color 0.25s;
+}
+.workRowNum,
+.workRowMeta,
+.workRowYear {
+  font-family: "Geist Mono", monospace;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+.workRowMeta { letter-spacing: 0.08em; text-transform: uppercase; }
+.workRowIcon { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+.workRowTitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.workRowArrow {
+  justify-self: end;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s, color 0.25s;
+}
+.workRowThumb {
+  position: absolute;
+  right: 6rem;
+  top: 50%;
+  width: 9.5rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translateY(-50%) rotate(-3deg) scale(0.92);
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.workRow:hover,
+.workRow:focus-visible { background: rgba(255, 255, 255, 0.035); color: #fff; }
+.workRow:hover .workRowArrow,
+.workRow:focus-visible .workRowArrow { transform: translateX(4px); color: #b3a8ff; }
+/* On hover the thumbnail takes the place of the row's meta and year. */
+.workRowMeta, .workRowYear { transition: opacity 0.2s; }
+@media (hover: hover) and (min-width: 900px) {
+  .workRow:hover .workRowThumb { opacity: 1; transform: translateY(-50%) rotate(-3deg) scale(1); }
+  .workRow:hover .workRowMeta,
+  .workRow:hover .workRowYear { opacity: 0; }
+}
+@media (max-width: 899px) {
+  .workRowThumb { display: none; }
+}
+/* Narrow screens: number and icon on the left, title with its meta underneath. */
+@media (max-width: 760px) {
+  .workRow {
+    grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+    grid-template-areas: "icon title arrow" "icon meta arrow";
+    gap: 0.35rem 0.9rem;
+    padding: 1.1rem 0.5rem;
+  }
+  .workRowNum, .workRowYear { display: none; }
+  .workRowIcon { grid-area: icon; align-self: start; }
+  .workRowTitle { grid-area: title; font-size: 1.05rem; }
+  .workRowMeta { grid-area: meta; font-size: 0.65rem; }
+  .workRowArrow { grid-area: arrow; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workRow, .workRowArrow, .workRowThumb { transition: none; }
+}
+
+/* A quiet line that hands over from the work to the side projects. */
+.dayJob {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 5rem 0 0;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+.dayJob::before,
+.dayJob::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }
