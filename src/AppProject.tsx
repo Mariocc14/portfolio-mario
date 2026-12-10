@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import styles from "./AppProject.module.css";
-import { spotlight } from "./spotlight";
 import { getProjectBySlug, getNeighbours } from "./projects";
 import ChannelMockups from "./ChannelMockups";
 import PhoneCarousel from "./PhoneCarousel";
@@ -103,12 +102,7 @@ export default function AppProject({ slug }: { slug: string }) {
         )}
 
         {/* ============ REAL SENDS ============ */}
-        {project.galleryKind === "none" ? null : project.galleryKind === "transactional" && project.transactionalEmails ? (
-          <section className={styles.gallery}>
-            <p className={styles.sectionLabel}>Transactional emails</p>
-            <TransactionalEmails emails={project.transactionalEmails} />
-          </section>
-        ) : project.galleryKind === "panel" && project.panelViews?.length ? (
+        {project.galleryKind === "none" ? null : project.galleryKind === "panel" && project.panelViews?.length ? (
           <section className={styles.gallery}>
             <p className={styles.sectionLabel}>In the product</p>
             <PanelSwitcher views={project.panelViews} />
@@ -148,39 +142,6 @@ export default function AppProject({ slug }: { slug: string }) {
           <span className={styles.footerCopy}>© {new Date().getFullYear()} Mario Calvo</span>
         </footer>
       </main>
-    </div>
-  );
-}
-
-/* ============ Transactional emails (4 email frames) ============ */
-function TransactionalEmails({
-  emails,
-}: {
-  emails: { src: string; label: string; subject: string }[];
-}) {
-  return (
-    <div className={styles.txEmails}>
-      {emails.map((email) => (
-        <article key={email.src} className={`${styles.txEmail} spotlight`} {...spotlight}>
-          <div className={styles.txEmailChrome}>
-            <span className={styles.mockupChromeDot} style={{ background: "#ff5f57" }} />
-            <span className={styles.mockupChromeDot} style={{ background: "#febc2e" }} />
-            <span className={styles.mockupChromeDot} style={{ background: "#28c840" }} />
-            <span className={styles.txEmailMeta}>
-              <img src="/fever-logo.png" alt="Fever" className={styles.mockupChromeLogo} />
-              <span className={styles.mockupChromeSep}>·</span>
-              {email.subject}
-            </span>
-          </div>
-          <img
-            src={email.src}
-            alt={email.label}
-            className={styles.txEmailImg}
-            loading="lazy"
-          />
-          <span className={styles.txEmailLabel}>{email.label}</span>
-        </article>
-      ))}
     </div>
   );
 }

@@ -50,12 +50,10 @@ export type ProjectDetail = {
   // Names the flow the phases walk through, shown above the timeline. Optional: the older
   // lifecycle cards don't set it and render exactly as before.
   flowLabel?: string;
-  // For the detail page: transactional case shows 4 email mockups
-  galleryKind?: "channels" | "transactional" | "panel" | "none";
+  galleryKind?: "channels" | "panel" | "none";
   // "panel": the gallery images are whole product surfaces, shown one at a time behind a
   // switch. `label` names each on its tab; `tall` keeps a portrait shot at phone width.
   panelViews?: { src: string; alt: string; label: string; tall?: boolean }[];
-  transactionalEmails?: { src: string; label: string; subject: string }[];
 };
 
 const lifecyclePhases: Phase[] = [
@@ -676,34 +674,11 @@ export const projects: ProjectDetail[] = [
     thumb: "/work-samples/08-purchase-candlelight.png",
     visualKind: "lifecycle",
     phases: transactionalPhases,
-    galleryKind: "transactional",
-    transactionalEmails: [
-      {
-        src: "/work-samples/15-abandoned-cart.png",
-        label: "Abandoned cart",
-        subject: "Fever · Your next great experience awaits",
-      },
-      {
-        src: "/work-samples/08-purchase-candlelight.png",
-        label: "Purchase confirmation",
-        subject: "Candlelight · Tickets confirmed",
-      },
-      {
-        src: "/work-samples/16-reminder-qr.png",
-        label: "Pre-event reminder",
-        subject: "Van Gogh · It's coming soon",
-      },
-      {
-        src: "/work-samples/17-reviews-candlelight.png",
-        label: "Post-event review",
-        subject: "Candlelight · Rate your experience",
-      },
-    ],
     gallery: [
-      { src: "/work-samples/15-abandoned-cart.png", alt: "Abandoned cart recovery" },
-      { src: "/work-samples/08-purchase-candlelight.png", alt: "Candlelight purchase confirmation" },
-      { src: "/work-samples/16-reminder-qr.png", alt: "Van Gogh pre-event reminder with QR" },
-      { src: "/work-samples/17-reviews-candlelight.png", alt: "Candlelight post-event review" },
+      { src: "/work-samples/15-abandoned-cart.png", alt: "Abandoned cart · Fever" },
+      { src: "/work-samples/08-purchase-candlelight.png", alt: "Purchase confirmation · Candlelight" },
+      { src: "/work-samples/16-reminder-qr.png", alt: "Pre-event reminder · Van Gogh" },
+      { src: "/work-samples/17-reviews-candlelight.png", alt: "Post-event review · Candlelight" },
     ],
   },
   {
