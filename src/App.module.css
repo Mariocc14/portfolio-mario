@@ -1319,7 +1319,9 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
+/* inline-block keeps the italic phrase on one line instead of orphaning its last word. */
 .aboutTitle em {
+  display: inline-block;
   font-family: "Instrument Serif", serif;
   font-weight: 400;
   font-style: italic;

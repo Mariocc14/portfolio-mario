@@ -237,7 +237,7 @@ export default function App() {
           <div className={styles.aboutText}>
             <p className={styles.aboutLabel}>About</p>
             <h2 id="about-title" className={styles.aboutTitle}>
-              Hi, I&rsquo;m Mario. I build the systems <em>under the journey.</em>
+              Hi, I&rsquo;m Mario. I design <em>the moment users decide.</em>
             </h2>
             <p className={styles.aboutBody}>
               Lifecycle and CRM across email, push and in-app: designed in Salesforce Marketing
