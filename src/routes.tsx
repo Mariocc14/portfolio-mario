@@ -7,6 +7,7 @@ import AppInfo from "./AppInfo.tsx";
 import AppProject from "./AppProject.tsx";
 import AppResources from "./AppResources.tsx";
 import AppResource from "./AppResource.tsx";
+import AppAudit from "./AppAudit.tsx";
 
 /** Strip the trailing slash so "/info/" and "/info" resolve identically. */
 export function normalisePath(pathname: string): string {
@@ -22,6 +23,7 @@ export function routeFor(pathname: string): ReactElement {
   if (path.startsWith("/resources/")) {
     return <AppResource slug={path.slice("/resources/".length)} />;
   }
+  if (path.startsWith("/audit/")) return <AppAudit slug={path.slice("/audit/".length)} />;
   // Anything else is treated as a project slug, e.g. /event-lifecycle-automation
   return <AppProject slug={path.slice(1)} />;
 }

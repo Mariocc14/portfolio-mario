@@ -37,6 +37,30 @@ export async function submitLead(payload: LeadPayload): Promise<SubmitResult> {
   }
 }
 
+/* ============ Free audit request (/audit/<niche>) ============ */
+
+export type AuditRequest = {
+  niche: string;
+  name: string;
+  email: string;
+  website: string;
+  tools: string[];
+};
+
+export async function submitAudit(payload: AuditRequest): Promise<SubmitResult> {
+  try {
+    const r = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: "audit", ...payload }),
+    });
+    const d = (await r.json().catch(() => null)) as SubmitResult | null;
+    return d && d.ok ? { ok: true } : { ok: false, error: (d && !d.ok && d.error) || "Something went wrong. Try again." };
+  } catch {
+    return { ok: false, error: "Network error. Try again." };
+  }
+}
+
 /* ============ Form options (UI uses these) ============ */
 
 export const BUSINESS_OWNER_INDUSTRIES = [

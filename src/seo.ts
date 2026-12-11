@@ -5,6 +5,7 @@
    client-side render and a crawler read the same thing. */
 import { projects } from "./projects";
 import { resources } from "./resources";
+import { audits } from "./audits";
 import { normalisePath } from "./routes";
 
 export const SITE_URL = "https://www.marioclv.com";
@@ -141,6 +142,40 @@ export function metaForPath(pathname: string): PageMeta {
     };
   }
 
+  if (path.startsWith("/audit/")) {
+    const a = audits.find((x) => x.slug === path.slice("/audit/".length));
+    if (!a) return notFound(canonical, "Page not found — Mario Calvo");
+    return {
+      title: `${a.title} — Mario Calvo`,
+      description: clamp(a.description),
+      canonical,
+      image: `${SITE_URL}/imagen_perfil/mario-avatar.png`,
+      ogType: "website",
+      lang: "en",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: a.title,
+          description: a.description,
+          url: canonical,
+          serviceType: "Lifecycle marketing audit",
+          provider: { "@type": "Person", name: AUTHOR, url: SITE_URL },
+          offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Free audit" },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: a.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    };
+  }
+
   const p = projects.find((x) => x.slug === path.slice(1));
   if (!p) return notFound(canonical, "Project not found — Mario Calvo");
   return {
@@ -182,6 +217,7 @@ export function allRoutes(): string[] {
     "/info",
     "/resources",
     ...resources.map((r) => `/resources/${r.slug}`),
+    ...audits.map((a) => `/audit/${a.slug}`),
     // /bark is a static page served outside the SPA, so it is not prerendered here.
     ...projects.filter((p) => p.slug !== "bark").map((p) => `/${p.slug}`),
   ];
