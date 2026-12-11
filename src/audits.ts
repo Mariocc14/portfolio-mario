@@ -2,9 +2,9 @@
    URL so an outreach message links to the page written for that reader, and each page can
    be measured and ranked on its own. One template (AppAudit) renders both from this data. */
 
-export type AuditSlug = "braze" | "events";
+export type AuditSlug = "braze" | "events" | "saas";
 
-export type SampleIcon = "user" | "eye" | "cart" | "bag" | "bell" | "ticket" | "music";
+export type SampleIcon = "user" | "eye" | "cart" | "bag" | "bell" | "ticket" | "music" | "zap" | "card" | "clock";
 
 /** The hero card: the journey with its leak, and the fix the audit hands back. */
 export type AuditSample = {
@@ -19,6 +19,7 @@ export type AuditSample = {
         brand: string;
         title: string;
         timer: string;
+        itemIcon: SampleIcon;
         item: string;
         itemSub: string;
         price: string;
@@ -177,6 +178,7 @@ export const audits: Audit[] = [
         brand: "yourvenue",
         title: "Your seats are still held",
         timer: "Held for 14:59",
+        itemIcon: "ticket",
         item: "Jazz Night · Sat 21:00",
         itemSub: "2 tickets · Row F",
         price: "€58",
@@ -240,6 +242,98 @@ export const audits: Audit[] = [
       siteLabel: "Your website",
       question: "What do you send emails with?",
       options: ["Klaviyo", "Mailchimp", "Braze", "SFMC", "Brevo", "Other"],
+    },
+  },
+  {
+    slug: "saas",
+    title: "Free lifecycle audit for apps & SaaS",
+    description:
+      "A free lifecycle audit for apps and SaaS, done as a real new user: every email, push and in-app message from sign-up to the end of the trial, the three leaks between sign-up and paid, and one of them rebuilt.",
+    accent: "#5fd4b8",
+    eyebrow: "Free lifecycle audit · Apps & SaaS",
+    headline: "Find where your new users",
+    headlineEm: "go quiet.",
+    lede:
+      "I sign up for your product and use it like a real new user for a week: set up, drop off, let the trial run out. I log every email, push and in-app message you send, and every one you don't. You get a private page with the three leaks between sign-up and paid, and one of them rebuilt.",
+    sample: {
+      domain: "yourproduct.com",
+      leaks: 3,
+      steps: [
+        { icon: "user", name: "Sign up", status: "Welcome sent", state: "ok" },
+        { icon: "zap", name: "Set up", status: "Tips day 1", state: "ok" },
+        { icon: "clock", name: "Trial ends", status: "Nothing sent", state: "leak" },
+        { icon: "card", name: "Upgrade", status: "Churned", state: "lost" },
+      ],
+      leak: { label: "Leak 01 · Trial ending", headline: "0 messages before day 14" },
+      fix: {
+        kind: "email",
+        brand: "yourproduct",
+        title: "Your trial ends in 3 days",
+        timer: "3 days left",
+        itemIcon: "card",
+        item: "Keep everything you've set up",
+        itemSub: "4 projects · 2 teammates",
+        price: "Pro",
+        cta: "Keep my workspace",
+      },
+    },
+    get: [
+      {
+        title: "Your onboarding, mapped",
+        body: "Every email, push and in-app message from sign-up to the end of the trial, with timing, channel and what triggers it.",
+      },
+      {
+        title: "The three biggest leaks",
+        body: "Where new users stall before they activate, where the trial ends in silence, where the upgrade never gets asked for.",
+      },
+      {
+        title: "One fix, built",
+        body: "One message or step rewritten and designed in your brand, with the event that should trigger it.",
+      },
+    ],
+    steps: [
+      {
+        title: "Send your product",
+        body: "Two minutes: the link, the plan or trial I should sign up for, and the tool you send with.",
+      },
+      {
+        title: "I use it as a new user",
+        body: "A week of sign-up, set-up and dropping off, logging every message that arrives and every gap.",
+      },
+      {
+        title: "You get a private page",
+        body: "The map, the three leaks and the rebuilt message. A 20-minute walkthrough if you want one.",
+      },
+    ],
+    sprint: {
+      name: "Activation Sprint",
+      duration: "2–3 weeks",
+      items: [
+        "Onboarding across email, in-app and push, tied to your activation event",
+        "Trial-to-paid sequence: value recap, last days, and the ask",
+        "The event map with your product team: which action triggers which message",
+        "Activation and conversion measured, so you know what moved",
+      ],
+      after: "After the sprint, if you want it: monthly lifecycle support.",
+    },
+    proof: ["content-cards", "bark", "transactional-comms-redesign"],
+    stack: "Braze · Iterable · SFMC · SQL · Liquid",
+    faq: [
+      {
+        q: "Do you need access to our product or data?",
+        a: "No. The audit only uses what a real new user sees and receives. Access comes later, and only if you go ahead with the sprint.",
+      },
+      FREE_FAQ,
+      PRICE_FAQ,
+      {
+        q: "Who's behind this?",
+        a: "Mario Calvo, CRM and lifecycle consultant. In-product and lifecycle at Magnific (Freepik) and Fever, now at The Knot Worldwide.",
+      },
+    ],
+    form: {
+      siteLabel: "Your product's website",
+      question: "What do you send lifecycle messages with?",
+      options: ["Customer.io", "Braze", "Intercom", "HubSpot", "Iterable", "Other"],
     },
   },
 ];

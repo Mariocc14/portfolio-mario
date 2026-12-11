@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import s from "./AuditSampleCard.module.css";
 import type { AuditSample, SampleIcon } from "./audits";
 
-const PATHS: Record<SampleIcon | "clock", ReactNode> = {
+const PATHS: Record<SampleIcon, ReactNode> = {
   user: (
     <>
       <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -52,6 +52,15 @@ const PATHS: Record<SampleIcon | "clock", ReactNode> = {
       <circle cx="18" cy="16" r="3" />
     </>
   ),
+  zap: (
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+  ),
+  card: (
+    <>
+      <rect width="20" height="14" x="2" y="5" rx="2" />
+      <line x1="2" x2="22" y1="10" y2="10" />
+    </>
+  ),
   clock: (
     <>
       <circle cx="12" cy="12" r="10" />
@@ -60,7 +69,7 @@ const PATHS: Record<SampleIcon | "clock", ReactNode> = {
   ),
 };
 
-function Icon({ name, size }: { name: SampleIcon | "clock"; size?: number }) {
+function Icon({ name, size }: { name: SampleIcon; size?: number }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -80,6 +89,8 @@ function Icon({ name, size }: { name: SampleIcon | "clock"; size?: number }) {
 
 export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
   const { fix } = sample;
+  // The leak box repeats the icon of the step where users are lost.
+  const leakIcon = sample.steps.find((st) => st.state === "leak")?.icon ?? "cart";
   return (
     <figure className={s.sc} aria-label="Example of an audit result">
       <figcaption className={s.scHead}>
@@ -101,7 +112,7 @@ export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
 
       <div className={s.scLeak}>
         <span className={s.scLeakIcon}>
-          <Icon name="cart" />
+          <Icon name={leakIcon} />
         </span>
         <span className={s.scLeakText}>
           <span className={s.scLeakLabel}>{sample.leak.label}</span>
@@ -141,7 +152,7 @@ export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
               </span>
               <div className={s.scItem}>
                 <span className={s.scThumb}>
-                  <Icon name="ticket" />
+                  <Icon name={fix.itemIcon} />
                 </span>
                 <div>
                   <strong>{fix.item}</strong>
