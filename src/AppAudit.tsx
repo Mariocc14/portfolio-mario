@@ -7,6 +7,7 @@ import { projects } from "./projects";
 import { submitAudit } from "./submitLead";
 import { captureEvent } from "./posthog";
 import AuditSampleCard from "./AuditSampleCard";
+import { BRANDS } from "./brands";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -80,11 +81,21 @@ export default function AppAudit({ slug }: { slug: string }) {
               <a href="#request" className={styles.primary}>Get my free audit</a>
               <a href="#what-you-get" className={styles.secondary}>See what you get</a>
             </div>
-            <ul className={styles.facts}>
-              {audit.facts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
+            <div className={styles.brands}>
+              <p className={styles.brandsLabel}>Brands I&rsquo;ve worked with</p>
+              <ul className={styles.brandsList}>
+                {BRANDS.map((b) => (
+                  <li key={b.name}>
+                    <span
+                      role="img"
+                      aria-label={b.name}
+                      className={styles.brand}
+                      style={{ "--logo": `url(${b.src})`, "--ratio": b.ratio, "--h": `${b.h}px` } as CSSProperties}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <AuditSampleCard sample={audit.sample} />

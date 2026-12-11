@@ -6,6 +6,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import styles from "./App.module.css";
+import { BRANDS } from "./brands";
 import { projects, type ProjectDetail } from "./projects";
 import { spotlight } from "./spotlight";
 import { captureEvent } from "./posthog";
@@ -14,16 +15,6 @@ import { GlassButton } from "./components/liquid-glass/glass-button";
 import Builds from "./Builds";
 
 const DOC_TITLE = "Mario Calvo — CRM & Lifecycle Marketing Consultant";
-
-/* Brands I've worked for or with, as one-colour wordmarks. Heights are tuned by eye so
-   each mark reads at the same size, whatever its proportions. */
-const BRANDS = [
-  { name: "The Knot Worldwide", src: "/brands/tkww.png", ratio: 1119 / 96, h: 18 },
-  { name: "Fever", src: "/brands/fever.svg", ratio: 230 / 70, h: 25 },
-  { name: "Candlelight", src: "/brands/candlelight.svg", ratio: 956 / 210, h: 29 },
-  { name: "Magnific", src: "/brands/magnific.svg", ratio: 3278 / 538, h: 20 },
-  { name: "Freepik", src: "/brands/freepik.svg", ratio: 712 / 105, h: 15 },
-];
 
 const HEADLINE_WORDS = ["I", "build", "systems,", "journeys", "&"];
 

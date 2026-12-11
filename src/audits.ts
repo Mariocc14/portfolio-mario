@@ -37,7 +37,6 @@ export type Audit = {
   headline: string;
   headlineEm: string;
   lede: string;
-  facts: string[];
   sample: AuditSample;
   get: { title: string; body: string }[];
   steps: { title: string; body: string }[];
@@ -76,7 +75,6 @@ export const audits: Audit[] = [
     headlineEm: "the way your users do.",
     lede:
       "For a week I sign up, browse and drop off like a real user, and log every email, push and in-app message you send. You get a private page with the three things costing you the most, and one of them rebuilt.",
-    facts: ["Free", "No Braze access needed", "Ready in 7 days"],
     sample: {
       domain: "yourapp.com",
       leaks: 3,
@@ -164,7 +162,6 @@ export const audits: Audit[] = [
     headlineEm: "to the show, audited.",
     lede:
       "I join your waitlist, start a checkout and leave it, the way a real fan would. You get a private page with what you send, what's missing, and one email rebuilt in your brand.",
-    facts: ["Free", "Ready in 5 days", "From someone who ran event lifecycle at Fever"],
     sample: {
       domain: "yourvenue.com",
       leaks: 3,
