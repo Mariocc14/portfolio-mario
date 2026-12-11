@@ -220,7 +220,7 @@ export default function AppAudit({ slug }: { slug: string }) {
             ) : (
               <form onSubmit={onSubmit} className={styles.form}>
                 <h2 className={styles.formTitle}>
-                  Get my <em>free audit.</em>
+                  Get a personalized <em>free audit.</em>
                 </h2>
                 <label className={styles.field}>
                   <span>Name</span>

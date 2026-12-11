@@ -399,7 +399,7 @@
   font-weight: 500;
   letter-spacing: -0.03em;
 }
-.formTitle em { color: var(--audit); }
+.formTitle em { color: var(--audit); white-space: nowrap; }
 
 .field { display: flex; flex-direction: column; gap: 0.5rem; }
 .field span, .chips legend {
