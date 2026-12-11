@@ -4,6 +4,28 @@
 
 export type AuditSlug = "braze" | "events";
 
+export type SampleIcon = "user" | "eye" | "cart" | "bag" | "bell" | "ticket" | "music";
+
+/** The hero card: the journey with its leak, and the fix the audit hands back. */
+export type AuditSample = {
+  domain: string;
+  leaks: number;
+  steps: { icon: SampleIcon; name: string; status: string; state: "ok" | "leak" | "lost" }[];
+  leak: { label: string; headline: string };
+  fix:
+    | { kind: "push"; brand: string; title: string; body: string }
+    | {
+        kind: "email";
+        brand: string;
+        title: string;
+        timer: string;
+        item: string;
+        itemSub: string;
+        price: string;
+        cta: string;
+      };
+};
+
 export type Audit = {
   slug: AuditSlug;
   /** <title> and the label Brevo stores with the lead. */
@@ -16,11 +38,7 @@ export type Audit = {
   headlineEm: string;
   lede: string;
   facts: string[];
-  sample: {
-    domain: string;
-    rows: { when: string; what: string; ok: boolean }[];
-    fix: string;
-  };
+  sample: AuditSample;
   get: { title: string; body: string }[];
   steps: { title: string; body: string }[];
   sprint: {
@@ -61,13 +79,20 @@ export const audits: Audit[] = [
     facts: ["Free", "No Braze access needed", "Ready in 7 days"],
     sample: {
       domain: "yourapp.com",
-      rows: [
-        { when: "Day 0", what: "Welcome email + push, 4 min apart", ok: true },
-        { when: "Day 1", what: "No in-app guide after first session", ok: false },
-        { when: "Day 3", what: "Push and email say the same thing", ok: false },
-        { when: "Day 6", what: "Silence until the winback", ok: false },
+      leaks: 3,
+      steps: [
+        { icon: "user", name: "Sign up", status: "Welcome sent", state: "ok" },
+        { icon: "eye", name: "Browse", status: "Push day 1", state: "ok" },
+        { icon: "cart", name: "Cart", status: "Nothing sent", state: "leak" },
+        { icon: "bag", name: "Purchase", status: "Lost", state: "lost" },
       ],
-      fix: "A day-1 nudge that picks up where they left off",
+      leak: { label: "Leak 01 · Abandoned cart", headline: "0 messages in 72 hours" },
+      fix: {
+        kind: "push",
+        brand: "yourapp",
+        title: "Your cart is still here",
+        body: "2 items saved for you. Finish checkout before they're gone.",
+      },
     },
     get: [
       {
@@ -142,13 +167,24 @@ export const audits: Audit[] = [
     facts: ["Free", "Ready in 5 days", "From someone who ran event lifecycle at Fever"],
     sample: {
       domain: "yourvenue.com",
-      rows: [
-        { when: "Waitlist", what: "Confirmation arrives, then nothing until on-sale", ok: false },
-        { when: "On-sale", what: "One email, no reminder for the presale list", ok: false },
-        { when: "Checkout", what: "No abandoned checkout email", ok: false },
-        { when: "Ticket", what: "Confirmation with wallet pass", ok: true },
+      leaks: 3,
+      steps: [
+        { icon: "bell", name: "Waitlist", status: "Confirmed", state: "ok" },
+        { icon: "ticket", name: "On-sale", status: "Email sent", state: "ok" },
+        { icon: "cart", name: "Checkout", status: "Nothing sent", state: "leak" },
+        { icon: "music", name: "The show", status: "Seat lost", state: "lost" },
       ],
-      fix: "The abandoned checkout email that saves the seat",
+      leak: { label: "Leak 01 · Abandoned checkout", headline: "0 emails in 72 hours" },
+      fix: {
+        kind: "email",
+        brand: "yourvenue",
+        title: "Your seats are still held",
+        timer: "Held for 14:59",
+        item: "Jazz Night · Sat 21:00",
+        itemSub: "2 tickets · Row F",
+        price: "€58",
+        cta: "Complete booking",
+      },
     },
     get: [
       {

@@ -6,6 +6,7 @@ import { auditBySlug } from "./audits";
 import { projects } from "./projects";
 import { submitAudit } from "./submitLead";
 import { captureEvent } from "./posthog";
+import AuditSampleCard from "./AuditSampleCard";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -86,33 +87,7 @@ export default function AppAudit({ slug }: { slug: string }) {
             </ul>
           </div>
 
-          <figure className={styles.sample} aria-label="Example of an audit result">
-            <figcaption className={styles.sampleHead}>
-              <span>Audit · {audit.sample.domain}</span>
-              <span className={styles.sampleCount}>
-                {audit.sample.rows.filter((r) => !r.ok).length} leaks
-              </span>
-            </figcaption>
-            <ul className={styles.sampleRows}>
-              {audit.sample.rows.map((r) => (
-                <li key={r.when}>
-                  <span className={styles.sampleWhen}>{r.when}</span>
-                  <span>{r.what}</span>
-                  <span
-                    className={r.ok ? styles.dotOk : styles.dotLeak}
-                    aria-label={r.ok ? "Working" : "Leak"}
-                    role="img"
-                  />
-                </li>
-              ))}
-            </ul>
-            <div className={styles.sampleFix}>
-              <span className={styles.sampleFixLabel}>Fix 01 · rebuilt in your brand</span>
-              <strong>{audit.sample.fix}</strong>
-              <span className={styles.sampleLine} />
-              <span className={`${styles.sampleLine} ${styles.sampleLineShort}`} />
-            </div>
-          </figure>
+          <AuditSampleCard sample={audit.sample} />
         </section>
 
         {/* ============ WHAT YOU GET ============ */}

@@ -1,0 +1,69 @@
+/* Hero card of the audit pages: the user journey with the leak lit up, then the fix built.
+   Read in three seconds: green steps work, the red one is where users are lost, below is what
+   the audit hands back. Each page sets --audit (its accent) on an ancestor. */
+.sc{position:relative;margin:0 0 34px;padding:22px 22px 0;border-radius:28px;background:linear-gradient(180deg,#131317 0%,#0b0b0d 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 50px 100px -40px rgba(0,0,0,.95);font-family:Geist,system-ui,sans-serif;color:#fafafa}
+.scHead{display:flex;justify-content:space-between;align-items:center;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.48)}
+.scPill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(255,107,94,.12);color:#ff8a7e;letter-spacing:.02em;text-transform:none}
+.scPill::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 8px #ff6b5e}
+.scJourney{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.scJourney::before{content:"";position:absolute;top:21px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,#3ecf8e 0%,#3ecf8e 40%,#ff6b5e 66.6%,transparent 66.6%),repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 4px,transparent 4px 9px)}
+.scStep{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.scNode{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#111114;border:1.5px solid rgba(255,255,255,.14);color:rgba(255,255,255,.75)}
+.scNode svg{width:19px;height:19px}
+.ok .scNode{border-color:rgba(62,207,142,.6);color:#3ecf8e}
+.leak .scNode{background:#ff6b5e;border-color:#ff6b5e;color:#1d0806;box-shadow:0 0 0 6px rgba(255,107,94,.16),0 0 34px rgba(255,107,94,.6)}
+.leak .scNode::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(255,107,94,.55);animation:scPulse 2.2s ease-out infinite}
+.lost .scNode{border-style:dashed;color:rgba(255,255,255,.3)}
+.scName{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.9);line-height:1.2}
+.scStatus{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;color:rgba(255,255,255,.4)}
+.ok .scStatus{color:#3ecf8e}
+.leak .scStatus{color:#ff8a7e}
+.scLeak{position:relative;margin-top:18px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,107,94,.15),rgba(255,107,94,.06));border:1px solid rgba(255,107,94,.32);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.scLeak::before{content:"";position:absolute;top:-7px;left:calc(62.5% - 6px);width:12px;height:12px;background:#341f20;border-left:1px solid rgba(255,107,94,.32);border-top:1px solid rgba(255,107,94,.32);transform:rotate(45deg)}
+.scLeakIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,107,94,.18);color:#ff8a7e}
+.scLeakIcon svg{width:20px;height:20px}
+.scLeakText{display:flex;flex-direction:column;gap:2px}
+.scLeakLabel{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ff8a7e}
+.scLeakBig{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.scFixLabel{display:flex;align-items:center;gap:8px;margin:18px 0 12px;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--audit,#8b7bff)}
+.scFixLabel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--audit,#8b7bff) 50%,transparent),transparent)}
+.scFix{position:relative;margin:0 4px -34px;transform:rotate(-1.5deg);animation:scRise .9s cubic-bezier(.22,.61,.36,1) .25s both}
+.scPush{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px;border-radius:22px;background:rgba(246,246,248,.96);color:#111;box-shadow:0 30px 60px -18px rgba(0,0,0,.85)}
+.scAppIcon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--audit,#8b7bff),color-mix(in srgb,var(--audit,#8b7bff) 55%,#000));color:#fff}
+.scAppIcon svg{width:20px;height:20px}
+.scPushText{display:flex;flex-direction:column;gap:2px;min-width:0}
+.scPushMeta{display:flex;justify-content:space-between;font-size:11px;color:#8a8a8e;text-transform:uppercase;letter-spacing:.04em}
+.scPushText strong{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.scPushText span:last-child{font-size:13px;line-height:1.35;color:#333}
+.scMail{border-radius:18px;background:#fbfaf7;color:#141414;box-shadow:0 30px 60px -18px rgba(0,0,0,.85);overflow:hidden}
+.scMailBar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #ece8df;font-size:11px;color:#86827a}
+.scMailBar b{color:#141414;font-weight:600}
+.scMailBar i{margin-left:auto;font-style:normal}
+.scDot{width:18px;height:18px;border-radius:5px;background:var(--audit,#8b7bff)}
+.scMailBody{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.scMailTitle{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.scTimer{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#fde9cc;color:#8a4b00;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px}
+.scItem{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:9px;border-radius:12px;background:#f1eee7}
+.scThumb{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--audit,#8b7bff),color-mix(in srgb,var(--audit,#8b7bff) 50%,#000));color:#fff}
+.scThumb svg{width:18px;height:18px}
+.scItem div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.scItem strong{font-size:13px;font-weight:600}
+.scItem div span{font-size:11px;color:#86827a}
+.scPrice{font-size:13px;font-weight:600}
+.scCta{display:block;text-align:center;padding:10px;border-radius:10px;background:#141414;color:#fff;font-size:13px;font-weight:600}
+@keyframes scPulse{from{transform:scale(1);opacity:.9}
+to{transform:scale(1.55);opacity:0}
+}
+@keyframes scRise{from{opacity:0;transform:translateY(16px) rotate(-1.5deg)}
+to{opacity:1;transform:translateY(0) rotate(-1.5deg)}
+}
+@media (prefers-reduced-motion:reduce){.leak .scNode::before,.scFix{animation:none}
+}
+@media (max-width:520px){.sc{padding:16px 14px 0;border-radius:22px}
+.scNode{width:38px;height:38px}
+.scNode svg{width:16px;height:16px}
+.scJourney::before{top:18px}
+.scName{font-size:11.5px}
+.scStatus{font-size:9px}
+.scLeakBig{font-size:17px}
+}
