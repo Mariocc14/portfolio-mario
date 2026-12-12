@@ -13,18 +13,48 @@ export type AuditSample = {
   steps: { icon: SampleIcon; name: string; status: string; state: "ok" | "leak" | "lost" }[];
   leak: { label: string; headline: string };
   fix:
-    | { kind: "push"; brand: string; title: string; body: string }
+    | {
+        kind: "push";
+        brand: string;
+        title: string;
+        body: string;
+        /** Thumbnail shown on the right of the notification, as iOS does for rich pushes. */
+        image?: string;
+      }
     | {
         kind: "email";
         brand: string;
+        /** Who the email is addressed to, as the mail client header shows it. Defaults to "you". */
+        to?: string;
+        /** Subject line as it shows in the mail client header. */
+        subject: string;
         title: string;
-        timer: string;
-        itemIcon: SampleIcon;
-        item: string;
-        itemSub: string;
-        price: string;
+        /** A live countdown, for held seats and carts. */
+        countdown?: { label: string; seconds: number };
+        /** Photo header of the email, for brands that sell an experience. */
+        hero?: { image: string; alt: string; kicker: string; name: string };
+        /** What this user did during the trial, for products that sell a habit. */
+        recap?: TrialRecap;
+        /** The thing being bought, as a ticket stub. */
+        stub?: { icon: SampleIcon; item: string; sub: string; price: string };
         cta: string;
+        /** Small print under the button. */
+        note?: string;
       };
+};
+
+/** The body of a trial-ending email built from the user's own activity. */
+export type TrialRecap = {
+  kicker: string;
+  total: { value: string; label: string };
+  /** Tasks closed on each day of the trial; null for the days still to come. */
+  days: (number | null)[];
+  stats: { value: string; label: string }[];
+  /** Teammates still active, named in the email. */
+  team: { initials: string; name: string; color: string }[];
+  teamNote: string;
+  /** What stops working when the trial ends. */
+  deadline: string;
 };
 
 export type Audit = {
@@ -91,6 +121,7 @@ export const audits: Audit[] = [
         brand: "yourapp",
         title: "Your cart is still here",
         body: "2 items saved for you. Finish checkout before they're gone.",
+        image: "/audit/sneakers.webp",
       },
     },
     get: [
@@ -176,12 +207,16 @@ export const audits: Audit[] = [
       fix: {
         kind: "email",
         brand: "yourvenue",
+        subject: "Your 2 seats for Jazz Night are still held",
         title: "Your seats are still held",
-        timer: "Held for 14:59",
-        itemIcon: "ticket",
-        item: "Jazz Night · Sat 21:00",
-        itemSub: "2 tickets · Row F",
-        price: "€58",
+        countdown: { label: "Held for", seconds: 14 * 60 + 59 },
+        hero: {
+          image: "/audit/jazz-night.webp",
+          alt: "A saxophonist playing on a small jazz club stage",
+          kicker: "Sat 21:00 · Main room",
+          name: "Jazz Night",
+        },
+        stub: { icon: "ticket", item: "Jazz Night · Sat 21:00", sub: "2 tickets · Row F", price: "€58" },
         cta: "Complete booking",
       },
     },
@@ -268,13 +303,27 @@ export const audits: Audit[] = [
       fix: {
         kind: "email",
         brand: "yourproduct",
-        title: "Your trial ends in 3 days",
-        timer: "3 days left",
-        itemIcon: "card",
-        item: "Keep everything you've set up",
-        itemSub: "4 projects · 2 teammates",
-        price: "Pro",
+        to: "Alex",
+        subject: "Alex, your workspace goes read-only on Friday",
+        title: "Alex, here's what you built in 11 days",
+        recap: {
+          kicker: "Your trial · Day 11 of 14",
+          total: { value: "38", label: "tasks closed" },
+          days: [2, 4, 1, 5, 3, 0, 1, 4, 6, 5, 7, null, null, null],
+          stats: [
+            { value: "4", label: "projects" },
+            { value: "6", label: "automations" },
+            { value: "2", label: "teammates" },
+          ],
+          team: [
+            { initials: "P", name: "Priya", color: "#8fa0ff" },
+            { initials: "S", name: "Sam", color: "#f2b45a" },
+          ],
+          teamNote: "are still working in Q3 launch",
+          deadline: "On Friday, projects and automations go read-only.",
+        },
         cta: "Keep my workspace",
+        note: "Pro · €12 per seat a month · Cancel anytime",
       },
     },
     get: [
