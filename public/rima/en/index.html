@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rima: write song lyrics with a syllable counter and rhyme finder</title>
+<meta name="description" content="Write your song lyrics right here: Rima counts syllables, shows your rhyme scheme and asks questions when you're stuck. Free, no sign-up.">
+<link rel="canonical" href="https://www.marioclv.com/rima/en">
+<link rel="alternate" hreflang="es" href="https://www.marioclv.com/rima">
+<link rel="alternate" hreflang="en" href="https://www.marioclv.com/rima/en">
+<link rel="alternate" hreflang="x-default" href="https://www.marioclv.com/rima/en">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rima">
+<meta property="og:title" content="Rima: write song lyrics with a syllable counter and rhyme finder">
+<meta property="og:description" content="Write your song lyrics right here: Rima counts syllables, shows your rhyme scheme and asks questions when you're stuck. Free, no sign-up.">
+<meta property="og:url" content="https://www.marioclv.com/rima/en">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.marioclv.com/rima/og-en.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/rima/icon-64.png" type="image/png"><link rel="apple-touch-icon" href="/rima/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>:root{--paper:#fafaf7;--ink:#161616;--text:#1f1f1e;--muted:#63625e;--soft:#3d3c39;--hair:#e6e4dd;--border:#d3d1c9;--card:#f0efea;--sheet:#fff;--accent:#ff9a6c;--on:#161616;
+--r0:#ffcbb0;--r1:#c9c3f2;--r2:#bfddc4;--r3:#f5c6d3;--r4:#b8d8f0;--r5:#f3de9f;
+--sans:"Geist",-apple-system,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--out:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,5vw,72px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#111110;--ink:#f2f1ed;--text:#e8e7e2;--muted:#a19f99;--soft:#c9c7c0;--hair:#2a2a28;--border:#42413d;--card:#232321;--sheet:#191918}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+input,textarea{caret-color:var(--accent)}::placeholder{color:var(--muted);opacity:1}
+h1,h2,h3,p{margin:0}h1,h2{color:var(--ink);font-weight:600;letter-spacing:-.035em;text-wrap:balance}p{text-wrap:pretty}
+h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.04}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;z-index:9}.skip:focus{left:16px}
+.mark{font:500 1.3rem var(--mono);letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:baseline;gap:3px}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+header{display:flex;align-items:center;gap:28px;padding-block:22px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:.95rem}header nav a{text-decoration:none;color:var(--soft);padding:8px 0}header nav a:hover{color:var(--ink);text-decoration:underline}
+.lang{font:500 .85rem var(--mono);border:1px solid var(--border);border-radius:99px;padding:5px 12px!important}
+.hero{padding-block:clamp(20px,4vh,52px) clamp(36px,6vh,64px)}
+.verse{font-size:clamp(1.25rem,5.3vw,4.85rem);line-height:1;letter-spacing:-.04em;display:grid;gap:.2em;text-wrap:wrap}
+.ln{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.32em}
+.bub{display:grid;place-items:center;font:500 .25em/1 var(--sans);font-style:normal;letter-spacing:0;min-width:2.3em;height:2.3em;border-radius:99px;background:var(--c);color:var(--on);font-variant-numeric:tabular-nums}
+.verse .bub{font-size:max(.25em,13px)}
+.verse mark{color:inherit;display:inline-block;border-radius:.16em;padding:.03em .12em .11em;margin:0 -.04em 0 -.06em;background:linear-gradient(var(--c),var(--c)) no-repeat 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--on)}
+.lab{font:400 .95rem var(--mono);letter-spacing:0;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.verse mark{animation:sweep .9s var(--out) backwards;animation-delay:calc(.25s + var(--i)*.16s)}.verse .bub{animation:pop .6s var(--out) backwards;animation-delay:calc(.35s + var(--i)*.16s)}
+@keyframes sweep{from{background-size:0 100%;color:var(--ink)}}@keyframes pop{from{transform:scale(.5)}}}
+.lead{display:grid;grid-template-columns:minmax(0,34rem) auto;justify-content:space-between;align-items:end;gap:28px 48px;margin-top:clamp(24px,4vh,44px)}
+.lead p{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.5;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none;transition:transform .25s var(--out),background .2s}
+.btn:hover{background:var(--soft)}.btn:active{transform:scale(.97)}
+.soon{font-size:.95rem;color:var(--soft)}
+.sheet{background:var(--sheet);border:1px solid var(--border);border-radius:28px;box-shadow:0 30px 70px -30px rgb(30 25 15/.22);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);min-height:560px;overflow:hidden}
+.paper{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;min-width:0}
+.idea{display:block;resize:none;overflow:hidden;field-sizing:content;line-height:1.3;width:100%;border:0;background:none;font-size:1.3rem;font-weight:500;letter-spacing:-.015em;padding:4px 0;color:var(--ink);border-radius:4px}
+.bar{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:18px}.bar button,.txt{font-size:.9rem;color:var(--muted);text-decoration:underline;text-decoration-color:var(--border);padding:6px 0;min-height:32px}.bar button:hover,.txt:hover{color:var(--ink)}
+.sec{margin-top:14px}.sec+.sec{margin-top:30px}
+.sech{display:flex;align-items:center;gap:10px;font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--hair);color:var(--ink)}
+.sech::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--border)}.sec.on .sech::before{background:var(--ink);border-color:var(--ink)}.sech span{color:var(--muted);letter-spacing:.04em}
+.line{display:grid;grid-template-columns:34px minmax(0,1fr) auto 32px;gap:12px;align-items:start;border-bottom:1px solid var(--hair);padding:11px 0}
+.line .bub{font-size:.85rem;min-width:34px;height:28px;margin-top:1px;transition:background .3s}.line textarea{border:0;background:none;resize:none;width:100%;padding:2px 0;font-size:1.15rem;line-height:1.4;overflow:hidden;display:block;field-sizing:content;border-radius:4px}
+.line .lab{font-size:.85rem;padding-top:5px}.x{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--muted);margin-top:-1px}.x:hover{background:var(--card);color:var(--ink)}
+.note{grid-column:2/-1;font-size:.92rem;color:var(--muted);margin-top:-4px}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid var(--border);border-radius:99px;padding:0 16px;min-height:40px;font-size:.93rem;color:var(--soft);transition:background .2s}.pill:hover{background:var(--card);color:var(--ink)}.pill[aria-expanded=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.coach{background:var(--card);padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.who{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:.95rem}.who i{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--on)}
+.ask{font-size:1.35rem;line-height:1.3;font-weight:500;letter-spacing:-.015em;color:var(--ink);min-height:2.6em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--sheet);border-radius:99px;min-height:38px;padding:0 15px;font-size:.97rem;transition:background .2s}.chip:hover{background:var(--c,var(--accent));color:var(--on)}
+.small{font-size:.9rem;color:var(--muted);line-height:1.45}
+.draft{margin-top:auto;display:flex;gap:10px;padding-top:26px}.draft input{flex:1;min-width:0;height:54px;border-radius:99px;border:1px solid var(--border);background:var(--sheet);padding:0 22px;font-size:1.08rem}
+.draft input:focus{outline:2px solid var(--ink);outline-offset:-1px;border-radius:99px}
+.send{flex:none;width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;transition:transform .25s var(--out)}.send:hover{transform:translateY(-2px)}.send:disabled{background:var(--card);color:var(--muted);cursor:default;transform:none}
+.under{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px}
+.big{background:var(--accent);color:var(--on);margin-top:clamp(72px,11vw,150px);padding-block:clamp(56px,9vw,120px)}
+.big h2{color:var(--on);font-size:clamp(1.25rem,2vw,1.6rem);letter-spacing:-.015em;line-height:1.3;max-width:34ch}
+.big blockquote{margin:clamp(28px,4vw,52px) 0;font-size:clamp(2.2rem,7vw,5.6rem);line-height:1.04;letter-spacing:-.04em;font-weight:600;min-height:3.15em;text-wrap:balance;max-width:17ch}
+.big blockquote.in{animation:ask .55s var(--out)}@keyframes ask{from{filter:blur(10px);opacity:.2;transform:translateY(.12em)}}
+.big .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}.big .btn{background:var(--on);color:#fff}.big .btn:hover{background:#3a2a22}.big p{max-width:46ch}.big :focus-visible{outline-color:var(--on)}
+.find{padding-block:clamp(72px,11vw,150px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 72px}
+.find p{color:var(--soft);margin-top:18px;max-width:44ch}
+.word{width:100%;border:0;border-bottom:2px solid var(--ink);background:none;font-size:clamp(2.2rem,5.4vw,4.2rem);font-weight:600;letter-spacing:-.04em;padding:0 0 .08em;color:var(--ink);border-radius:0}.word:focus{outline:0;border-color:var(--accent)}
+.res{display:flex;align-items:baseline;gap:12px;margin:18px 0 22px}.res .bub{font-size:.95rem;height:32px;padding:0 12px}
+.grp+.grp{margin-top:26px}.grp .small{margin-bottom:10px}
+.find .chip{background:var(--card);font-size:1.08rem;min-height:44px;padding:0 18px}.find .chip:hover{background:var(--c)}
+.app{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px 80px;align-items:center}
+.phones{display:flex;justify-content:center;padding-bottom:40px}.phones img{width:min(52%,290px);height:auto;border-radius:clamp(28px,4.4vw,44px);border:1px solid var(--border);box-shadow:0 30px 60px -24px rgb(30 25 15/.3);background:#fafaf7}.phones img+img{margin:72px 0 -40px -12%}
+dl{margin:34px 0 0}dl div{padding:18px 0;border-top:1px solid var(--hair)}dt{font-weight:600;color:var(--ink);letter-spacing:-.01em}dd{margin:4px 0 0;color:var(--soft)}
+.app .cta{margin-top:26px}
+.faq{padding-block:clamp(72px,11vw,150px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 72px}
+details{border-top:1px solid var(--border)}details:last-child{border-bottom:1px solid var(--border)}summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:1.15rem;font-weight:500;color:var(--ink);position:relative}summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:1.5px;background:currentColor;transition:transform .3s var(--out)}summary::after{transform:rotate(90deg)}details[open] summary::after{transform:none}
+details p{padding:0 40px 24px 0;color:var(--soft);max-width:65ch}
+.soon a,footer a{display:inline-block;padding:6px 0}
+footer{border-top:1px solid var(--hair);padding-block:30px 44px}footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;font-size:.95rem;color:var(--soft)}footer .mark{margin-right:auto}
+.doc{max-width:720px;margin:0 auto;padding:20px 24px 90px}.doc h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.08;margin:28px 0 20px}.doc h2{font-size:1.35rem;letter-spacing:-.015em;line-height:1.25;margin:44px 0 10px}.doc p,.doc li{margin:0 0 14px;max-width:68ch}.doc ul{padding-left:1.2em}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.paper{order:0}.coach{order:1}.find,.app,.faq{grid-template-columns:minmax(0,1fr)}.lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){header nav a:not(.lang){display:none}.verse .lab{display:none}.verse{font-size:clamp(1.1rem,6.2vw,3.2rem);gap:.34em}.sheet{border-radius:22px;margin-inline:-8px}.line{grid-template-columns:32px minmax(0,1fr) auto 28px;gap:8px}.phones img{width:56%}.draft{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rima","url":"https://www.marioclv.com/rima/en","description":"Write your song lyrics right here: Rima counts syllables, shows your rhyme scheme and asks questions when you're stuck. Free, no sign-up.","applicationCategory":"MusicApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://www.marioclv.com/rima/icon-512.png","author":{"@type":"Person","name":"Mario Calvo","url":"https://www.marioclv.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Rima write the lyrics for me?","acceptedAnswer":{"@type":"Answer","text":"No. The coach asks questions, shows you rhymes and flags worn-out phrases. In the app you can ask for an example line when you're stuck, but you decide whether and how to use it."}},{"@type":"Question","name":"How does it count syllables?","acceptedAnswer":{"@type":"Answer","text":"The way they're usually sung, not the way they're spelled. Fire counts as one, walked as one and every as two. Rare words and names can be off by one."}},{"@type":"Question","name":"What is a rhyme scheme?","acceptedAnswer":{"@type":"Answer","text":"The pattern of line endings. Lines that rhyme share a letter, so AABB means two couplets and ABAB means alternating rhymes. Rima gives each rhyme a color and writes the scheme at the top of the section."}},{"@type":"Question","name":"Can I write in Spanish?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rima recognizes the language of your lyrics and switches rules, including joining vowels between words the way Spanish is sung."}},{"@type":"Question","name":"Where is what I write here saved?","acceptedAnswer":{"@type":"Answer","text":"In your browser. There's no account and your lyrics don't leave your device. Clearing your browser data deletes them, so copy them when you're done."}},{"@type":"Question","name":"When is the app coming out?","acceptedAnswer":{"@type":"Answer","text":"Very soon, for iPhone with iOS 17 or later, in English and Spanish."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#write">Skip to the editor</a>
+<header class="wrap"><a class="mark" href="/rima/en" aria-label="Rima">rima</a>
+<nav><a href="#write">Write</a><a href="#rhymes-tool">Find rhymes</a><a href="#app">The app</a><a class="lang" href="/rima" hreflang="es" aria-label="Versión en español">ES</a></nav></header>
+<main>
+<section class="hero wrap">
+<h1 class="verse"><span class="ln" style="--c:var(--r0);--i:0"><i class="bub" aria-hidden="true">3</i><span>Write the <mark>song</mark></span><span class="lab" aria-hidden="true">-ong</span></span>
+<span class="ln" style="--c:var(--r1);--i:2"><i class="bub" aria-hidden="true">5</i><span>that won’t let you <mark>sleep.</mark></span><span class="lab" aria-hidden="true">-eep</span></span>
+<span class="ln" style="--c:var(--r0);--i:1"><i class="bub" aria-hidden="true">4</i><span>Say what went <mark>wrong,</mark></span><span class="lab" aria-hidden="true">-ong</span></span>
+<span class="ln" style="--c:var(--r1);--i:3"><i class="bub" aria-hidden="true">6</i><span>the lines are yours to <mark>keep.</mark></span><span class="lab" aria-hidden="true">-eep</span></span></h1>
+<div class="lead"><p>Rima counts your syllables, shows what rhymes with what and asks you questions when you get stuck. You write the lyrics.</p><div class="cta"><a class="btn" data-cta="write_hero" href="#write">Start writing</a><span class="soon">Coming soon to iPhone. <a data-cta="notify_hero" href="mailto:mario@workwithmarioclv.com?subject=Let%20me%20know%20when%20Rima%20is%20out&amp;body=Hi%20Mario%2C%20let%20me%20know%20when%20Rima%20is%20on%20the%20App%20Store.">Let me know</a></span></div></div>
+</section>
+
+<section class="wrap" id="write" aria-labelledby="ed">
+<h2 class="sr" id="ed">Write your lyrics</h2>
+<div class="sheet">
+<div class="paper">
+<textarea class="idea" id="idea" rows="1" aria-label="What's the song about?" placeholder="What's the song about?" autocomplete="off" maxlength="140">Moving to a new city, chasing something better</textarea>
+<div class="bar"><button type="button" id="copy">Copy lyrics</button><button type="button" id="clear">Start from scratch</button></div>
+<div id="song"><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<div class="add" role="group" aria-label="Add section"><button type="button" class="pill" data-add="chorus">+ Chorus</button><button type="button" class="pill" data-add="verse">+ Verse</button><button type="button" class="pill" data-add="bridge">+ Bridge</button></div>
+<form class="draft" id="form"><input id="draft" aria-label="Write the next line" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="200"><button class="send" id="send" aria-label="Add line" disabled><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></form>
+</div>
+<aside class="coach" aria-label="Coach">
+<div class="who"><i><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5c.7 5 3.5 7.8 8.5 8.5-5 .7-7.8 3.5-8.5 8.5-.7-5-3.5-7.8-8.5-8.5 5-.7 7.8-3.5 8.5-8.5z"/></svg></i>Coach</div>
+<p class="ask" id="ask">And inside, how are you?</p>
+<div class="acts"><button type="button" class="pill" id="next">Another idea</button><button type="button" class="pill" id="rhymes" aria-expanded="false" aria-controls="words">Suggest rhyme</button></div>
+<div id="words" hidden><p class="small" id="wordsLabel" style="margin-bottom:10px"></p><div class="chips" id="wordList"></div></div>
+<p class="small" style="margin-top:auto">In the app, the coach reads your lyrics and asks about them.</p>
+</aside>
+</div>
+<p class="small under">What you write stays in this browser. It isn't sent anywhere.</p><p class="sr" id="live" aria-live="polite"></p>
+</section>
+
+<section class="big"><div class="wrap">
+<h2>The coach doesn't write your song. It asks about what you haven't said yet.</h2>
+<blockquote id="bigq" aria-live="polite">What do you never tell anyone?</blockquote>
+<div class="row"><button type="button" class="btn" id="another" data-cta="another_question">Another question</button><p>Answer it in one line and you've got somewhere to go.</p></div>
+</div></section>
+
+<section class="find wrap" id="rhymes-tool">
+<div><h2>Find what rhymes</h2><p>Type a word. Rima matches by sound, not spelling, so night rhymes with height, and love doesn't rhyme with move.</p></div>
+<div><input class="word" id="word" aria-label="Word" value="tonight" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30">
+<div class="res"><span class="bub" id="key" hidden></span><span class="small" id="count" role="status"></span></div><div id="found"></div></div>
+</section>
+
+<section class="app wrap" id="app">
+<div class="phones"><img src="/rima/line.webp" alt="Rima on iPhone: the coach suggests a line to continue the verse" width="603" height="1311" loading="lazy" decoding="async"><img src="/rima/idea-en.webp" alt="Rima on iPhone: choosing what the song is about" width="603" height="1311" loading="lazy" decoding="async"></div>
+<div><h2>On your iPhone, the whole song</h2><p style="margin-top:18px;color:var(--soft)">This page is a taste. The app keeps all your songs and goes wherever the line comes to you.</p>
+<dl><div><dt>Ask for a line</dt><dd>When you're stuck, AI offers one that follows your story and rhymes with what came before. Use it, change it or bin it.</dd></div><div><dt>Write over your beat</dt><dd>Paste a YouTube link or import audio. It plays on loop and Rima looks for the BPM and key.</dd></div><div><dt>Start with an idea</dt><dd>Pick a style, a topic and a mood. Not sure what to write about? It suggests topics.</dd></div><div><dt>Your songs, safe</dt><dd>With no account they stay on your iPhone. Sign in with Apple to back them up to the cloud.</dd></div></dl>
+<div class="cta"><span class="soon">Coming soon to iPhone. <a data-cta="notify_app" href="mailto:mario@workwithmarioclv.com?subject=Let%20me%20know%20when%20Rima%20is%20out&amp;body=Hi%20Mario%2C%20let%20me%20know%20when%20Rima%20is%20on%20the%20App%20Store.">Let me know</a></span></div></div>
+</section>
+
+<section class="faq wrap"><h2>Questions</h2><div><details><summary>Does Rima write the lyrics for me?</summary><p>No. The coach asks questions, shows you rhymes and flags worn-out phrases. In the app you can ask for an example line when you're stuck, but you decide whether and how to use it.</p></details><details><summary>How does it count syllables?</summary><p>The way they're usually sung, not the way they're spelled. Fire counts as one, walked as one and every as two. Rare words and names can be off by one.</p></details><details><summary>What is a rhyme scheme?</summary><p>The pattern of line endings. Lines that rhyme share a letter, so AABB means two couplets and ABAB means alternating rhymes. Rima gives each rhyme a color and writes the scheme at the top of the section.</p></details><details><summary>Can I write in Spanish?</summary><p>Yes. Rima recognizes the language of your lyrics and switches rules, including joining vowels between words the way Spanish is sung.</p></details><details><summary>Where is what I write here saved?</summary><p>In your browser. There's no account and your lyrics don't leave your device. Clearing your browser data deletes them, so copy them when you're done.</p></details><details><summary>When is the app coming out?</summary><p>Very soon, for iPhone with iOS 17 or later, in English and Spanish.</p></details></div></section>
+</main>
+<footer><div class="wrap"><a class="mark" href="/rima/en" aria-label="Rima">rima</a><a href="/rima/en/support">Support</a><a href="/rima/en/privacy">Privacy</a><span>Made by <a href="/">Mario Calvo</a></span></div></footer>
+<script type="application/json" id="t">{"lang":"en","kinds":{"verse":"Verse","chorus":"Chorus","bridge":"Bridge"},"example":{"idea":"Moving to a new city, chasing something better","active":0,"sections":[{"kind":"verse","lines":["Packed my whole life in a duffel bag tonight","Mama on the porch, she was killin the light","Four hundred miles and a half tank of gas"]}]},"syl":"{n} syllables","lineN":"Line {n}","del":"Delete line","delN":"Delete line {n}","write":"Write in {s}…","clear":"Start from scratch","undo":"Undo","copy":"Copy lyrics","copied":"Copied","copyFail":"Couldn't copy","suggest":"Suggest rhyme","hide":"Hide rhymes","wordsIn":"Words on {r}","exact":"Perfect rhymes","loose":"Near rhymes","typeWord":"Type a word to see its rhymes.","noRhymes":"We don't have rhymes for this one. Try another word.","open":{"verse":"What's on your mind today?","chorus":"What's the line you want to stick?","bridge":"What haven't you said in this song yet?"},"openTip":"With a scene, a feeling or a straight line. Concrete hits harder.","q":["What do you see? What do you feel?","What weighs on you the most?","And inside, how are you?","Why are you there? Tell it with one detail.","What exact picture do you have of what you left behind?","What do you never tell anyone?","What's really on your mind at 4 a.m.?","If someone remembers just one line, which is it?","What happens next?","Who else is in this scene?"],"chorusQ":["If the song were a single line, what would it be?","Could a crowd scream it back? Try repeating a word.","What image sums up everything in your verses?","How would you say it shorter?"],"tips":{"start":"Good start. Stay on {r} to tie the first two together.","streak":"That's {n} in a row on {r}. Switch the rhyme to mark the turn.","two":"Two on {r}. One more and the block is closed.","closed":"Couplet closed on {r}. Good moment to open a new rhyme.","fresh":"New rhyme: {r}. Match it in the next line so it lands."},"cliches":[["broken heart","“Broken heart” is overused. What exactly broke?"],["forever and ever","“Forever and ever” is a cliché. How long is forever for you?"],["a million things","“A million things” is generic. Name one."],["like never before","“Like never before” doesn't say how. Find an image."],["i don't know why","“I don't know why” hides what you do know. Say it."]],"big":["What do you never tell anyone?","What's really on your mind at 4 a.m.?","What picture do you have of what you left behind?","Who else is in this scene?","How would you say it shorter?","What weighs on you the most?"]}</script>
+<script type="module" src="/rima/app.js?v=38c0c7ee"></script>
+</body></html>

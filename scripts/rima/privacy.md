@@ -1,0 +1,54 @@
+# Rima privacy policy
+
+Last updated: December 15, 2026
+
+Rima is an app for writing songs with a coach that asks you questions and teaches you technique. You write the lyrics. This policy explains what data the app uses, what for, and what you can do about it.
+
+## Who is responsible
+
+The data controller is Mario Calvo, who you can reach at mario@workwithmarioclv.com. Write to that address with any question or request about your data.
+
+## What is stored on your iPhone
+
+Your songs (idea, genre, mood, sections and lines), the beats you import from Files, your settings and your profile (artist name, favorite genres and language) are stored on your iPhone. If you don't sign in, your songs are not backed up to any server. If you delete the app or use "Delete account and data", they are gone.
+
+## What leaves your iPhone and why
+
+**AI coach.** When the AI coach is on, the section you are working on is sent to our server as you write: the lines in that section, the song's idea, genre, mood, the images you chose and the text of the other sections. The server passes it to Anthropic (the provider of the Claude AI model) to generate the questions, tips, notes on your lines and spelling fixes, and returns the answer to you. The same happens when you tap "Suggest line": that information is sent so it can suggest example lines. Neither we nor the server store your lyrics for this. Anthropic processes them as our provider and does not use them to train its models. You can turn the AI coach off in Profile and the app keeps working offline, with rhymes and syllables only.
+
+**Account and cloud backup.** Signing in is optional. If you sign in with Apple, we store your account (an identifier Apple gives us and your email, or the anonymous relay address if you choose to hide it) and a copy of your songs and profile, so you don't lose them and can get them back on another iPhone. For beats, only the title, tempo, key and YouTube link are copied; audio files stay on your iPhone. That copy is deleted when you use "Delete account and data".
+
+**Ideas to get started.** If you tap "Suggest new ones" when creating a song with the AI coach on, the chosen genre (and the ideas you have already seen) is sent so Anthropic can suggest new topics.
+
+**Usage limit.** To prevent abuse, the server counts how many times the coach is used per day from each device. To do that it stores an anonymous device identifier that iOS generates for this app (it can't be used to identify you in other apps), the date and the number of uses. It is deleted automatically after 31 days, or right away if you use "Delete account and data".
+
+**YouTube beats.** If you add a beat with a YouTube link, the app asks YouTube for the video title and plays it in YouTube's official player. In that case YouTube (Google) receives your request just as when you watch a video, and Google's privacy policy applies.
+
+**Reminders.** Writing reminders are local notifications: they are scheduled on your iPhone and don't go through any server.
+
+## What we don't do
+
+Rima has no ads, doesn't sell data, doesn't use analytics or cross-app tracking, and doesn't ask for your location. We only know your email if you sign in with Apple and choose to share it.
+
+## Who helps us provide the service
+
+- **Supabase**, which hosts the coach server, the usage counter, the accounts and the copy of your songs in the European Union (Frankfurt, Germany).
+- **Apple**, if you sign in with Apple.
+- **Anthropic**, which generates the AI coach's answers. It may process data outside the European Economic Area, with the safeguards required by the General Data Protection Regulation.
+- **Google (YouTube)**, only if you use YouTube beats.
+
+## Legal basis
+
+We use your data to provide the service you ask for when using the app (the coach, beats and, if you sign in, your account and cloud backup) and, for the usage limit, on the basis of our legitimate interest in preventing abuse and keeping the service running.
+
+## Your rights
+
+You can access, correct or delete your data, object to its use or ask us to limit it. The fastest way to delete everything is Profile → "Delete account and data". For anything else, write to mario@workwithmarioclv.com. If you think we haven't handled your data properly, you can complain to the Spanish Data Protection Agency (aepd.es) or your local data protection authority.
+
+## Children
+
+Rima is not intended for children under 14.
+
+## Changes
+
+If we change this policy, we'll update the date above and let you know in the app if the change is important.

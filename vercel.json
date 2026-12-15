@@ -25,6 +25,30 @@
       "destination": "/bark/ai-demo.html"
     },
     {
+      "source": "/rima",
+      "destination": "/rima/index.html"
+    },
+    {
+      "source": "/rima/en",
+      "destination": "/rima/en/index.html"
+    },
+    {
+      "source": "/rima/soporte",
+      "destination": "/rima/soporte/index.html"
+    },
+    {
+      "source": "/rima/en/support",
+      "destination": "/rima/en/support/index.html"
+    },
+    {
+      "source": "/rima/privacidad",
+      "destination": "/rima/privacidad/index.html"
+    },
+    {
+      "source": "/rima/en/privacy",
+      "destination": "/rima/en/privacy/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/"
     }
