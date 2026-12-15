@@ -7,7 +7,7 @@ export const es = {
   title: "Rima: escribe letras de canciones con contador de sílabas y rimas",
   desc: "Escribe la letra de tu canción aquí mismo: Rima cuenta las sílabas, marca qué rima con qué y te hace preguntas cuando te atascas. Gratis y sin registro.",
   skip: "Ir al editor", write: "escribir", rhymesId: "rimas", nav: [["Escribir", "#escribir"], ["Buscar rimas", "#rimas"], ["La app", "#app"]],
-  verse: [["Escribe la", "canción"], ["que no te deja", "dormir."], ["Tú pones la", "emoción"], ["y Rima, por dónde", "seguir."]],
+  verse: [["Escribe la", "canción"], ["que no te deja", "dormir."], ["Tú pones la", "emoción"], ["y Rima te ayuda a", "seguir."]],
   lead: "Rima cuenta las sílabas, marca qué rima con qué y te hace preguntas cuando te atascas. La letra la escribes tú.",
   cta: "Escribir ahora", soon: "Muy pronto en iPhone.", notify: "Avísame", store: "Descargar en la App Store",
   mailSubject: "Avísame cuando salga Rima", mailBody: "Hola, Mario: avísame cuando Rima esté en la App Store.",
