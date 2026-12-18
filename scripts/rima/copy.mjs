@@ -1,5 +1,5 @@
 /* Textos de la web de Rima. Cuando la app esté publicada, pon aquí su enlace y vuelve a generar. */
-export const APP_STORE_URL = "";
+export const APP_STORE_URL = "https://apps.apple.com/app/rima-componer-canciones/id6847812709";
 export const MAIL = "mario@workwithmarioclv.com";
 
 export const es = {
@@ -9,7 +9,7 @@ export const es = {
   skip: "Ir al editor", write: "escribir", rhymesId: "rimas", nav: [["Escribir", "#escribir"], ["Buscar rimas", "#rimas"], ["La app", "#app"]],
   verse: [["Escribe la", "canción"], ["que no te deja", "dormir."], ["Tú pones la", "emoción"], ["y Rima te ayuda a", "seguir."]],
   lead: "Rima cuenta las sílabas, marca qué rima con qué y te hace preguntas cuando te atascas. La letra la escribes tú.",
-  cta: "Escribir ahora", soon: "Muy pronto en iPhone.", notify: "Avísame", store: "Descargar en la App Store",
+  cta: "Escribir ahora", soon: "Muy pronto en iPhone.", notify: "Avísame", store: "Descargar en la App Store", badge: "es-es",
   mailSubject: "Avísame cuando salga Rima", mailBody: "Hola, Mario: avísame cuando Rima esté en la App Store.",
   edTitle: "Escribe tu letra", idea: "¿De qué va la canción?", copy: "Copiar letra", clear: "Empezar de cero", undo: "Deshacer",
   coach: "Coach", next: "Otra idea", suggest: "Sugerir rima", send: "Añadir línea", draft: "Escribe la siguiente línea",
@@ -34,7 +34,7 @@ export const es = {
     ["¿Qué diferencia hay entre rima consonante y asonante?", "En la consonante coincide todo desde la última vocal acentuada: canción y corazón. En la asonante solo coinciden las vocales: casa y nada. En las canciones se usan las dos, y Rima detecta ambas."],
     ["¿Puedo escribir en inglés?", "Sí. Rima reconoce el idioma de la letra y cambia las reglas. En inglés rima por sonido, así que night rima con height."],
     ["¿Dónde se guarda lo que escribo aquí?", "En tu navegador. No hace falta cuenta y la letra no sale de tu dispositivo. Si borras los datos del navegador, se pierde, así que copia la letra cuando la tengas."],
-    ["¿Cuándo sale la app?", "Muy pronto, para iPhone con iOS 17 o posterior, en español y en inglés."],
+    ["¿Cuánto cuesta la app?", "Descargarla y escribir es gratis, sin límite, y tienes 15 usos de IA al día. Rima Pro sube a 300 usos al día por 9,99 € al mes o 49,99 € al año, con 3 días de prueba gratis. Funciona en iPhone con iOS 17 o posterior, en español y en inglés."],
   ],
   support: ["Soporte", "/rima/soporte"], privacy: ["Privacidad", "/rima/privacidad"], by: "Hecha por",
   supportTitle: "Soporte de Rima", supportDesc: "Ayuda con Rima, la app para escribir canciones: contacto, privacidad y cómo borrar tu cuenta.",
@@ -63,7 +63,7 @@ export const en = {
   skip: "Skip to the editor", write: "write", rhymesId: "rhymes", nav: [["Write", "#write"], ["Find rhymes", "#rhymes"], ["The app", "#app"]],
   verse: [["Write the", "song"], ["that won’t let you", "sleep."], ["Say what went", "wrong,"], ["the lines are yours to", "keep."]],
   lead: "Rima counts your syllables, shows what rhymes with what and asks you questions when you get stuck. You write the lyrics.",
-  cta: "Start writing", soon: "Coming soon to iPhone.", notify: "Let me know", store: "Download on the App Store",
+  cta: "Start writing", soon: "Coming soon to iPhone.", notify: "Let me know", store: "Download on the App Store", badge: "en-us",
   mailSubject: "Let me know when Rima is out", mailBody: "Hi Mario, let me know when Rima is on the App Store.",
   edTitle: "Write your lyrics", idea: "What's the song about?", copy: "Copy lyrics", clear: "Start from scratch", undo: "Undo",
   coach: "Coach", next: "Another idea", suggest: "Suggest rhyme", send: "Add line", draft: "Write the next line",
@@ -88,7 +88,7 @@ export const en = {
     ["What is a rhyme scheme?", "The pattern of line endings. Lines that rhyme share a letter, so AABB means two couplets and ABAB means alternating rhymes. Rima gives each rhyme a color and writes the scheme at the top of the section."],
     ["Can I write in Spanish?", "Yes. Rima recognizes the language of your lyrics and switches rules, including joining vowels between words the way Spanish is sung."],
     ["Where is what I write here saved?", "In your browser. There's no account and your lyrics don't leave your device. Clearing your browser data deletes them, so copy them when you're done."],
-    ["When is the app coming out?", "Very soon, for iPhone with iOS 17 or later, in English and Spanish."],
+    ["How much does the app cost?", "Downloading it and writing are free, with no limit, and you get 15 AI uses a day. Rima Pro raises that to 300 a day, with a 3-day free trial; the App Store shows the price in your currency. It runs on iPhone with iOS 17 or later, in English and Spanish."],
   ],
   support: ["Support", "/rima/en/support"], privacy: ["Privacy", "/rima/en/privacy"], by: "Made by",
   supportTitle: "Rima support", supportDesc: "Help with Rima, the songwriting app: contact, privacy and how to delete your account.",

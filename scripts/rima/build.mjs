@@ -64,14 +64,16 @@ const header = (c, alt, home) => `<header class="wrap"><a class="mark" href="${c
 const footer = (c) => `<footer><div class="wrap"><a class="mark" href="${c.path}" aria-label="Rima">rima</a><a href="${c.support[1]}">${c.support[0]}</a><a href="${c.privacy[1]}">${c.privacy[0]}</a><span>${c.by} <a href="/">Mario Calvo</a></span></div></footer>`;
 
 const mailto = (c) => `mailto:${MAIL}?subject=${encodeURIComponent(c.mailSubject)}&amp;body=${encodeURIComponent(c.mailBody)}`;
+const BADGE = "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store";
 const store = (c, where) => APP_STORE_URL
-  ? `<a class="soon" data-cta="app_store_${where}" href="${APP_STORE_URL}">${c.store}</a>`
+  ? `<a class="store" data-cta="app_store_${where}" href="${APP_STORE_URL}"><picture><source media="(prefers-color-scheme: dark)" srcset="${BADGE}/white/${c.badge}"><img src="${BADGE}/black/${c.badge}" alt="${c.store}" height="48"${where === "hero" ? "" : ` loading="lazy"`} decoding="async"></picture></a>`
   : `<span class="soon">${c.soon} <a data-cta="notify_${where}" href="${mailto(c)}">${c.notify}</a></span>`;
 
 function landing(c) {
   const bars = analyse(c.verse.map((l) => l.join(" ")), c.lang);
   const ld = [
     { "@type": "WebApplication", name: "Rima", url: SITE + c.path, description: c.desc, applicationCategory: "MusicApplication", operatingSystem: "Web", inLanguage: ["es", "en"], isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, image: `${SITE}/rima/icon-512.png`, author: { "@type": "Person", name: "Mario Calvo", url: SITE } },
+    ...(APP_STORE_URL ? [{ "@type": "MobileApplication", name: "Rima: Componer Canciones", url: APP_STORE_URL, downloadUrl: APP_STORE_URL, applicationCategory: "MusicApplication", operatingSystem: "iOS 17", inLanguage: ["es", "en"], offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, image: `${SITE}/rima/icon-512.png`, author: { "@type": "Person", name: "Mario Calvo", url: SITE } }] : []),
     { "@type": "FAQPage", mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return `${head(c, { title: c.title, desc: c.desc, path: c.path, alt: c.other, ld })}
