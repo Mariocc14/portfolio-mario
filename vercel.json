@@ -49,6 +49,30 @@
       "destination": "/rima/en/privacy/index.html"
     },
     {
+      "source": "/rima/terminos",
+      "destination": "/rima/terminos/index.html"
+    },
+    {
+      "source": "/rima/en/terms",
+      "destination": "/rima/en/terms/index.html"
+    },
+    {
+      "source": "/rima/reembolsos",
+      "destination": "/rima/reembolsos/index.html"
+    },
+    {
+      "source": "/rima/en/refunds",
+      "destination": "/rima/en/refunds/index.html"
+    },
+    {
+      "source": "/rima/app",
+      "destination": "https://rima-web.vercel.app/rima/app"
+    },
+    {
+      "source": "/rima/app/:path*",
+      "destination": "https://rima-web.vercel.app/rima/app/:path*"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/"
     }

@@ -61,7 +61,7 @@ ${ld.map((x) => `<script type="application/ld+json">${json({ "@context": "https:
 
 const header = (c, alt, home) => `<header class="wrap"><a class="mark" href="${c.path}" aria-label="Rima">rima</a>
 <nav>${home ? c.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join("") : ""}<a class="lang" href="${alt}" hreflang="${c.lang === "es" ? "en" : "es"}" aria-label="${c.otherLabel}">${c.otherName}</a></nav></header>`;
-const footer = (c) => `<footer><div class="wrap"><a class="mark" href="${c.path}" aria-label="Rima">rima</a><a href="${c.support[1]}">${c.support[0]}</a><a href="${c.privacy[1]}">${c.privacy[0]}</a><span>${c.by} <a href="/">Mario Calvo</a></span></div></footer>`;
+const footer = (c) => `<footer><div class="wrap"><a class="mark" href="${c.path}" aria-label="Rima">rima</a><a href="${c.support[1]}">${c.support[0]}</a><a href="${c.privacy[1]}">${c.privacy[0]}</a><a href="${c.terms[1]}">${c.terms[0]}</a><a href="${c.refunds[1]}">${c.refunds[0]}</a><span>${c.by} <a href="/">Mario Calvo</a></span></div></footer>`;
 
 const mailto = (c) => `mailto:${MAIL}?subject=${encodeURIComponent(c.mailSubject)}&amp;body=${encodeURIComponent(c.mailBody)}`;
 const BADGE = "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store";
@@ -148,6 +148,8 @@ for (const [c, o] of [[es, en], [en, es]]) {
   pages.push([c.path, landing(c)]);
   pages.push([c.support[1], doc(c, { title: c.supportTitle, desc: c.supportDesc, path: c.support[1], alt: o.support[1] }, c.supportHtml)]);
   pages.push([c.privacy[1], doc(c, { title: c.privacyTitle, desc: c.privacyDesc, path: c.privacy[1], alt: o.privacy[1] }, md((await read(c.privacyMd)) + c.webPrivacy))]);
+  pages.push([c.terms[1], doc(c, { title: c.termsTitle, desc: c.termsDesc, path: c.terms[1], alt: o.terms[1] }, md(await read(c.termsMd)))]);
+  pages.push([c.refunds[1], doc(c, { title: c.refundsTitle, desc: c.refundsDesc, path: c.refunds[1], alt: o.refunds[1] }, md(await read(c.refundsMd)))]);
 }
 for (const [path, html] of pages) {
   const dir = join(out, path.replace(/^\/rima\/?/, ""));

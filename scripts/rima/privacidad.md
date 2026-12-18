@@ -38,6 +38,18 @@ Rima no tiene publicidad, no vende datos, no usa analítica ni rastreo entre app
 - **Apple**, si inicias sesión con Apple o te suscribes a Rima Pro.
 - **Anthropic**, que genera las respuestas del coach con IA. Puede tratar los datos fuera del Espacio Económico Europeo, con las garantías que exige el Reglamento General de Protección de Datos.
 - **Google (YouTube)**, solo si usas beats de YouTube.
+- **Google**, si entras en la web con tu cuenta de Google: recibimos tu email y tu nombre.
+- **Resend**, que envía el enlace para entrar en la web por email.
+- **Paddle**, que vende Rima Pro en la web como comerciante oficial: recibe tu email, tu país y los datos de pago (nosotros nunca vemos tu tarjeta) y guarda las facturas el tiempo que exige la ley.
+- **Vercel**, que sirve la web.
+
+## Rima en el navegador
+
+En marioclv.com/rima/app puedes usar Rima en el ordenador. Sin cuenta, tus canciones se guardan solo en ese navegador. Si entras con tu email o con Google, se guardan en tu cuenta, igual que en el iPhone, y aparecen en todos tus dispositivos.
+
+Si añades un beat desde un archivo, el audio no sale de tu ordenador: el tempo y la tonalidad se calculan en el navegador y el archivo se guarda solo ahí. Con tu canción solo se guarda el nombre del archivo, el tempo y la tonalidad. Si usas un enlace de YouTube, se guarda el enlace.
+
+Si te suscribes a Rima Pro en la web, guardamos el identificador de cliente y de suscripción de Paddle, el estado de la suscripción y su fecha de renovación, para saber qué plan tienes. Al borrar tu cuenta, tu suscripción web se cancela al final del periodo pagado.
 
 ## Base legal
 
