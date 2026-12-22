@@ -69,6 +69,10 @@
       "destination": "https://rima-web.vercel.app/rima/app"
     },
     {
+      "source": "/rima/app/",
+      "destination": "https://rima-web.vercel.app/rima/app/"
+    },
+    {
       "source": "/rima/app/:path*",
       "destination": "https://rima-web.vercel.app/rima/app/:path*"
     },
