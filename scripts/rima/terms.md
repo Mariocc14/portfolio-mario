@@ -1,12 +1,12 @@
 # Rima terms of use
 
-Last updated: 19 December 2026.
+Last updated: 22 December 2026.
 
 Rima is a songwriting tool, available as an iPhone app and in the browser at marioclv.com/rima/app. It is made by Mario Calvo. If you have any questions, write to mario@workwithmarioclv.com.
 
 ## Your account
 
-You can write without an account: your songs are saved only in your browser or on your iPhone. If you sign in with your email or with Google, your songs are saved to your account and you can open them on your other devices. You are responsible for what you do with your account. You can delete it at any time from your profile.
+You can write without an account: your songs are saved only in your browser or on your iPhone. If you sign in with your email, your songs are saved to your account and you can open them on your other devices. You are responsible for what you do with your account. You can delete it at any time from your profile.
 
 ## Your songs are yours
 

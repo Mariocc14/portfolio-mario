@@ -1,6 +1,6 @@
 # Política de reembolsos de Rima
 
-Última actualización: 19 de diciembre de 2026.
+Última actualización: 22 de diciembre de 2026.
 
 ## Compras en la web
 

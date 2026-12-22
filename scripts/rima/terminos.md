@@ -1,12 +1,12 @@
 # Términos de uso de Rima
 
-Última actualización: 19 de diciembre de 2026.
+Última actualización: 22 de diciembre de 2026.
 
 Rima es una herramienta para escribir canciones, disponible como app para iPhone y en el navegador en marioclv.com/rima/app. La hace Mario Calvo. Si tienes cualquier duda, escribe a mario@workwithmarioclv.com.
 
 ## Tu cuenta
 
-Puedes escribir sin cuenta: tus canciones se guardan solo en tu navegador o en tu iPhone. Si entras con tu email o con Google, tus canciones se guardan en tu cuenta y puedes abrirlas en tus otros dispositivos. Eres responsable de lo que hagas con tu cuenta. Puedes borrarla cuando quieras desde tu perfil.
+Puedes escribir sin cuenta: tus canciones se guardan solo en tu navegador o en tu iPhone. Si entras con tu email, tus canciones se guardan en tu cuenta y puedes abrirlas en tus otros dispositivos. Eres responsable de lo que hagas con tu cuenta. Puedes borrarla cuando quieras desde tu perfil.
 
 ## Tus canciones son tuyas
 

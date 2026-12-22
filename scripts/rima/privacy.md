@@ -1,6 +1,6 @@
 # Rima privacy policy
 
-Last updated: December 16, 2026
+Last updated: December 22, 2026
 
 Rima is an app for writing songs with a coach that asks you questions and teaches you technique. You write the lyrics. This policy explains what data the app uses, what for, and what you can do about it.
 
@@ -38,16 +38,18 @@ Rima has no ads, doesn't sell data, doesn't use analytics or cross-app tracking,
 - **Apple**, if you sign in with Apple or subscribe to Rima Pro.
 - **Anthropic**, which generates the AI coach's answers. It may process data outside the European Economic Area, with the safeguards required by the General Data Protection Regulation.
 - **Google (YouTube)**, only if you use YouTube beats.
-- **Google**, if you sign in on the web with your Google account: we receive your email and name.
-- **Resend**, which sends the sign-in link for the web by email.
+- **Brevo**, which sends the sign-in link for the web by email.
 - **Paddle**, which sells Rima Pro on the web as Merchant of Record: it receives your email, your country and your payment details (we never see your card) and keeps invoices for as long as the law requires.
 - **Vercel**, which serves the website.
+- **PostHog**, which counts website use anonymously.
 
 ## Rima in the browser
 
-At marioclv.com/rima/app you can use Rima on your computer. Without an account, your songs are saved only in that browser. If you sign in with your email or with Google, they are saved to your account, just like on iPhone, and appear on all your devices.
+At marioclv.com/rima/app you can use Rima on your computer. Without an account, your songs are saved only in that browser. If you sign in with your email, they are saved to your account, just like on iPhone, and appear on all your devices.
 
 If you add a beat from a file, the audio never leaves your computer: tempo and key are worked out in the browser and the file is stored only there. Only the file name, tempo and key are saved with your song. If you use a YouTube link, the link is saved.
+
+On the web we count anonymously which screens and features are used, without cookies, with PostHog (servers in the European Union). We never send what you write or anything that identifies you.
 
 If you subscribe to Rima Pro on the web, we store Paddle's customer and subscription IDs, the subscription status and its renewal date, so we know which plan you have. When you delete your account, your web subscription is cancelled at the end of the paid period.
 

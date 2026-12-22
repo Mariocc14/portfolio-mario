@@ -1,6 +1,6 @@
 # Rima refund policy
 
-Last updated: 19 December 2026.
+Last updated: 22 December 2026.
 
 ## Web purchases
 
