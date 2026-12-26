@@ -1,200 +1,75 @@
-/* Hero of the audit pages: the journey the audit logged (left) and the fix on a real-looking
-   iPhone (right). Read in three seconds: green steps work, the red one is where users are lost,
-   the phone is what the audit hands back. Each page sets --audit (its accent) on an ancestor.
+/* Hero of the audit pages: what happened to a customer (left) and the message that was missing on
+   a real-looking iPhone (right). Type and hairlines only; the one loud thing is the silence, in
+   coral. Each page sets --audit (its accent) on an ancestor, used inside the phone.
 
    Inside the phone every measure is in iOS points: --u is one point at this screen width
    (393pt across, as on an iPhone 15), so the phone stays true at any size. Text in the
-   notification and Mail runs at the "Larger Text" setting so it stays readable at hero size.
-
-   One moment of motion on load: the journey is logged step by step, the leak lights up, the
-   phone rises, its screen wakes and the fix arrives. */
+   notification and Mail runs at the "Larger Text" setting so it stays readable at hero size. */
 
 .sc {
-  --pw: clamp(220px, 17.5vw, 248px);
-  --ok: #3ecf8e;
-  --bad: #ff6b5e;
+  --pw: clamp(228px, 19vw, 264px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--pw);
+  column-gap: clamp(24px, 3vw, 44px);
   align-items: center;
   margin: 0;
   font-family: Geist, system-ui, sans-serif;
   color: #fafafa;
 }
 
-/* ---------- The report ---------- */
-.report {
-  position: relative;
-  z-index: 1;
-  margin-right: calc(var(--pw) * -0.22);
-  padding: 22px calc(var(--pw) * 0.22 + 18px) 20px 22px;
-  border-radius: 26px;
-  background:
-    radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
-    linear-gradient(180deg, #141418 0%, #0b0b0d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
-}
-.head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-}
-.head { flex-wrap: wrap; row-gap: 8px; }
-.pill {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(255, 107, 94, 0.12);
-  color: #ff8a7e;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 8px var(--bad); }
-
-.journey { list-style: none; margin: 22px 0 0; padding: 0; }
-.step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: center;
-  padding-bottom: 20px;
-  animation: stepIn 0.7s var(--ease) calc(0.15s + var(--i) * 0.14s) both;
-}
-.step:last-child { padding-bottom: 0; }
-/* The thread from one step to the next, drawn as the audit moves on. */
-.step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 17px;
-  top: 40px;
-  bottom: 4px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--ok);
-  transform-origin: top;
-  animation: draw 0.5s var(--ease) calc(0.35s + var(--i) * 0.14s) both;
-}
-.leak:not(:last-child)::before,
-.lost:not(:last-child)::before {
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0 4px, transparent 4px 8px);
-}
-.node {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #111114;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.7);
-}
-.node svg { width: 17px; height: 17px; }
-.ok .node { border-color: color-mix(in srgb, var(--ok) 60%, transparent); color: var(--ok); }
-.leak .node {
-  background: var(--bad);
-  border-color: var(--bad);
-  color: #1d0806;
-  box-shadow: 0 0 0 5px rgba(255, 107, 94, 0.16), 0 6px 26px rgba(255, 107, 94, 0.55);
-}
-.leak .node::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 107, 94, 0.55);
-  animation: pulse 2.2s ease-out 1.2s infinite both;
-}
-.lost .node { border-style: dashed; color: rgba(255, 255, 255, 0.3); }
-.stepText { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.stepName { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92); }
-.stepStatus { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10.5px; color: rgba(255, 255, 255, 0.42); }
-.ok .stepStatus { color: var(--ok); }
-.leak .stepStatus { color: #ff8a7e; }
-.lost .stepName { color: rgba(255, 255, 255, 0.5); }
-
-.leakBox {
-  grid-column: 2;
-  margin-top: 10px;
-  padding: 11px 13px;
+/* ---------- What happened ---------- */
+.head { font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+.journey { list-style: none; margin: 14px 0 0; padding: 0; }
+.journey li {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-radius: 13px;
-  background: linear-gradient(180deg, rgba(255, 107, 94, 0.16), rgba(255, 107, 94, 0.06));
-  border: 1px solid rgba(255, 107, 94, 0.3);
-  animation: unfold 0.7s var(--ease) 0.95s both;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
-.leakLabel { font-family: "Geist Mono", ui-monospace, monospace; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #ff8a7e; }
-.leakBig { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
-
+.stepName { font-size: 16px; line-height: 1.35; letter-spacing: -0.01em; }
+.stepStatus { font-size: 14px; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
+.leakBig {
+  margin: 4px 0 2px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: #ff8a7e;
+}
+.lost .stepName { color: rgba(255, 255, 255, 0.6); }
 .fixLabel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 22px 0 0;
-  font-family: "Geist Mono", ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--audit, #8b7bff);
-  animation: fadeIn 0.8s var(--ease) 2.4s both;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  text-wrap: balance;
 }
-.fixLabel svg { flex: none; width: 34px; height: 14px; animation: nudge 1.8s ease-in-out 3.2s infinite; }
 
 /* ---------- The phone ---------- */
-.phoneWrap {
-  position: relative;
-  z-index: 2;
-  width: var(--pw);
-  animation: rise 1.2s var(--ease) 0.9s both;
-}
 .phone {
   position: relative;
-  padding: calc(var(--pw) * 0.014);
+  width: var(--pw);
+  padding: calc(var(--pw) * 0.012);
   border-radius: calc(var(--pw) * 0.175);
-  /* Natural titanium: a brushed band catching light on two edges. */
-  background:
-    linear-gradient(140deg, #8a8c91 0%, #3a3b3f 18%, #1d1e21 42%, #5d5f64 62%, #1a1b1e 82%, #7b7d82 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 0 2px 1px rgba(0, 0, 0, 0.6),
-    0 2px 2px rgba(0, 0, 0, 0.4),
-    0 30px 60px -20px rgba(0, 0, 0, 0.9),
-    0 60px 120px -40px color-mix(in srgb, var(--audit, #8b7bff) 35%, transparent);
-  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2.5deg);
-  transition: transform 0.6s var(--ease);
-  will-change: transform;
+  background: #4a4b4f;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+  animation: rise 0.8s var(--ease) both;
 }
-/* Action button and volume rocker on the left, side button on the right. */
+/* Action button on the left, side button on the right. */
 .phone::before,
 .phone::after {
   content: "";
   position: absolute;
   width: 3px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #2b2c30, #8a8c91 60%, #3a3b3f);
+  background: #4a4b4f;
 }
-.phone::before {
-  left: -2px;
-  top: 17%;
-  height: 5%;
-  box-shadow:
-    0 calc(var(--pw) * 0.17) 0 #55575c,
-    0 calc(var(--pw) * 0.17) 0 0 #55575c;
-}
+.phone::before { left: -2px; top: 17%; height: 5%; }
 .phone::after { right: -2px; top: 27%; height: 13%; }
 .bezel {
   position: relative;
@@ -210,7 +85,7 @@
   left: calc(var(--pw) * -0.026);
   width: 3px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #2b2c30, #8a8c91 60%, #3a3b3f);
+  background: #4a4b4f;
 }
 .bezel::before { top: 26%; height: 9%; }
 .bezel::after { top: 37%; height: 9%; }
@@ -225,15 +100,6 @@
   background: #000;
   font-family: -apple-system, "SF Pro Text", "SF Pro Display", BlinkMacSystemFont, "Helvetica Neue", Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-/* Glass catching the light. */
-.screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 24%, transparent 40%);
 }
 .screenLock { background: #0b1033 url("/audit/wallpaper.webp") center / cover no-repeat; }
 .screenMail { background: #fff; }
@@ -261,15 +127,6 @@
   background: #fff;
 }
 .screenMail .homeBar { background: #111; }
-/* The display is off until the fix arrives, then wakes. */
-.wake {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  background: #000;
-  pointer-events: none;
-  animation: wake 0.6s ease-out 1.75s both;
-}
 
 /* Status bar */
 .statusBar {
@@ -359,7 +216,6 @@
   backdrop-filter: blur(22px) saturate(1.8);
   color: #0d0d12;
   box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(8, 10, 40, 0.28);
-  animation: arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.1s both;
 }
 .appIcon {
   width: calc(42 * var(--u));
@@ -368,7 +224,7 @@
   display: grid;
   place-items: center;
   border-radius: calc(10 * var(--u));
-  background: linear-gradient(150deg, color-mix(in srgb, var(--audit, #8b7bff) 70%, #fff) 0%, var(--audit, #8b7bff) 45%, color-mix(in srgb, var(--audit, #8b7bff) 55%, #0a0a30) 100%);
+  background: var(--audit, #8b7bff);
   color: #fff;
   box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
 }
@@ -398,7 +254,6 @@
   background: rgba(240, 240, 248, 0.45);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  animation: fadeIn 0.6s ease-out 2.5s both;
 }
 .stackLayer2 { z-index: 1; left: calc(26 * var(--u)); right: calc(26 * var(--u)); bottom: calc(-17 * var(--u)); background: rgba(240, 240, 248, 0.24); }
 
@@ -450,7 +305,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--audit, #8b7bff) 80%, #fff), color-mix(in srgb, var(--audit, #8b7bff) 70%, #000));
+  background: #8e8e93;
   color: #fff;
   font-size: calc(18 * var(--u));
   font-weight: 600;
@@ -469,6 +324,26 @@
   text-wrap: balance;
 }
 
+/* A plain reply, set as Mail sets it. */
+.letter {
+  padding: calc(16 * var(--u)) calc(16 * var(--u)) 0;
+  font-size: calc(21 * var(--u));
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+}
+.letter p { margin: 0 0 calc(15 * var(--u)); }
+.letter p span { display: block; }
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding: calc(13 * var(--u)) calc(14 * var(--u));
+  border: 1px solid #d1d1d6;
+  border-radius: calc(12 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+.attachment svg { flex: none; width: calc(22 * var(--u)); color: #007aff; }
+
 /* The rebuilt email, in the brand's own colours and type. */
 .email {
   margin: calc(12 * var(--u)) calc(12 * var(--u)) calc(30 * var(--u));
@@ -476,7 +351,6 @@
   border-radius: calc(16 * var(--u));
   overflow: hidden;
   font-family: Geist, system-ui, sans-serif;
-  animation: open 0.9s var(--ease) 2.05s both;
 }
 .emailDark { background: #100c08; color: #f6eee3; }
 .emailLight { background: #f5f8f7; color: #0d1513; border: 1px solid #e3ebe8; }
@@ -586,8 +460,6 @@
 .barNext {
   height: max(calc(var(--h) * 100%), calc(4 * var(--u)));
   border-radius: calc(3 * var(--u));
-  transform-origin: bottom;
-  animation: grow 0.7s var(--ease) calc(2.5s + var(--d) * 0.04s) both;
 }
 .bar { background: color-mix(in srgb, var(--audit, #5fd4b8) 45%, #fff); }
 .barToday { background: color-mix(in srgb, var(--audit, #5fd4b8) 80%, #0d1513); }
@@ -659,11 +531,12 @@
   font-weight: 500;
 }
 .deadline svg { flex: none; width: calc(10 * var(--u)); fill: currentColor; }
+
 .emailNote {
   margin: calc(8 * var(--u)) 0 0;
   text-align: center;
   font-size: calc(12 * var(--u));
-  color: #7b8a86;
+  color: #5d6b67;
 }
 
 /* A ticket stub: notched edges and a torn line before the price. */
@@ -671,7 +544,7 @@
   position: relative;
   margin-top: calc(12 * var(--u));
   display: grid;
-  grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: calc(11 * var(--u));
   align-items: center;
   padding: calc(11 * var(--u)) calc(14 * var(--u));
@@ -693,16 +566,6 @@
 }
 .emailDark .stub::before { left: calc(-8 * var(--u)); }
 .emailDark .stub::after { right: calc(-8 * var(--u)); }
-.stubIcon {
-  width: calc(40 * var(--u));
-  height: calc(40 * var(--u));
-  display: grid;
-  place-items: center;
-  border-radius: calc(10 * var(--u));
-  background: linear-gradient(150deg, var(--audit, #8b7bff), color-mix(in srgb, var(--audit, #8b7bff) 50%, #000));
-  color: #fff;
-}
-.stubIcon svg { width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
 .stubText { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .stubText strong { font-size: calc(16 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
 .stubText span { font-size: calc(13.5 * var(--u)); opacity: 0.6; }
@@ -728,63 +591,23 @@
   font-size: calc(17 * var(--u));
   font-weight: 600;
   letter-spacing: -0.01em;
-  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) calc(-8 * var(--u)) var(--audit, #8b7bff);
 }
 .emailLight .emailCta { color: #04140f; }
-.emailCta svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
 
-.phoneShadow {
-  position: absolute;
-  z-index: -1;
-  left: 12%;
-  right: 12%;
-  bottom: -18px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.75);
-  filter: blur(18px);
-}
-
-/* ---------- Motion ---------- */
-@keyframes stepIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
-@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes unfold {
-  from { opacity: 0; clip-path: inset(0 0 100% 0 round 13px); transform: translateY(-4px); }
-  to { opacity: 1; clip-path: inset(0 0 0 0 round 13px); transform: none; }
-}
-@keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+/* ---------- Motion: the phone arrives, everything else is already there ---------- */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(48px) rotate(3deg) scale(0.96); filter: blur(10px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
-@keyframes wake { from { opacity: 1; } to { opacity: 0; } }
-@keyframes arrive {
-  from { opacity: 0; transform: translateY(calc(-40 * var(--u))) scale(0.92); }
+  from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes open {
-  from { opacity: 0; transform: translateY(calc(28 * var(--u))); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
-
 @media (prefers-reduced-motion: reduce) {
-  .step, .step::before, .leakBox, .leak .node::before, .fixLabel, .fixLabel svg,
-  .phoneWrap, .wake, .notif, .stackLayer, .email, .bar, .barToday, .barNext { animation: none; }
-  .wake { opacity: 0; }
-  .phone { transition: none; }
+  .phone { animation: none; }
 }
 
 /* ---------- Layout ---------- */
 @media (max-width: 900px) {
-  .sc { width: 100%; max-width: 560px; justify-self: center; }
+  .sc { width: 100%; max-width: 600px; }
 }
 @media (max-width: 520px) {
-  .sc { --pw: min(240px, 66vw); grid-template-columns: 1fr; justify-items: center; }
-  .report { width: 100%; margin-right: 0; padding: 18px 18px 22px; border-radius: 22px; }
-  .fixLabel { justify-content: center; }
-  .fixLabel svg { transform: rotate(90deg); animation: none; }
-  .phoneWrap { margin-top: 18px; }
+  .sc { --pw: min(270px, 74vw); grid-template-columns: 1fr; row-gap: 36px; }
+  .phone { justify-self: center; }
 }

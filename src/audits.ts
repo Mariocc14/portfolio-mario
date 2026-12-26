@@ -4,14 +4,12 @@
 
 export type AuditSlug = "braze" | "events" | "saas";
 
-export type SampleIcon = "user" | "eye" | "cart" | "bag" | "bell" | "ticket" | "music" | "zap" | "card" | "clock";
-
 /** The hero card: the journey with its leak, and the fix the audit hands back. */
 export type AuditSample = {
   domain: string;
-  leaks: number;
-  steps: { icon: SampleIcon; name: string; status: string; state: "ok" | "leak" | "lost" }[];
-  leak: { label: string; headline: string };
+  /** What happened, in order. The leak step shows `leak` in place of a status. */
+  steps: { name: string; status?: string; state: "ok" | "leak" | "lost" }[];
+  leak: string;
   fix:
     | {
         kind: "push";
@@ -28,7 +26,11 @@ export type AuditSample = {
         to?: string;
         /** Subject line as it shows in the mail client header. */
         subject: string;
-        title: string;
+        /** Clock on the phone and time of the message. */
+        time?: string;
+        /** A plain reply written by a person, in place of a designed email. */
+        letter?: { paragraphs: string[]; signature: string[]; attachment: string };
+        title?: string;
         /** A live countdown, for held seats and carts. */
         countdown?: { label: string; seconds: number };
         /** Photo header of the email, for brands that sell an experience. */
@@ -36,8 +38,8 @@ export type AuditSample = {
         /** What this user did during the trial, for products that sell a habit. */
         recap?: TrialRecap;
         /** The thing being bought, as a ticket stub. */
-        stub?: { icon: SampleIcon; item: string; sub: string; price: string };
-        cta: string;
+        stub?: { item: string; sub: string; price: string };
+        cta?: string;
         /** Small print under the button. */
         note?: string;
       };
@@ -108,14 +110,13 @@ export const audits: Audit[] = [
       "For a week I sign up, browse and drop off like a real user, and log every email, push and in-app message you send. You get a private page with the three things costing you the most, and one of them rebuilt.",
     sample: {
       domain: "yourapp.com",
-      leaks: 3,
       steps: [
-        { icon: "user", name: "Sign up", status: "Welcome sent", state: "ok" },
-        { icon: "eye", name: "Browse", status: "Push day 1", state: "ok" },
-        { icon: "cart", name: "Cart", status: "Nothing sent", state: "leak" },
-        { icon: "bag", name: "Purchase", status: "Lost", state: "lost" },
+        { name: "Sign up", status: "Welcome sent", state: "ok" },
+        { name: "Browse", status: "Push day 1", state: "ok" },
+        { name: "Cart", state: "leak" },
+        { name: "Purchase", status: "Lost", state: "lost" },
       ],
-      leak: { label: "Leak 01 · Abandoned cart", headline: "0 messages in 72 hours" },
+      leak: "0 messages in 72 hours",
       fix: {
         kind: "push",
         brand: "yourapp",
@@ -196,14 +197,13 @@ export const audits: Audit[] = [
       "I join your waitlist, start a checkout and leave it, the way a real fan would. You get a private page with what you send, what's missing, and one email rebuilt in your brand.",
     sample: {
       domain: "yourvenue.com",
-      leaks: 3,
       steps: [
-        { icon: "bell", name: "Waitlist", status: "Confirmed", state: "ok" },
-        { icon: "ticket", name: "On-sale", status: "Email sent", state: "ok" },
-        { icon: "cart", name: "Checkout", status: "Nothing sent", state: "leak" },
-        { icon: "music", name: "The show", status: "Seat lost", state: "lost" },
+        { name: "Waitlist", status: "Confirmed", state: "ok" },
+        { name: "On-sale", status: "Email sent", state: "ok" },
+        { name: "Checkout", state: "leak" },
+        { name: "The show", status: "Seat lost", state: "lost" },
       ],
-      leak: { label: "Leak 01 · Abandoned checkout", headline: "0 emails in 72 hours" },
+      leak: "0 emails in 72 hours",
       fix: {
         kind: "email",
         brand: "yourvenue",
@@ -216,7 +216,7 @@ export const audits: Audit[] = [
           kicker: "Sat 21:00 · Main room",
           name: "Jazz Night",
         },
-        stub: { icon: "ticket", item: "Jazz Night · Sat 21:00", sub: "2 tickets · Row F", price: "€58" },
+        stub: { item: "Jazz Night · Sat 21:00", sub: "2 tickets · Row F", price: "€58" },
         cta: "Complete booking",
       },
     },
@@ -292,14 +292,13 @@ export const audits: Audit[] = [
       "I sign up for your product and use it like a real new user for a week: set up, drop off, let the trial run out. I log every email, push and in-app message you send, and every one you don't. You get a private page with the three leaks between sign-up and paid, and one of them rebuilt.",
     sample: {
       domain: "yourproduct.com",
-      leaks: 3,
       steps: [
-        { icon: "user", name: "Sign up", status: "Welcome sent", state: "ok" },
-        { icon: "zap", name: "Set up", status: "Tips day 1", state: "ok" },
-        { icon: "clock", name: "Trial ends", status: "Nothing sent", state: "leak" },
-        { icon: "card", name: "Upgrade", status: "Churned", state: "lost" },
+        { name: "Sign up", status: "Welcome sent", state: "ok" },
+        { name: "Set up", status: "Tips day 1", state: "ok" },
+        { name: "Trial ends", state: "leak" },
+        { name: "Upgrade", status: "Churned", state: "lost" },
       ],
-      leak: { label: "Leak 01 · Trial ending", headline: "0 messages before day 14" },
+      leak: "0 messages before day 14",
       fix: {
         kind: "email",
         brand: "yourproduct",
