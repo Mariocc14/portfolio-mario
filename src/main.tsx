@@ -3,6 +3,10 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import { routeFor, normalisePath } from './routes.tsx'
 import './posthog.ts'
+import { splitLocale } from './i18n.ts'
+
+/* The prerendered HTML already carries its language; this covers a page rendered from scratch. */
+document.documentElement.lang = splitLocale(normalisePath(window.location.pathname)).locale
 
 const container = document.getElementById('root')!
 const tree = <StrictMode>{routeFor(window.location.pathname)}</StrictMode>

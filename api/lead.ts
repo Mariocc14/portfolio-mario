@@ -82,6 +82,8 @@ async function notifyAudit(key: string, lead: Lead): Promise<void> {
   const to = process.env.AUDIT_NOTIFY_TO || "mariocalvocst@gmail.com";
   const from = process.env.AUDIT_NOTIFY_FROM || "hello@remite.app";
   const { niche, tools, website } = lead.audit;
+  // "saas" came from /audit/saas; the Spanish offer sends its own path, "es/servicios".
+  const page = niche.startsWith("es/") ? `/${niche}` : `/audit/${niche}`;
   const site = /^https?:\/\//i.test(website) ? website : `https://${website}`;
   const rows: [string, string][] = [
     ["Name", esc(lead.name)],
@@ -91,7 +93,7 @@ async function notifyAudit(key: string, lead: Lead): Promise<void> {
     ["Tools", tools.length ? esc(tools.join(", ")) : "—"],
   ];
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;color:#111">
-<p style="margin:0 0 16px">New free audit request from <b>/audit/${esc(niche)}</b>. Reply to this email to answer ${esc(lead.name)}.</p>
+<p style="margin:0 0 16px">New free audit request from <b>${esc(page)}</b>. Reply to this email to answer ${esc(lead.name)}.</p>
 <table cellpadding="6" style="border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="color:#777;padding-right:16px">${k}</td><td>${v}</td></tr>`)
     .join("")}</table></div>`;

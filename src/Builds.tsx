@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import styles from "./Builds.module.css";
 import { captureEvent } from "./posthog";
+import { useLocale, useT } from "./i18n";
 import RemiteDemo from "./builds/RemiteDemo";
 import SprintiaDemo from "./builds/SprintiaDemo";
 import MonkwayDemo from "./builds/MonkwayDemo";
@@ -20,6 +21,7 @@ type Build = {
   tint: string;
   // The product's own app icon, from its repo.
   logo: string;
+  es: { kind: string; what: string; angle: string; tryIt: string; linkLabel?: string };
 };
 
 // Each demo is built from the product's own code: see the header of each file in ./builds.
@@ -35,6 +37,12 @@ const BUILDS: Build[] = [
     Demo: RemiteDemo,
     tint: "#8fb1ff",
     logo: "/builds/logos/remite.svg",
+    es: {
+      kind: "Emails con IA",
+      what: "Pega un brief y obtén la campaña con tu marca, lista para Klaviyo, Braze, Iterable, Salesforce o Brevo.",
+      angle: "El trabajo de CRM hecho producto: un email, exportado con la sintaxis de cada plataforma.",
+      tryIt: "cambia de plataforma y mira cómo cambian las etiquetas.",
+    },
   },
   {
     name: "Sprintia",
@@ -47,6 +55,13 @@ const BUILDS: Build[] = [
     Demo: SprintiaDemo,
     tint: "#8fa0ff",
     logo: "/builds/logos/sprintia.svg",
+    es: {
+      kind: "Asistente de voz con IA",
+      what: "Contesta todas las llamadas, reserva y mueve citas en Google Calendar y mantiene la agenda al día.",
+      angle: "Automatización de principio a fin: un agente de voz conectado al calendario, con CMS y portal de cliente.",
+      tryIt: "llama a Ana en directo. Usa tu micrófono.",
+      linkLabel: "Web de Sprintia",
+    },
   },
   {
     name: "Monkway",
@@ -59,6 +74,12 @@ const BUILDS: Build[] = [
     Demo: MonkwayDemo,
     tint: "#6fd8a0",
     logo: "/builds/logos/monkway.png",
+    es: {
+      kind: "Hábitos · iOS, Android",
+      what: "Hábitos, rachas y progreso diario, con caminos que construyen rutinas paso a paso.",
+      angle: "Mi propio laboratorio de lifecycle: onboarding, rachas y un plan Pro que diseño y mido yo.",
+      tryIt: "marca un hábito y mira cómo sube la racha.",
+    },
   },
   {
     name: "Phoodie",
@@ -71,27 +92,37 @@ const BUILDS: Build[] = [
     Demo: PhoodieShots,
     tint: "#cdb2fb",
     logo: "/builds/logos/phoodie.png",
+    es: {
+      kind: "Diario de comidas · iOS",
+      what: "Encuentra las fotos de comida de tu carrete, las agrupa por salida y guarda los sitios que te gustan, ciudad por ciudad.",
+      angle: "La activación viene de serie: el carrete escribe las primeras entradas, así que el primer día nunca está vacío.",
+      tryIt: "desliza por las capturas de la App Store.",
+    },
   },
 ];
 
 export default function Builds() {
+  const locale = useLocale();
+  const t = useT();
   return (
     <section className={styles.builds} aria-labelledby="builds-title">
       <header className={styles.head}>
         <div className={styles.headLeft}>
-          <p className={styles.label}>Side projects · {String(BUILDS.length).padStart(2, "0")}</p>
+          <p className={styles.label}>{t("Side projects", "Proyectos propios")} · {String(BUILDS.length).padStart(2, "0")}</p>
           <h2 id="builds-title" className={styles.title}>
-            Things I <em>build.</em>
+            {t(<>Things I <em>build.</em></>, <>Lo que <em>construyo.</em></>)}
           </h2>
         </div>
         <p className={styles.lede}>
-          Products I design and ship on my own. Where I try automation and lifecycle ideas
-          before they reach work. Every card runs a real piece of it.
+          {t(
+            "Products I design and ship on my own. Where I try automation and lifecycle ideas before they reach work. Every card runs a real piece of it.",
+            "Productos que diseño y lanzo por mi cuenta. Aquí pruebo ideas de automatización y lifecycle antes de llevarlas al trabajo. Cada tarjeta es una parte real que puedes usar."
+          )}
         </p>
       </header>
 
       <div className={styles.grid}>
-        {BUILDS.map(({ Demo, ...b }, i) => (
+        {BUILDS.map(({ Demo, es, ...en }) => ({ Demo, ...en, ...(locale === "es" ? es : {}) })).map(({ Demo, ...b }, i) => (
           <article key={b.name} className={styles.card} style={{ "--tint": b.tint } as React.CSSProperties}>
             <div className={styles.body}>
               <div className={styles.nameRow}>
@@ -105,7 +136,7 @@ export default function Builds() {
               <p className={styles.what}>{b.what}</p>
               <p className={styles.angle}>{b.angle}</p>
               <div className={styles.foot}>
-                <p className={styles.try}>Try it: {b.tryIt}</p>
+                <p className={styles.try}>{t("Try it", "Pruébalo")}: {b.tryIt}</p>
                 <a
                   className={styles.link}
                   href={b.href}

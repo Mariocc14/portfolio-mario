@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useT } from "./i18n";
 import styles from "./PanelSwitcher.module.css";
 
 type View = { src: string; alt: string; label: string; tall?: boolean };
@@ -6,6 +7,7 @@ type View = { src: string; alt: string; label: string; tall?: boolean };
 // Whole product surfaces, one at a time, behind a segmented switch. Every image stays
 // mounted so switching back is instant; only the active one is visible.
 export default function PanelSwitcher({ views }: { views: View[] }) {
+  const t = useT();
   const [idx, setIdx] = useState(0);
 
   return (
@@ -13,7 +15,7 @@ export default function PanelSwitcher({ views }: { views: View[] }) {
       <div
         className={styles.switch}
         role="tablist"
-        aria-label="Choose a view"
+        aria-label={t("Choose a view", "Elegir vista")}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") setIdx((i) => (i + 1) % views.length);
           if (e.key === "ArrowLeft") setIdx((i) => (i - 1 + views.length) % views.length);

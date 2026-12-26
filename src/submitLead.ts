@@ -64,23 +64,23 @@ export async function submitAudit(payload: AuditRequest): Promise<SubmitResult> 
 /* ============ Form options (UI uses these) ============ */
 
 export const BUSINESS_OWNER_INDUSTRIES = [
-  { value: "saas", label: "SaaS / Software" },
-  { value: "ecommerce", label: "eCommerce / DTC" },
-  { value: "marketplace", label: "Marketplace" },
-  { value: "live-experiences", label: "Live experiences / Events" },
-  { value: "tourism", label: "Tourism / Hospitality" },
-  { value: "education", label: "Education" },
-  { value: "media", label: "Media / Content" },
-  { value: "other", label: "Other" },
+  { value: "saas", label: "SaaS / Software", es: "SaaS / Software" },
+  { value: "ecommerce", label: "eCommerce / DTC", es: "Ecommerce" },
+  { value: "marketplace", label: "Marketplace", es: "Marketplace" },
+  { value: "live-experiences", label: "Live experiences / Events", es: "Eventos y experiencias" },
+  { value: "tourism", label: "Tourism / Hospitality", es: "Turismo y hostelería" },
+  { value: "education", label: "Education", es: "Educación" },
+  { value: "media", label: "Media / Content", es: "Medios y contenido" },
+  { value: "other", label: "Other", es: "Otro" },
 ] as const;
 
 export const EMPLOYEE_AREAS = [
-  { value: "crm", label: "CRM" },
-  { value: "lifecycle", label: "Lifecycle / Email marketing" },
-  { value: "marketing", label: "Marketing (general)" },
-  { value: "product", label: "Product" },
-  { value: "growth", label: "Growth" },
-  { value: "engineering", label: "Engineering" },
-  { value: "founder", label: "Founder / C-level" },
-  { value: "other", label: "Other" },
+  { value: "crm", label: "CRM", es: "CRM" },
+  { value: "lifecycle", label: "Lifecycle / Email marketing", es: "Lifecycle / Email marketing" },
+  { value: "marketing", label: "Marketing (general)", es: "Marketing (general)" },
+  { value: "product", label: "Product", es: "Producto" },
+  { value: "growth", label: "Growth", es: "Growth" },
+  { value: "engineering", label: "Engineering", es: "Ingeniería" },
+  { value: "founder", label: "Founder / C-level", es: "Fundador / Dirección" },
+  { value: "other", label: "Other", es: "Otro" },
 ] as const;

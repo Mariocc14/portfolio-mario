@@ -7,16 +7,24 @@ import {
 } from "react";
 import styles from "./App.module.css";
 import { BRANDS } from "./brands";
-import { projects, type ProjectDetail } from "./projects";
+import { projectsFor } from "./content";
+import { localHref, useHref, useLocale, useT } from "./i18n";
+import type { ProjectDetail } from "./projects";
 import { spotlight } from "./spotlight";
 import { captureEvent } from "./posthog";
 import { PhaseRow } from "./ChannelMockups";
 import { GlassButton } from "./components/liquid-glass/glass-button";
 import Builds from "./Builds";
 
-const DOC_TITLE = "Mario Calvo — CRM & Lifecycle Marketing Consultant";
+const DOC_TITLE = {
+  en: "Mario Calvo — CRM & Lifecycle Marketing Consultant",
+  es: "Mario Calvo — Consultor de CRM y automatización",
+};
 
-const HEADLINE_WORDS = ["I", "build", "systems,", "journeys", "&"];
+const HEADLINE_WORDS = {
+  en: ["I", "build", "systems,", "journeys", "&"],
+  es: ["Diseño", "sistemas,", "journeys", "y"],
+};
 
 /* Reveals any element carrying the `reveal` class as it scrolls into view. Runs again when
    `key` changes, so elements mounted later (the work list behind its button) are picked up. */
@@ -70,10 +78,15 @@ function useScrollReveal(key: unknown) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const locale = useLocale();
+  const t = useT();
+  const href = useHref();
+  const projects = projectsFor(locale);
+  const headline = HEADLINE_WORDS[locale];
 
   useEffect(() => {
-    document.title = DOC_TITLE;
-  }, []);
+    document.title = DOC_TITLE[locale];
+  }, [locale]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -118,14 +131,15 @@ export default function App() {
     <div className={styles.page}>
       {/* ============ NAV ============ */}
       <nav className={styles.nav}>
-        <a href="/" className={styles.navIdentity}>
+        <a href={href("/")} className={styles.navIdentity}>
           <span className={styles.navName}>Mario Calvo</span>
-          <span className={styles.navRole}>CRM &amp; Lifecycle</span>
+          <span className={styles.navRole}>{t("CRM & Lifecycle", "CRM y automatización")}</span>
         </a>
         <div className={styles.navPill}>
-          <a href="/" className={styles.navPillActive}>Work</a>
-          <a href="/info">Info</a>
-          <a href="/resources">Resources</a>
+          <a href={href("/")} className={styles.navPillActive}>{t("Work", "Proyectos")}</a>
+          {locale === "es" && <a href="/es/servicios">Servicios</a>}
+          <a href={href("/info")}>{t("Info", "Sobre mí")}</a>
+          <a href={href("/resources")}>{t("Resources", "Recursos")}</a>
         </div>
         <div className={styles.navSocials}>
           <GlassButton asChild size="sm">
@@ -142,11 +156,14 @@ export default function App() {
               Email <span className={styles.tinyArrow}>↗</span>
             </a>
           </GlassButton>
+          <GlassButton asChild size="sm">
+            <a href={localHref("/", locale === "es" ? "en" : "es")} hrefLang={t("es", "en")} lang={t("es", "en")} aria-label={t("Ver en español", "View in English")}>{t("ES", "EN")}</a>
+          </GlassButton>
         </div>
         <button
           type="button"
           className={styles.navToggle}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? t("Close menu", "Cerrar menú") : t("Open menu", "Abrir menú")}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((v) => !v)}
         >
@@ -157,9 +174,10 @@ export default function App() {
       <div
         className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ""}`}
       >
-        <a href="/" className={styles.mobileMenuLinkActive}>Work</a>
-        <a href="/info" className={styles.mobileMenuLink}>Info</a>
-        <a href="/resources" className={styles.mobileMenuLink}>Resources</a>
+        <a href={href("/")} className={styles.mobileMenuLinkActive}>{t("Work", "Proyectos")}</a>
+        {locale === "es" && <a href="/es/servicios" className={styles.mobileMenuLink}>Servicios</a>}
+        <a href={href("/info")} className={styles.mobileMenuLink}>{t("Info", "Sobre mí")}</a>
+        <a href={href("/resources")} className={styles.mobileMenuLink}>{t("Resources", "Recursos")}</a>
         <div className={styles.mobileMenuDivider} />
         <a
           href="https://www.linkedin.com/in/mariocalvocastillo/"
@@ -175,6 +193,7 @@ export default function App() {
         >
           Email <span className={styles.tinyArrow}>↗</span>
         </a>
+        <a href={localHref("/", locale === "es" ? "en" : "es")} hrefLang={t("es", "en")} lang={t("es", "en")} aria-label={t("Ver en español", "View in English")} className={styles.mobileMenuSocial}>{t("Español", "English")}</a>
       </div>
 
       <main className={styles.main} id="top">
@@ -189,7 +208,7 @@ export default function App() {
             </div>
             <div className={styles.heroBody}>
               <h1 className={styles.heroHeadline}>
-                {HEADLINE_WORDS.map((word, i) => (
+                {headline.map((word, i) => (
                   <span
                     key={word}
                     className={styles.heroWord}
@@ -200,25 +219,37 @@ export default function App() {
                 ))}
                 <span
                   className={styles.heroWord}
-                  style={{ animationDelay: `${0.15 + HEADLINE_WORDS.length * 0.09}s` }}
+                  style={{ animationDelay: `${0.15 + headline.length * 0.09}s` }}
                 >
-                  <em>automation.</em>
+                  <em>{t("automation.", "automatización.")}</em>
                 </span>
               </h1>
               <div className={styles.heroCtas}>
+                {/* The Spanish site sells a service to small companies, so that comes first there. */}
                 <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
-                  <a href="#work" onClick={openWork}>See the work</a>
+                  {locale === "es" ? (
+                    <a href="/es/servicios">Ver servicios</a>
+                  ) : (
+                    <a href="#work" onClick={openWork}>See the work</a>
+                  )}
                 </GlassButton>
                 <GlassButton asChild size="lg">
-                  <a href="mailto:mariocalvocst@gmail.com" data-analytics-name="Contactar por email - Hero CTA">
-                    Get in touch
-                  </a>
+                  {locale === "es" ? (
+                    <a href="#work" onClick={openWork}>Ver proyectos</a>
+                  ) : (
+                    <a href="mailto:mariocalvocst@gmail.com" data-analytics-name="Contactar por email - Hero CTA">
+                      Get in touch
+                    </a>
+                  )}
                 </GlassButton>
               </div>
               <p className={styles.heroSub}>
-                CRM &amp; Lifecycle Consultant. Based in Spain.
+                {t("CRM & Lifecycle Consultant. Based in Spain.", "Consultor de CRM y automatización, en España.")}
                 <span className={styles.heroSubMuted}>
-                  Currently working at The Knot Worldwide. Formerly at Fever and Magnific (Freepik).
+                  {t(
+                    "Currently working at The Knot Worldwide. Formerly at Fever and Magnific (Freepik).",
+                    "Ahora en The Knot Worldwide. Antes en Fever y Magnific (Freepik)."
+                  )}
                 </span>
               </p>
               <span className={styles.heroScroll} aria-hidden="true">↓</span>
@@ -228,7 +259,7 @@ export default function App() {
 
         {/* ============ BRANDS ============ */}
         <section className={styles.brands} aria-labelledby="brands-title">
-          <h2 id="brands-title" className={styles.brandsLabel}>Brands I&rsquo;ve worked with</h2>
+          <h2 id="brands-title" className={styles.brandsLabel}>{t("Brands I’ve worked with", "Marcas con las que he trabajado")}</h2>
           <ul className={styles.brandsList}>
             {BRANDS.map((b) => (
               <li key={b.name}>
@@ -246,30 +277,33 @@ export default function App() {
         {/* ============ ABOUT ============ */}
         <section className={styles.about} aria-labelledby="about-title">
           <figure className={styles.aboutPhoto}>
-            <img src="/mario-portrait-bw.jpg" alt="Mario Calvo, sitting on a chair" width={1200} height={1200} loading="lazy" />
+            <img src="/mario-portrait-bw.jpg" alt={t("Mario Calvo, sitting on a chair", "Mario Calvo, sentado en una silla")} width={1200} height={1200} loading="lazy" />
             <figcaption className={styles.aboutPhotoTag}>
               <span className={styles.aboutDot} aria-hidden="true" />
-              Based in Spain
+              {t("Based in Spain", "En España")}
             </figcaption>
           </figure>
           <div className={styles.aboutText}>
-            <p className={styles.aboutLabel}>About</p>
+            <p className={styles.aboutLabel}>{t("About", "Sobre mí")}</p>
             <h2 id="about-title" className={styles.aboutTitle}>
-              Hi, I&rsquo;m Mario. I design <em>the moment users decide.</em>
+              {t(
+                <>Hi, I&rsquo;m Mario. I design <em>the moment users decide.</em></>,
+                <>Hola, soy Mario. Diseño <em>el momento en que el usuario decide.</em></>
+              )}
             </h2>
             <p className={styles.aboutBody}>
-              Lifecycle and CRM across email, push and in-app: designed in Salesforce Marketing
-              Cloud and Braze, segmented with SQL and rolled out across markets. I trained in Law
-              before moving into marketing and automation, and I tie every campaign back to a
-              business outcome.
+              {t(
+                "Lifecycle and CRM across email, push and in-app: designed in Salesforce Marketing Cloud and Braze, segmented with SQL and rolled out across markets. I trained in Law before moving into marketing and automation, and I tie every campaign back to a business outcome.",
+                "CRM y lifecycle por email, push e in-app: diseñado en Salesforce Marketing Cloud y Braze, segmentado con SQL y desplegado en varios mercados. Estudié Derecho antes de pasarme al marketing y la automatización, y relaciono cada campaña con un resultado de negocio."
+              )}
             </p>
             <ul className={styles.aboutFacts}>
-              <li><span>Now</span>The Knot Worldwide</li>
-              <li><span>Before</span>Fever, Magnific (Freepik)</li>
-              <li><span>Stack</span>SFMC, Braze, SQL</li>
+              <li><span>{t("Now", "Ahora")}</span>The Knot Worldwide</li>
+              <li><span>{t("Before", "Antes")}</span>Fever, Magnific (Freepik)</li>
+              <li><span>{t("Stack", "Herramientas")}</span>SFMC, Braze, SQL</li>
             </ul>
-            <a href="/info" className={styles.aboutMore}>
-              More about me <span aria-hidden="true">→</span>
+            <a href={href("/info")} className={styles.aboutMore}>
+              {t("More about me", "Más sobre mí")} <span aria-hidden="true">→</span>
             </a>
           </div>
         </section>
@@ -285,13 +319,16 @@ export default function App() {
           <section className={styles.workGate} aria-labelledby="work-gate-title">
             <header className={styles.workGateHead}>
               <div className={styles.workGateHeadLeft}>
-                <p className={styles.aboutLabel}>Case studies · {String(projects.length).padStart(2, "0")}</p>
+                <p className={styles.aboutLabel}>{t("Case studies", "Casos")} · {String(projects.length).padStart(2, "0")}</p>
                 <h2 id="work-gate-title" className={styles.workGateTitle}>
-                  What I <em>do.</em>
+                  {t(<>What I <em>do.</em></>, <>Lo que <em>hago.</em></>)}
                 </h2>
               </div>
               <p className={styles.workGateLede}>
-                Lifecycle, transactional, in-product and AI work. Open one, or see them all in full.
+                {t(
+                  "Lifecycle, transactional, in-product and AI work. Open one, or see them all in full.",
+                  "Lifecycle, transaccional, in-product e IA. Abre uno o míralos todos completos."
+                )}
               </p>
             </header>
             {/* The index is always there, so scrolling past the button still shows the work. */}
@@ -300,7 +337,7 @@ export default function App() {
                 <li key={p.slug}>
                   <a
                     className={styles.workRow}
-                    href={`/${p.slug}`}
+                    href={href(`/${p.slug}`)}
                     onClick={() =>
                       captureEvent("project_opened", {
                         project_slug: p.slug,
@@ -325,13 +362,13 @@ export default function App() {
               ))}
             </ol>
             <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
-              <a href="#work" onClick={openWork}>See the work in full</a>
+              <a href="#work" onClick={openWork}>{t("See the work in full", "Ver los proyectos completos")}</a>
             </GlassButton>
           </section>
         )}
 
         {/* ============ THINGS I BUILD ============ */}
-        <p className={styles.dayJob} aria-hidden="true">Outside the day job</p>
+        <p className={styles.dayJob} aria-hidden="true">{t("Outside the day job", "Fuera del trabajo")}</p>
         <Builds />
 
         {/* ============ FOOTER ============ */}
@@ -355,10 +392,10 @@ export default function App() {
             <div className={styles.footerSig}>
               <span>© {new Date().getFullYear()} Mario Calvo</span>
               <span className={styles.footerNoteSmall}>
-                Made with <span className={styles.heart}>♥</span> and the collaboration of my cat buddy.
+                {t("Made with", "Hecho con")} <span className={styles.heart}>♥</span> {t("and the collaboration of my cat buddy.", "y la colaboración de mi gato.")}
               </span>
             </div>
-            <span>Built with React + Vite</span>
+            <span>{t("Built with React + Vite", "Hecho con React + Vite")}</span>
           </div>
         </footer>
       </main>
@@ -367,6 +404,7 @@ export default function App() {
 }
 
 function ProjectCard({ project }: { project: ProjectDetail }) {
+  const href = useHref();
   if (project.visualKind === "lifecycle" && project.phases) {
     return <LifecycleProjectCard project={project} />;
   }
@@ -398,7 +436,7 @@ function ProjectCard({ project }: { project: ProjectDetail }) {
   return (
     <a
       className={`${styles.project} ${styles.reveal}`}
-      href={`/${project.slug}`}
+      href={href(`/${project.slug}`)}
       onMouseMove={handlePointerMove}
       onMouseLeave={handlePointerLeave}
       onClick={() =>
@@ -452,6 +490,8 @@ function ProjectCard({ project }: { project: ProjectDetail }) {
 }
 
 function LifecycleProjectCard({ project }: { project: ProjectDetail }) {
+  const href = useHref();
+  const t = useT();
   const ref = useRef<HTMLAnchorElement>(null);
   const progressRef = useRef(0);
   const [progress, setProgressState] = useState(0);
@@ -508,7 +548,7 @@ function LifecycleProjectCard({ project }: { project: ProjectDetail }) {
     <a
       ref={ref}
       className={`${styles.project} ${styles.projectLifecycle} ${styles.reveal}`}
-      href={`/${project.slug}`}
+      href={href(`/${project.slug}`)}
       style={{ "--phases": N } as React.CSSProperties}
       onClick={() =>
         captureEvent("project_opened", {
@@ -538,7 +578,7 @@ function LifecycleProjectCard({ project }: { project: ProjectDetail }) {
           )}
           <div className={styles.lifeScrollHeader} key={currentIdx}>
             <span className={styles.lifeScrollNum}>
-              Phase {phase.num} of {String(N).padStart(2, "0")}
+              {t("Phase", "Fase")} {phase.num} {t("of", "de")} {String(N).padStart(2, "0")}
             </span>
             <h4 className={styles.lifeScrollTitle}>{phase.title}</h4>
             <p className={styles.lifeScrollDesc}>{phase.desc}</p>

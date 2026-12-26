@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Demos.module.css";
 import { captureEvent } from "../posthog";
+import { useLocale, useT } from "../i18n";
 
 // Sprintia's call screen, from its landing (project_deploy/app/templates/landing.html): the
 // rotating "key moment" quotes with the English copy from landing_i18n.py, the waveform and
 // the call timer. The Actions tab shows the server tools the voice agent calls for each
 // moment, by their real endpoint names in eleven_tools.py.
-const QUOTES = [
+const QUOTES_EN = [
   {
     pre: "“I have Thursday at ",
     key: "6:30 PM",
@@ -42,7 +43,44 @@ const QUOTES = [
     tools: [],
   },
 ];
+const QUOTES_ES: typeof QUOTES_EN = [
+  {
+    pre: "«Tengo libre el jueves a las ",
+    key: "18:30",
+    post: ", ¿le funciona?»",
+    sub: "contestando por Estudio Romeral",
+    tools: [{ name: "consultar_disponibilidad", note: "jue · 2 huecos libres" }],
+  },
+  {
+    pre: "«Te confirmo: sábado a las ",
+    key: "11:15",
+    post: ", dos horas con Daniel.»",
+    sub: "reservando para corte y color",
+    tools: [
+      { name: "consultar_disponibilidad", note: "sáb · Daniel libre" },
+      { name: "crear_reserva", note: "sáb 11:15 · 120 min" },
+    ],
+  },
+  {
+    pre: "«Marina, te he movido tu cita al viernes a las ",
+    key: "17:00",
+    post: ".»",
+    sub: "gestionando un cambio",
+    tools: [
+      { name: "buscar_reserva_cliente", note: "Marina · mié 12:00" },
+      { name: "mover_reserva", note: "→ vie 17:00" },
+    ],
+  },
+  {
+    pre: "«La primera visita es de 60 minutos y cuesta ",
+    key: "90 €",
+    post: ".»",
+    sub: "respondiendo precios y políticas",
+    tools: [],
+  },
+];
 const TABS = ["Transcript", "Actions", "Context"] as const;
+const TAB_ES = { Transcript: "Llamada", Actions: "Acciones", Context: "Contexto" };
 
 // The live call: the same page Sprintia's landing opens in its "Talk to Ana" modal
 // (/gemini-demo?embed=1). Ana runs on Gemini Live behind Sprintia's own server.
@@ -51,6 +89,9 @@ const LIVE_ORIGIN = new URL(LIVE_URL).origin;
 const BARS = 38;
 
 export default function SprintiaDemo() {
+  const locale = useLocale();
+  const t = useT();
+  const QUOTES = t(QUOTES_EN, QUOTES_ES);
   const [idx, setIdx] = useState(0);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Transcript");
   const [secs, setSecs] = useState(134);
@@ -63,7 +104,7 @@ export default function SprintiaDemo() {
   const [live, setLive] = useState<string | null>(null);
 
   const openLive = () => {
-    const q = new URLSearchParams({ embed: "1", lang: "en", t: String(Date.now()) });
+    const q = new URLSearchParams({ embed: "1", lang: locale, t: String(Date.now()) });
     setLive(`${LIVE_URL}?${q}`);
     dialog.current?.showModal();
     document.documentElement.style.overflow = "hidden";
@@ -83,20 +124,20 @@ export default function SprintiaDemo() {
   // The landing's loop: a new key moment every 4.2 s, faded in. Pauses while hovered.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => {
+    const timer = window.setInterval(() => {
       if (paused.current) return;
       setFade(true);
       window.setTimeout(() => {
-        setIdx((i) => (i + 1) % QUOTES.length);
+        setIdx((i) => (i + 1) % QUOTES_EN.length);
         setFade(false);
       }, 280);
     }, 4200);
-    return () => window.clearInterval(t);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
-    const t = window.setInterval(() => setSecs((x) => (x + 1) % (60 * 99)), 1000);
-    return () => window.clearInterval(t);
+    const timer = window.setInterval(() => setSecs((x) => (x + 1) % (60 * 99)), 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
   // Waveform: 38 bars, tallest at the centre, breathing with the landing's sine noise.
@@ -104,13 +145,13 @@ export default function SprintiaDemo() {
     const el = wave.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const bars = Array.from(el.children) as HTMLElement[];
-    const t = window.setInterval(() => {
+    const timer = window.setInterval(() => {
       bars.forEach((b, i) => {
         const noise = (Math.sin(Date.now() / 300 + i * 0.6) + 1) / 2;
         b.style.transform = `scaleY(${(0.55 + 0.55 * noise).toFixed(2)})`;
       });
     }, 90);
-    return () => window.clearInterval(t);
+    return () => window.clearInterval(timer);
   }, []);
 
   const q = QUOTES[idx];
@@ -126,13 +167,13 @@ export default function SprintiaDemo() {
     >
       <div className={s.spEyebrow}>
         <span className={s.spDot} aria-hidden="true" />
-        On call · {mm}:{ss}
-        <span className={s.spSteps} role="group" aria-label="Moments">
+        {t("On call", "En llamada")} · {mm}:{ss}
+        <span className={s.spSteps} role="group" aria-label={t("Moments", "Momentos")}>
           {QUOTES.map((_, i) => (
             <button
               key={i}
               type="button"
-              aria-label={`Moment ${i + 1}`}
+              aria-label={`${t("Moment", "Momento")} ${i + 1}`}
               aria-pressed={i === idx}
               onClick={() => setIdx(i)}
             />
@@ -150,25 +191,25 @@ export default function SprintiaDemo() {
         )}
         {tab === "Actions" && (
           <ul className={s.spTools}>
-            {q.tools.map((t) => (
-              <li key={t.name}>
+            {q.tools.map((tool) => (
+              <li key={tool.name}>
                 <span className={s.spTick} aria-hidden="true">✓</span>
-                <code>{t.name}</code>
-                <span>{t.note}</span>
+                <code>{tool.name}</code>
+                <span>{tool.note}</span>
               </li>
             ))}
             {q.tools.length > 0 ? (
               <li className={s.spCal}>Google Calendar · Estudio Romeral</li>
             ) : (
-              <li className={s.spCal}>No tool call: answered from the business&rsquo;s prices and policies.</li>
+              <li className={s.spCal}>{t("No tool call: answered from the business’s prices and policies.", "Sin acciones: responde con los precios y las políticas del negocio.")}</li>
             )}
           </ul>
         )}
         {tab === "Context" && (
           <dl className={s.spContext}>
-            <div><dt>Business</dt><dd>Estudio Romeral · hair salon</dd></div>
-            <div><dt>Agent</dt><dd>Voice on ElevenLabs, natural Spanish</dd></div>
-            <div><dt>Reminders</dt><dd>24 h before + confirmation 2 h before</dd></div>
+            <div><dt>{t("Business", "Negocio")}</dt><dd>Estudio Romeral · {t("hair salon", "peluquería")}</dd></div>
+            <div><dt>{t("Agent", "Agente")}</dt><dd>{t("Voice on ElevenLabs, natural Spanish", "Voz de ElevenLabs, español natural")}</dd></div>
+            <div><dt>{t("Reminders", "Avisos")}</dt><dd>{t("24 h before + confirmation 2 h before", "24 h antes + confirmación 2 h antes")}</dd></div>
           </dl>
         )}
       </div>
@@ -183,7 +224,7 @@ export default function SprintiaDemo() {
           </svg>
         </span>
         <span className={s.spInfo}>
-          <strong>Sprintia · agent</strong>
+          <strong>{t("Sprintia · agent", "Sprintia · agente")}</strong>
           <span>{q.sub}</span>
         </span>
         <div className={s.spWave} ref={wave} aria-hidden="true">
@@ -196,10 +237,10 @@ export default function SprintiaDemo() {
       </div>
 
       <div className={s.spBottom}>
-        <div className={s.spTabs} role="tablist" aria-label="Call view">
-          {TABS.map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>
-              {t}
+        <div className={s.spTabs} role="tablist" aria-label={t("Call view", "Vista de la llamada")}>
+          {TABS.map((name) => (
+            <button key={name} type="button" role="tab" aria-selected={name === tab} onClick={() => setTab(name)}>
+              {t(name, TAB_ES[name])}
             </button>
           ))}
         </div>
@@ -207,14 +248,14 @@ export default function SprintiaDemo() {
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor" />
           </svg>
-          Call Ana
+          {t("Call Ana", "Llamar a Ana")}
         </button>
       </div>
 
       <dialog
         ref={dialog}
         className={s.spLive}
-        aria-label="Live call with Ana, Sprintia's voice assistant"
+        aria-label={t("Live call with Ana, Sprintia's voice assistant", "Llamada en directo con Ana, la asistente de voz de Sprintia")}
         onClose={() => {
           setLive(null);
           document.documentElement.style.overflow = "";
@@ -225,9 +266,9 @@ export default function SprintiaDemo() {
       >
         <div className={s.spLiveCard}>
           {live && (
-            <iframe src={live} title="Talk to Ana, live" allow="microphone; autoplay" />
+            <iframe src={live} title={t("Talk to Ana, live", "Habla con Ana en directo")} allow="microphone; autoplay" />
           )}
-          <button type="button" className={s.spLiveClose} aria-label="Hang up and close" onClick={closeLive}>
+          <button type="button" className={s.spLiveClose} aria-label={t("Hang up and close", "Colgar y cerrar")} onClick={closeLive}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>

@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 import styles from "./AppResource.module.css";
 import { spotlight } from "./spotlight";
-import { getResourceBySlug, type ResourceBlock } from "./resources";
+import type { ResourceBlock } from "./resources";
+import { resourcesFor } from "./content";
+import { useHref, useLocale, useT } from "./i18n";
 import LeadModal from "./LeadModal";
 import { captureEvent } from "./posthog";
 
 export default function AppResource({ slug }: { slug: string }) {
-  const resource = getResourceBySlug(slug);
+  const locale = useLocale();
+  const t = useT();
+  const href = useHref();
+  const resource = resourcesFor(locale).find((r) => r.slug === slug);
   const [modalOpen, setModalOpen] = useState(false);
   const openLeadModal = (placement: "top" | "bottom") => {
     captureEvent("resource_download_clicked", { resource_slug: slug, placement });
@@ -17,16 +22,16 @@ export default function AppResource({ slug }: { slug: string }) {
     if (resource) {
       document.title = `${resource.title} — Mario Calvo`;
     } else {
-      document.title = "Resource not found — Mario Calvo";
+      document.title = locale === "es" ? "Recurso no encontrado — Mario Calvo" : "Resource not found — Mario Calvo";
     }
-  }, [resource]);
+  }, [resource, locale]);
 
   if (!resource) {
     return (
       <div className={styles.page}>
         <div className={styles.notFound}>
-          <h1>Resource not found</h1>
-          <a href="/resources">← Back to resources</a>
+          <h1>{t("Resource not found", "Recurso no encontrado")}</h1>
+          <a href={href("/resources")}>← {t("Back to resources", "Volver a recursos")}</a>
         </div>
       </div>
     );
@@ -34,8 +39,8 @@ export default function AppResource({ slug }: { slug: string }) {
 
   return (
     <div className={styles.page} lang={resource.language}>
-      <a href="/resources" className={styles.back}>
-        <span className={styles.backArrow}>←</span> Back to resources
+      <a href={href("/resources")} className={styles.back}>
+        <span className={styles.backArrow}>←</span> {t("Back to resources", "Volver a recursos")}
       </a>
 
       <main className={styles.main}>
@@ -50,7 +55,7 @@ export default function AppResource({ slug }: { slug: string }) {
                 <span className={styles.metaDot}>·</span>
               </>
             )}
-            <span className={styles.metaItem}>{resource.readingTime} read</span>
+            <span className={styles.metaItem}>{resource.readingTime} {t("read", "de lectura")}</span>
             <span className={styles.metaLang}>{resource.language.toUpperCase()}</span>
           </div>
           <h1 className={styles.title}>{resource.title}</h1>
@@ -61,7 +66,7 @@ export default function AppResource({ slug }: { slug: string }) {
               className={styles.downloadCtaTop}
               onClick={() => openLeadModal("top")}
             >
-              Download the {resource.format}
+              {t("Download the", "Descargar el")} {resource.format}
               <span className={styles.ctaArrow}>↓</span>
             </button>
           )}
@@ -76,16 +81,16 @@ export default function AppResource({ slug }: { slug: string }) {
         {resource.downloadHref && (
         <section className={styles.downloadSection}>
           <div className={`${styles.downloadCard} spotlight`} style={{ "--spot-size": "420px" } as React.CSSProperties} {...spotlight}>
-            <p className={styles.downloadLabel}>Get the {resource.format}</p>
+            <p className={styles.downloadLabel}>{t("Get the", "Llévate el")} {resource.format}</p>
             <h2 className={styles.downloadTitle}>
-              Quick form, direct download.
+              {t("Quick form, direct download.", "Un formulario corto y descarga directa.")}
             </h2>
             <button
               type="button"
               className={styles.downloadCta}
               onClick={() => openLeadModal("bottom")}
             >
-              Download the {resource.format}
+              {t("Download the", "Descargar el")} {resource.format}
               <span className={styles.ctaArrow}>↓</span>
             </button>
           </div>
@@ -95,7 +100,7 @@ export default function AppResource({ slug }: { slug: string }) {
         {/* ============ FOOTER ============ */}
         <footer className={styles.footer}>
           <p className={styles.footerNote}>
-            Made with <span className={styles.heart}>♥</span> and the collaboration of my cat buddy.
+            {t("Made with", "Hecho con")} <span className={styles.heart}>♥</span> {t("and the collaboration of my cat buddy.", "y la colaboración de mi gato.")}
           </p>
           <span className={styles.footerCopy}>
             © {new Date().getFullYear()} Mario Calvo

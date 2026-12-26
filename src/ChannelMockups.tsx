@@ -1,5 +1,6 @@
 import styles from "./ChannelMockups.module.css";
 import type { Phase, PhaseArtifact, ProjectDetail } from "./projects";
+import { useT } from "./i18n";
 
 type Brand = NonNullable<ProjectDetail["brand"]>;
 
@@ -20,13 +21,14 @@ export default function ChannelMockups({
   phases: Phase[];
   brand?: Brand;
 }) {
+  const t = useT();
   const sender = brand ?? { name: "Brand" };
   return (
     <div className={styles.phases}>
       {phases
         .filter((p) => p.artifacts && p.artifacts.length > 0)
         .map((phase) => (
-          <section key={phase.num} className={styles.phase} aria-label={`Phase ${phase.num}: ${phase.title}`}>
+          <section key={phase.num} className={styles.phase} aria-label={`${t("Phase", "Fase")} ${phase.num}: ${phase.title}`}>
             <header className={styles.phaseHead}>
               <span className={styles.phaseNum}>{phase.num}</span>
               <h3 className={styles.phaseTitle}>{phase.title}</h3>
@@ -72,6 +74,7 @@ function contextOf(meta?: string) {
 }
 
 function Mockup({ artifact: a, brand: projectBrand }: { artifact: PhaseArtifact; brand: Brand }) {
+  const t = useT();
   // The event's own sender when the message was branded as it, otherwise the project's.
   const brand = a.sender ?? projectBrand;
   const tag = <span className={styles.tag}>{CHANNEL_LABEL[a.channel]}</span>;
@@ -100,7 +103,7 @@ function Mockup({ artifact: a, brand: projectBrand }: { artifact: PhaseArtifact;
           <Avatar brand={brand} />
           <div className={styles.chatWho}>
             <span className={styles.chatName}>{brand.name}</span>
-            <span className={styles.chatStatus}>{a.channel === "sms" ? "Text message" : "WhatsApp Business"}</span>
+            <span className={styles.chatStatus}>{a.channel === "sms" ? t("Text message", "Mensaje de texto") : "WhatsApp Business"}</span>
           </div>
         </div>
         <div className={`${styles.bubble} ${a.channel === "whatsapp" ? styles.bubbleWa : ""}`}>

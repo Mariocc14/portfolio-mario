@@ -210,6 +210,29 @@
 }
 .brandsList li:hover .brand { background: rgba(255, 255, 255, 0.9); }
 
+/* Only on /es/formacion: a portrait in the hero, and the figures strip under it. */
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+}
+
+.numbers {
+  margin: -3rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+.numbers li { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
+.numbers strong { font-size: 2.25rem; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.numbers span { font-size: 0.9rem; color: var(--soft); }
+
 /* ============ WHAT YOU GET ============ */
 .getGrid {
   margin: 0;
@@ -245,6 +268,7 @@
 .step div { display: flex; flex-direction: column; gap: 0.35rem; }
 .step strong { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
 .step div span { font-size: 0.95rem; color: var(--soft); }
+.stepPlain { grid-template-columns: 1fr; }
 .stepNum { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.3rem; }
 
 /* ============ SPRINT ============ */
@@ -313,6 +337,7 @@
   border-radius: 4px;
   transition: background 0.2s;
 }
+.proofPlain { grid-template-columns: 1fr 1.25rem; }
 .proofRow:hover { background: rgba(255, 255, 255, 0.025); }
 .proofRow img, .proofIcon { width: 2rem; height: 2rem; border-radius: 8px; background: var(--card); }
 .proofText { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -440,6 +465,7 @@
   .hero { gap: 3rem; }
   .split, .requestRow { gap: 2rem; }
   .getGrid { grid-template-columns: 1fr; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -2rem; }
   .main { gap: 5.5rem; padding-top: 3rem; }
 }
 

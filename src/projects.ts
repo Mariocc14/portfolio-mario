@@ -795,16 +795,3 @@ export const projects: ProjectDetail[] = [
     ],
   },
 ];
-
-export function getProjectBySlug(slug: string): ProjectDetail | undefined {
-  return projects.find((p) => p.slug === slug);
-}
-
-export function getNeighbours(slug: string): { prev?: ProjectDetail; next?: ProjectDetail } {
-  const idx = projects.findIndex((p) => p.slug === slug);
-  if (idx === -1) return {};
-  return {
-    prev: idx > 0 ? projects[idx - 1] : undefined,
-    next: idx < projects.length - 1 ? projects[idx + 1] : undefined,
-  };
-}

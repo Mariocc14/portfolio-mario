@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useT } from "./i18n";
 import styles from "./PhoneCarousel.module.css";
 
 type Slide = { src: string; alt: string };
@@ -6,6 +7,7 @@ type Slide = { src: string; alt: string };
 /* Real sends, one at a time, inside a phone. The phone stays put and its screen content
    slides; each screen scrolls on its own, so a long email can be read top to bottom. */
 export default function PhoneCarousel({ slides }: { slides: Slide[] }) {
+  const t = useT();
   const [idx, setIdx] = useState(0);
   const screens = useRef<(HTMLDivElement | null)[]>([]);
   const dragX = useRef<number | null>(null);
@@ -32,13 +34,13 @@ export default function PhoneCarousel({ slides }: { slides: Slide[] }) {
       className={styles.carousel}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Real sends"
+      aria-label={t("Real sends", "Envíos reales")}
       tabIndex={0}
       onKeyDown={onKey}
     >
       <div className={styles.stage}>
         {n > 1 && (
-          <button type="button" className={`${styles.arrow} ${styles.arrowPrev}`} onClick={() => go(idx - 1)} aria-label="Previous send">
+          <button type="button" className={`${styles.arrow} ${styles.arrowPrev}`} onClick={() => go(idx - 1)} aria-label={t("Previous send", "Envío anterior")}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
         )}
@@ -75,7 +77,7 @@ export default function PhoneCarousel({ slides }: { slides: Slide[] }) {
                   className={styles.slide}
                   aria-hidden={i !== idx}
                   aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${n}`}
+                  aria-label={`${i + 1} ${t("of", "de")} ${n}`}
                 >
                   <img src={s.src} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
                 </div>
@@ -87,7 +89,7 @@ export default function PhoneCarousel({ slides }: { slides: Slide[] }) {
         </div>
 
         {n > 1 && (
-          <button type="button" className={`${styles.arrow} ${styles.arrowNext}`} onClick={() => go(idx + 1)} aria-label="Next send">
+          <button type="button" className={`${styles.arrow} ${styles.arrowNext}`} onClick={() => go(idx + 1)} aria-label={t("Next send", "Envío siguiente")}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
           </button>
         )}
@@ -103,13 +105,13 @@ export default function PhoneCarousel({ slides }: { slides: Slide[] }) {
                 type="button"
                 className={`${styles.dot} ${i === idx ? styles.dotActive : ""}`}
                 onClick={() => go(i)}
-                aria-label={`Show send ${i + 1}`}
+                aria-label={`${t("Show send", "Ver envío")} ${i + 1}`}
                 aria-current={i === idx}
               />
             ))}
           </div>
         )}
-        <span className={styles.hint}>Scroll inside the phone to read the whole email</span>
+        <span className={styles.hint}>{t("Scroll inside the phone to read the whole email", "Desliza dentro del móvil para leer el email entero")}</span>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Demos.module.css";
-import { REMITE_DEMO } from "./remiteDemo.gen";
+import { REMITE_DEMO, REMITE_DEMO_ES } from "./remiteDemo.gen";
+import { useT } from "../i18n";
 
 // Remite's own landing demo (Remite/codigo/src/landing/demo.ts), ported to React: the brief,
 // the email Remite built from it (the real HTML, in a scaled iframe) and the code it exports
@@ -9,6 +10,8 @@ const TAGS = /(\{\{[\s\S]*?\}\}\}?|\{%[\s\S]*?%\}|%%=?[\s\S]*?=?%%)/g;
 const PLATFORMS = Object.keys(REMITE_DEMO.code);
 
 export default function RemiteDemo() {
+  const t = useT();
+  const demo = t(REMITE_DEMO, REMITE_DEMO_ES);
   const [platform, setPlatform] = useState("klaviyo");
   const [view, setView] = useState<"email" | "code">("email");
   const screen = useRef<HTMLDivElement>(null);
@@ -30,22 +33,22 @@ export default function RemiteDemo() {
     return () => ro.disconnect();
   }, []);
 
-  const c = REMITE_DEMO.code[platform];
-  const html = c.excerpt.replace(TAGS, "<mark>$1</mark>").replace(/^(Subject):/m, "<i>$1:</i>");
+  const c = demo.code[platform];
+  const html = c.excerpt.replace(TAGS, "<mark>$1</mark>").replace(/^(Subject|Asunto):/m, "<i>$1:</i>");
 
   return (
     <div className={`${s.demo} ${s.remite}`}>
       <p className={s.rmBrief}>
         <span className={s.rmK}>Brief</span>
-        {REMITE_DEMO.brief}
+        {demo.brief}
       </p>
 
       <div className={s.rmBody} data-view={view}>
         <div className={s.rmScreen} ref={screen}>
           <iframe
             ref={frame}
-            src="/builds/remite-email.html"
-            title="The welcome email Remite builds from the brief"
+            src={t("/builds/remite-email.html", "/builds/remite-email-es.html")}
+            title={t("The welcome email Remite builds from the brief", "El email de bienvenida que Remite crea a partir del brief")}
             // Our own static file, no scripts in it: same origin so it renders in-process,
             // and still sandboxed so nothing in it could run.
             sandbox="allow-same-origin"
@@ -54,7 +57,7 @@ export default function RemiteDemo() {
         </div>
 
         <div className={s.rmCode}>
-          <div className={s.rmTabs} role="tablist" aria-label="Export for">
+          <div className={s.rmTabs} role="tablist" aria-label={t("Export for", "Exportar para")}>
             {PLATFORMS.map((p) => (
               <button
                 key={p}
@@ -66,7 +69,7 @@ export default function RemiteDemo() {
                   setView("code");
                 }}
               >
-                {REMITE_DEMO.code[p].label}
+                {demo.code[p].label}
               </button>
             ))}
           </div>
@@ -80,9 +83,9 @@ export default function RemiteDemo() {
       </div>
 
       {/* Narrow cards show one pane at a time. */}
-      <div className={s.rmSwitch} role="group" aria-label="Show">
-        <button type="button" aria-pressed={view === "email"} onClick={() => setView("email")}>The email</button>
-        <button type="button" aria-pressed={view === "code"} onClick={() => setView("code")}>The code</button>
+      <div className={s.rmSwitch} role="group" aria-label={t("Show", "Mostrar")}>
+        <button type="button" aria-pressed={view === "email"} onClick={() => setView("email")}>{t("The email", "El email")}</button>
+        <button type="button" aria-pressed={view === "code"} onClick={() => setView("code")}>{t("The code", "El código")}</button>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import s from "./AuditSampleCard.module.css";
 import type { AuditSample, SampleIcon, TrialRecap } from "./audits";
+import { useT } from "./i18n";
 
 const PATHS: Record<SampleIcon, ReactNode> = {
   user: (
@@ -176,6 +177,7 @@ function LockScreen({ fix }: { fix: Extract<AuditSample["fix"], { kind: "push" }
 }
 
 function MailScreen({ fix }: { fix: Extract<AuditSample["fix"], { kind: "email" }> }) {
+  const t = useT();
   const left = useCountdown(fix.countdown?.seconds);
   const mm = String(Math.floor(left / 60)).padStart(2, "0");
   const ss = String(left % 60).padStart(2, "0");
@@ -190,7 +192,7 @@ function MailScreen({ fix }: { fix: Extract<AuditSample["fix"], { kind: "email" 
           <svg viewBox="0 0 10 18" width="9" height="15">
             <path d="M8.5 1.5 1.5 9l7 7.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Inbox
+          {t("Inbox", "Entrada")}
         </span>
         <span className={s.mailArrows}>
           <svg viewBox="0 0 16 10" width="14" height="9"><path d="M1.5 8.5 8 2l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -203,9 +205,9 @@ function MailScreen({ fix }: { fix: Extract<AuditSample["fix"], { kind: "email" 
         </span>
         <span className={s.mailFrom}>
           <b>{fix.brand}</b>
-          <span>To: {fix.to ?? "you"}</span>
+          <span>{t("To", "Para")}: {fix.to ?? t("you", "ti")}</span>
         </span>
-        <i>now</i>
+        <i>{t("now", "ahora")}</i>
       </div>
       <p className={s.mailSubject}>{fix.subject}</p>
 
@@ -336,6 +338,7 @@ function Recap({ recap }: { recap: TrialRecap }) {
 
 export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
   const { fix } = sample;
+  const t = useT();
   const figRef = useRef<HTMLElement>(null);
   const leakIndex = sample.steps.findIndex((st) => st.state === "leak");
 
@@ -368,11 +371,11 @@ export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
   }, []);
 
   return (
-    <figure ref={figRef} className={s.sc} aria-label="Example of an audit result">
+    <figure ref={figRef} className={s.sc} aria-label={t("Example of an audit result", "Ejemplo del resultado de una revisión")}>
       <div className={s.report}>
         <figcaption className={s.head}>
-          <span>Audit · {sample.domain}</span>
-          <span className={s.pill}>{sample.leaks} leaks</span>
+          <span>{t("Audit", "Revisión")} · {sample.domain}</span>
+          <span className={s.pill}>{sample.leaks} {t("leaks", "fallos")}</span>
         </figcaption>
 
         <ol className={s.journey}>
@@ -400,7 +403,7 @@ export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
         </ol>
 
         <p className={s.fixLabel}>
-          Fix 01 · rebuilt in your brand
+          {t("Fix 01 · rebuilt in your brand", "Arreglo 01 · con tu marca")}
           <svg viewBox="0 0 40 16" aria-hidden="true">
             <path d="M1 8h36M31 2l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

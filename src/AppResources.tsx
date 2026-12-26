@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import styles from "./AppResources.module.css";
-import { resources } from "./resources";
+import { resourcesFor } from "./content";
+import { localHref, useHref, useLocale, useT } from "./i18n";
 import { spotlight } from "./spotlight";
 
-const DOC_TITLE = "Resources — Mario Calvo";
+const DOC_TITLE = { en: "Resources — Mario Calvo", es: "Recursos — Mario Calvo" };
 
 export default function AppResources() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const locale = useLocale();
+  const t = useT();
+  const href = useHref();
 
   useEffect(() => {
-    document.title = DOC_TITLE;
-  }, []);
+    document.title = DOC_TITLE[locale];
+  }, [locale]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -25,14 +29,15 @@ export default function AppResources() {
     <div className={styles.page}>
       {/* ============ NAV ============ */}
       <nav className={styles.nav}>
-        <a href="/" className={styles.navIdentity}>
+        <a href={href("/")} className={styles.navIdentity}>
           <span className={styles.navName}>Mario Calvo</span>
-          <span className={styles.navRole}>CRM &amp; Lifecycle</span>
+          <span className={styles.navRole}>{t("CRM & Lifecycle", "CRM y automatización")}</span>
         </a>
         <div className={styles.navPill}>
-          <a href="/">Work</a>
-          <a href="/info">Info</a>
-          <a href="/resources" className={styles.navPillActive}>Resources</a>
+          <a href={href("/")}>{t("Work", "Proyectos")}</a>
+          {locale === "es" && <a href="/es/servicios">Servicios</a>}
+          <a href={href("/info")}>{t("Info", "Sobre mí")}</a>
+          <a href={href("/resources")} className={styles.navPillActive}>{t("Resources", "Recursos")}</a>
         </div>
         <div className={styles.navSocials}>
           <a
@@ -45,11 +50,12 @@ export default function AppResources() {
           <a href="mailto:mariocalvocst@gmail.com">
             Email <span className={styles.tinyArrow}>↗</span>
           </a>
+          <a href={localHref("/resources", locale === "es" ? "en" : "es")} hrefLang={t("es", "en")} lang={t("es", "en")} aria-label={t("Ver en español", "View in English")}>{t("ES", "EN")}</a>
         </div>
         <button
           type="button"
           className={styles.navToggle}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? t("Close menu", "Cerrar menú") : t("Open menu", "Abrir menú")}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((v) => !v)}
         >
@@ -60,9 +66,10 @@ export default function AppResources() {
       <div
         className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ""}`}
       >
-        <a href="/" className={styles.mobileMenuLink}>Work</a>
-        <a href="/info" className={styles.mobileMenuLink}>Info</a>
-        <a href="/resources" className={styles.mobileMenuLinkActive}>Resources</a>
+        <a href={href("/")} className={styles.mobileMenuLink}>{t("Work", "Proyectos")}</a>
+        {locale === "es" && <a href="/es/servicios" className={styles.mobileMenuLink}>Servicios</a>}
+        <a href={href("/info")} className={styles.mobileMenuLink}>{t("Info", "Sobre mí")}</a>
+        <a href={href("/resources")} className={styles.mobileMenuLinkActive}>{t("Resources", "Recursos")}</a>
         <div className={styles.mobileMenuDivider} />
         <a
           href="https://www.linkedin.com/in/mariocalvocastillo/"
@@ -78,6 +85,7 @@ export default function AppResources() {
         >
           Email <span className={styles.tinyArrow}>↗</span>
         </a>
+        <a href={localHref("/resources", locale === "es" ? "en" : "es")} hrefLang={t("es", "en")} lang={t("es", "en")} aria-label={t("Ver en español", "View in English")} className={styles.mobileMenuSocial}>{t("Español", "English")}</a>
       </div>
 
       <main className={styles.main}>
@@ -85,24 +93,25 @@ export default function AppResources() {
         <header className={styles.header}>
           <div className={styles.eyebrow}>
             <span className={styles.eyebrowLine} />
-            <span className={styles.eyebrowText}>Resources</span>
+            <span className={styles.eyebrowText}>{t("Resources", "Recursos")}</span>
           </div>
           <h1 className={styles.title}>
-            Playbooks &amp; <em>guides</em>.
+            {t(<>Playbooks &amp; <em>guides</em>.</>, <>Guías <em>prácticas</em>.</>)}
           </h1>
           <p className={styles.intro}>
-            Practical notes from the trenches — deliverability, lifecycle
-            automation, CRM × product integrations. Pick one, drop your email,
-            and I'll send it over.
+            {t(
+              "Practical notes from the trenches — deliverability, lifecycle automation, CRM × product integrations. Pick one, drop your email, and I'll send it over.",
+              "Notas prácticas del día a día: entregabilidad, automatización, CRM e IA. Se leen aquí mismo, y algunas se pueden descargar."
+            )}
           </p>
         </header>
 
         {/* ============ LIST ============ */}
         <section className={styles.list}>
-          {resources.map((r) => (
+          {resourcesFor(locale).map((r) => (
             <a
               key={r.slug}
-              href={`/resources/${r.slug}`}
+              href={href(`/resources/${r.slug}`)}
               className={`${styles.card} spotlight`}
               {...spotlight}
             >
@@ -116,14 +125,14 @@ export default function AppResources() {
                       <span className={styles.cardDot}>·</span>
                     </>
                   )}
-                  <span>{r.readingTime} read</span>
+                  <span>{r.readingTime} {t("read", "de lectura")}</span>
                   <span className={styles.cardLang}>{r.language.toUpperCase()}</span>
                 </div>
               </div>
               <h2 className={styles.cardTitle}>{r.title}</h2>
               <p className={styles.cardSubtitle}>{r.subtitle}</p>
               <span className={styles.cardCta}>
-                {r.downloadHref ? "Read & download" : "Read"}{" "}
+                {r.downloadHref ? t("Read & download", "Leer y descargar") : t("Read", "Leer")}{" "}
                 <span className={styles.cardArrow}>→</span>
               </span>
             </a>
@@ -151,10 +160,10 @@ export default function AppResources() {
             <div className={styles.footerSig}>
               <span>© {new Date().getFullYear()} Mario Calvo</span>
               <span className={styles.footerNoteSmall}>
-                Made with <span className={styles.heart}>♥</span> and the collaboration of my cat buddy.
+                {t("Made with", "Hecho con")} <span className={styles.heart}>♥</span> {t("and the collaboration of my cat buddy.", "y la colaboración de mi gato.")}
               </span>
             </div>
-            <span>Built with React + Vite</span>
+            <span>{t("Built with React + Vite", "Hecho con React + Vite")}</span>
           </div>
         </footer>
       </main>

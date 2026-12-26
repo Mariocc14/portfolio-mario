@@ -8,6 +8,7 @@ import {
 } from "./submitLead";
 import type { Resource } from "./resources";
 import { captureEvent } from "./posthog";
+import { useLocale, useT } from "./i18n";
 
 type Props = {
   resource: Resource;
@@ -18,6 +19,8 @@ type Props = {
 type RoleKind = "business_owner" | "employee";
 
 export default function LeadModal({ resource, open, onClose }: Props) {
+  const locale = useLocale();
+  const t = useT();
   const firstInputRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState("");
@@ -132,7 +135,7 @@ export default function LeadModal({ resource, open, onClose }: Props) {
           type="button"
           className={styles.close}
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("Close", "Cerrar")}
         >
           ×
         </button>
@@ -141,11 +144,14 @@ export default function LeadModal({ resource, open, onClose }: Props) {
           <div className={styles.success}>
             <span className={styles.successIcon}>✓</span>
             <h2 id="lead-modal-title" className={styles.title}>
-              Your download is ready.
+              {t("Your download is ready.", "Tu descarga está lista.")}
             </h2>
             <p className={styles.body}>
-              <strong>{resource.title}</strong> should be saving to your device
-              now. If it doesn't, tap the button below.
+              <strong>{resource.title}</strong>{" "}
+              {t(
+                "should be saving to your device now. If it doesn't, tap the button below.",
+                "se está guardando en tu dispositivo. Si no empieza, pulsa el botón."
+              )}
             </p>
             <a
               ref={downloadAnchorRef}
@@ -157,40 +163,42 @@ export default function LeadModal({ resource, open, onClose }: Props) {
               onClick={() => captureEvent("resource_downloaded", { resource_slug: resource.slug, format: resource.format })}
             >
               {resource.format === "Notion"
-                ? "Open in Notion ↗"
-                : `Download the ${resource.format} ↓`}
+                ? t("Open in Notion ↗", "Abrir en Notion ↗")
+                : `${t("Download the", "Descargar el")} ${resource.format} ↓`}
             </a>
             <button
               type="button"
               className={styles.closeText}
               onClick={onClose}
             >
-              Close
+              {t("Close", "Cerrar")}
             </button>
           </div>
         ) : (
           <>
             <header className={styles.header}>
-              <span className={styles.eyebrow}>Download</span>
+              <span className={styles.eyebrow}>{t("Download", "Descarga")}</span>
               <h2 id="lead-modal-title" className={styles.title}>
                 {resource.title}
               </h2>
               <p className={styles.body}>
-                Quick details before I hand you the {resource.format}.
-                I'll keep them for occasional related updates — no spam.
+                {t(
+                  `Quick details before I hand you the ${resource.format}. I'll keep them for occasional related updates — no spam.`,
+                  `Unos datos antes de darte el ${resource.format}. Los guardo para escribirte de vez en cuando sobre temas relacionados, sin spam.`
+                )}
               </p>
             </header>
 
             <form className={styles.form} onSubmit={handleSubmit}>
               <label className={styles.field}>
-                <span className={styles.label}>Name</span>
+                <span className={styles.label}>{t("Name", "Nombre")}</span>
                 <input
                   ref={firstInputRef}
                   type="text"
                   className={styles.input}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t("Your name", "Tu nombre")}
                   required
                   autoComplete="name"
                 />
@@ -203,14 +211,14 @@ export default function LeadModal({ resource, open, onClose }: Props) {
                   className={styles.input}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
+                  placeholder={t("you@company.com", "tu@empresa.com")}
                   required
                   autoComplete="email"
                 />
               </label>
 
               <fieldset className={styles.fieldset}>
-                <legend className={styles.label}>I am a…</legend>
+                <legend className={styles.label}>{t("I am a…", "Soy…")}</legend>
                 <div className={styles.roleToggle}>
                   <button
                     type="button"
@@ -220,7 +228,7 @@ export default function LeadModal({ resource, open, onClose }: Props) {
                       setRoleValue("");
                     }}
                   >
-                    Business owner
+                    {t("Business owner", "Dueño de un negocio")}
                   </button>
                   <button
                     type="button"
@@ -230,7 +238,7 @@ export default function LeadModal({ resource, open, onClose }: Props) {
                       setRoleValue("");
                     }}
                   >
-                    Employee
+                    {t("Employee", "Empleado")}
                   </button>
                 </div>
               </fieldset>
@@ -238,7 +246,7 @@ export default function LeadModal({ resource, open, onClose }: Props) {
               {roleKind && (
                 <label className={styles.field}>
                   <span className={styles.label}>
-                    {roleKind === "business_owner" ? "Industry" : "Area"}
+                    {roleKind === "business_owner" ? t("Industry", "Sector") : t("Area", "Área")}
                   </span>
                   <select
                     className={styles.select}
@@ -247,11 +255,11 @@ export default function LeadModal({ resource, open, onClose }: Props) {
                     required
                   >
                     <option value="" disabled>
-                      Pick one…
+                      {t("Pick one…", "Elige…")}
                     </option>
                     {options.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.label}
+                        {locale === "es" ? opt.es : opt.label}
                       </option>
                     ))}
                   </select>
@@ -260,7 +268,7 @@ export default function LeadModal({ resource, open, onClose }: Props) {
 
               {status === "error" && (
                 <p className={styles.error}>
-                  {errorMsg || "Something went wrong. Try again."}
+                  {locale === "es" ? "Algo ha fallado. Inténtalo de nuevo." : errorMsg || "Something went wrong. Try again."}
                 </p>
               )}
 
@@ -270,14 +278,14 @@ export default function LeadModal({ resource, open, onClose }: Props) {
                 disabled={!canSubmit}
               >
                 {status === "submitting"
-                  ? "Preparing…"
+                  ? t("Preparing…", "Preparando…")
                   : resource.format === "Notion"
-                    ? "Open in Notion ↗"
-                    : `Download the ${resource.format} ↓`}
+                    ? t("Open in Notion ↗", "Abrir en Notion ↗")
+                    : `${t("Download the", "Descargar el")} ${resource.format} ↓`}
               </button>
 
               <p className={styles.footnote}>
-                Direct download. No spam.
+                {t("Direct download. No spam.", "Descarga directa. Sin spam.")}
               </p>
             </form>
           </>

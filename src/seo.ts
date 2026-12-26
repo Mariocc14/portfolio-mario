@@ -4,8 +4,11 @@
    the served HTML, and the components set the same document.title at runtime, so a
    client-side render and a crawler read the same thing. */
 import { projects } from "./projects";
+import { projectsFor, resourcesFor } from "./content";
 import { resources } from "./resources";
 import { audits } from "./audits";
+import { formacion, servicios } from "./servicios";
+import { localHref, splitLocale, type Locale } from "./i18n";
 import { normalisePath } from "./routes";
 
 export const SITE_URL = "https://www.marioclv.com";
@@ -33,6 +36,8 @@ export type PageMeta = {
   lang: string;
   /** JSON-LD objects to embed. Empty when there is nothing truthful to declare. */
   jsonLd: Record<string, unknown>[];
+  /** The same page in each language, for hreflang. Absent when it exists in only one. */
+  alternates?: { lang: Locale; href: string }[];
   /** Pages that should not be indexed (the not-found fallbacks). */
   noindex?: boolean;
 };
@@ -56,8 +61,147 @@ const personLd = {
   ],
 };
 
+const ONLY_EN = (path: string) => path.startsWith("/audit/");
+const ONLY_ES = (path: string) => path === "/servicios" || path === "/formacion";
+const absolute = (path: string, locale: Locale) => {
+  const href = localHref(path, locale);
+  return `${SITE_URL}${href === "/" ? "" : href}`;
+};
+
 export function metaForPath(pathname: string): PageMeta {
-  const path = normalisePath(pathname);
+  const { locale, path } = splitLocale(normalisePath(pathname));
+  const meta = locale === "es" ? metaEs(path) : metaEn(path);
+  if (meta.noindex || ONLY_EN(path) || ONLY_ES(path)) return meta;
+  return {
+    ...meta,
+    alternates: (["en", "es"] as const).map((lang) => ({ lang, href: absolute(path, lang) })),
+  };
+}
+
+const AVATAR = `${SITE_URL}/imagen_perfil/mario-avatar.png`;
+
+function metaEs(path: string): PageMeta {
+  const canonical = absolute(path, "es");
+  const base = { canonical, image: AVATAR, ogType: "website" as const, lang: "es", jsonLd: [] };
+  const person = { ...personLd, jobTitle: "Consultor de CRM y automatización" };
+  const author = { "@type": "Person", name: AUTHOR, url: SITE_URL };
+
+  if (path === "/") {
+    return {
+      ...base,
+      title: "Mario Calvo — Consultor de CRM y automatización",
+      description:
+        "Consultor de CRM y automatización de marketing en España. Ayudo a empresas a ordenar sus contactos, responder a cada consulta y vender más a sus clientes.",
+      jsonLd: [person],
+    };
+  }
+  if (path === "/info") {
+    return {
+      ...base,
+      title: "Sobre mí — Mario Calvo",
+      description:
+        "Quién soy y cómo trabajo: del Derecho a la automatización, pasando por Fever, Magnific (Freepik) y The Knot Worldwide.",
+      ogType: "profile",
+      jsonLd: [person],
+    };
+  }
+  if (path === "/servicios") {
+    return {
+      ...base,
+      title: `${servicios.title} — Mario Calvo`,
+      description: clamp(servicios.description),
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: servicios.title,
+          description: servicios.description,
+          url: canonical,
+          serviceType: "Consultoría de CRM y automatización",
+          areaServed: "ES",
+          provider: author,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: servicios.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    };
+  }
+  if (path === "/formacion") {
+    return {
+      ...base,
+      title: `${formacion.title} — Mario Calvo`,
+      description: clamp(formacion.description),
+      image: `${SITE_URL}/mario-portrait-bw.jpg`,
+      jsonLd: [person],
+    };
+  }
+  if (path === "/resources") {
+    return {
+      ...base,
+      title: "Recursos — Mario Calvo",
+      description:
+        "Guías prácticas sobre entregabilidad, automatización, CRM e inteligencia artificial. Gratis para leer y descargar.",
+      image: undefined,
+    };
+  }
+  if (path.startsWith("/resources/")) {
+    const r = resourcesFor("es").find((x) => x.slug === path.slice("/resources/".length));
+    if (!r) return { ...notFound(canonical, "Recurso no encontrado — Mario Calvo"), lang: "es" };
+    return {
+      ...base,
+      title: `${r.title} — Mario Calvo`,
+      description: clamp(r.subtitle),
+      image: undefined,
+      ogType: "article",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: r.title,
+          description: r.subtitle,
+          inLanguage: "es",
+          url: canonical,
+          author,
+          publisher: author,
+          ...(r.datePublished ? { datePublished: r.datePublished } : {}),
+          ...(r.dateModified ? { dateModified: r.dateModified } : {}),
+          articleSection: r.category,
+          mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+        },
+      ],
+    };
+  }
+
+  const p = projectsFor("es").find((x) => x.slug === path.slice(1));
+  if (!p) return { ...notFound(canonical, "Página no encontrada — Mario Calvo"), lang: "es" };
+  return {
+    ...base,
+    title: `${p.title} — Mario Calvo`,
+    description: clamp(`${p.company}, ${p.year} — ${p.shortDesc}`),
+    image: p.thumb ? `${SITE_URL}${p.thumb}` : undefined,
+    ogType: "article",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: p.title,
+        description: p.shortDesc,
+        inLanguage: "es",
+        url: canonical,
+        creator: author,
+      },
+    ],
+  };
+}
+
+function metaEn(path: string): PageMeta {
   const canonical = `${SITE_URL}${path === "/" ? "" : path}`;
 
   if (path === "/") {
@@ -212,13 +356,19 @@ function notFound(canonical: string, title: string): PageMeta {
 
 /** Every path the prerender should emit, and the sitemap should list. */
 export function allRoutes(): string[] {
-  return [
+  const shared = [
     "/",
     "/info",
     "/resources",
     ...resources.map((r) => `/resources/${r.slug}`),
-    ...audits.map((a) => `/audit/${a.slug}`),
     // /bark is a static page served outside the SPA, so it is not prerendered here.
     ...projects.filter((p) => p.slug !== "bark").map((p) => `/${p.slug}`),
+  ];
+  return [
+    ...shared,
+    ...audits.map((a) => `/audit/${a.slug}`),
+    ...shared.map((p) => localHref(p, "es")),
+    "/es/servicios",
+    "/es/formacion",
   ];
 }

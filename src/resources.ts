@@ -405,7 +405,3 @@ export const resources: Resource[] = [
     ],
   },
 ];
-
-export function getResourceBySlug(slug: string): Resource | undefined {
-  return resources.find((r) => r.slug === slug);
-}

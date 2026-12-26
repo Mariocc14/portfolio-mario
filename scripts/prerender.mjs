@@ -57,6 +57,11 @@ function headFor(meta) {
     `<meta name="twitter:title" content="${esc(meta.title)}">`,
     `<meta name="twitter:description" content="${esc(meta.description)}">`,
   ];
+  for (const a of meta.alternates ?? []) tags.push(`<link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}">`);
+  if (meta.alternates) {
+    const en = meta.alternates.find((a) => a.lang === "en");
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${esc(en.href)}">`);
+  }
   if (meta.image) {
     tags.push(`<meta property="og:image" content="${esc(meta.image)}">`);
     tags.push(`<meta name="twitter:image" content="${esc(meta.image)}">`);
