@@ -87,7 +87,7 @@ export const servicios = {
     },
     {
       q: "¿Quién está detrás?",
-      a: "Mario Calvo, consultor de CRM y automatización. He montado las comunicaciones de Fever para más de 30 millones de usuarios y ahora trabajo en The Knot Worldwide.",
+      a: "Mario Calvo, consultor de CRM y automatización. He diseñado comunicaciones para más de 50 millones de usuarios, en empresas como Fever y Magnific, y ahora trabajo en The Knot Worldwide.",
     },
   ],
   channels: ["Formulario web", "Teléfono", "WhatsApp", "Instagram", "Email", "En persona"],
@@ -130,7 +130,7 @@ export const formacion = {
     { title: "Formación para empresas", body: "Adaptada a las herramientas y a los datos del equipo." },
   ],
   numbers: [
-    { value: "30 M+", label: "usuarios en los programas de CRM de Fever" },
+    { value: "50 M+", label: "usuarios en mis programas de CRM" },
     { value: "40+", label: "mercados" },
     { value: "+18 %", label: "de reactivación de usuarios" },
     { value: "+25 %", label: "de clics en push" },

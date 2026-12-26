@@ -26,6 +26,14 @@ const HEADLINE_WORDS = {
   es: ["Diseño", "sistemas,", "journeys", "y"],
 };
 
+/* Spanish home only: the hero's main button asks who is visiting and each answer opens the page
+   written for them. */
+const VISITORS = [
+  { type: "empresa", href: "/es/servicios", title: "Tengo una empresa", body: "Quiero ordenar mi CRM y responder antes a mis clientes" },
+  { type: "docencia", href: "/es/formacion", title: "Busco un profesor", body: "Para una universidad, una escuela o un curso" },
+  { type: "contratacion", href: "/es/info", title: "Estoy contratando", body: "Quiero conocer tu experiencia" },
+];
+
 /* Reveals any element carrying the `reveal` class as it scrolls into view. Runs again when
    `key` changes, so elements mounted later (the work list behind its button) are picked up. */
 function useScrollReveal(key: unknown) {
@@ -127,6 +135,24 @@ export default function App() {
 
   useScrollReveal(workOpen);
 
+  // The hero swaps its headline for the question. Focus follows the swap both ways, so keyboard
+  // and screen reader users land on what just appeared.
+  const [asking, setAsking] = useState(false);
+  const questionRef = useRef<HTMLHeadingElement>(null);
+  const askRef = useRef<HTMLDivElement>(null);
+  const wasAsking = useRef(false);
+  useEffect(() => {
+    if (asking) questionRef.current?.focus({ preventScroll: true });
+    else if (wasAsking.current) askRef.current?.querySelector("button")?.focus({ preventScroll: true });
+    wasAsking.current = asking;
+    if (!asking) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAsking(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [asking]);
+
   return (
     <div className={styles.page}>
       {/* ============ NAV ============ */}
@@ -206,6 +232,34 @@ export default function App() {
               <span className={`${styles.heroDot} ${styles.heroDotG}`} />
               <span className={styles.heroPlus}>+</span>
             </div>
+            {asking ? (
+            <div className={`${styles.heroBody} ${styles.askBody}`}>
+              <h1 ref={questionRef} tabIndex={-1} className={styles.askTitle}>
+                ¿Qué te trae <em>por aquí?</em>
+              </h1>
+              <ul className={styles.askList}>
+                {VISITORS.map((v) => (
+                  <li key={v.type}>
+                    <a
+                      href={v.href}
+                      className={styles.askOption}
+                      data-analytics-name={`Selector - ${v.title}`}
+                      onClick={() => captureEvent("visitor_type_chosen", { type: v.type })}
+                    >
+                      <span className={styles.askText}>
+                        <strong>{v.title}</strong>
+                        <span>{v.body}</span>
+                      </span>
+                      <span className={styles.askArrow} aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className={styles.askBack} onClick={() => setAsking(false)}>
+                <span aria-hidden="true">←</span> Volver
+              </button>
+            </div>
+            ) : (
             <div className={styles.heroBody}>
               <h1 className={styles.heroHeadline}>
                 {headline.map((word, i) => (
@@ -224,15 +278,16 @@ export default function App() {
                   <em>{t("automation.", "automatización.")}</em>
                 </span>
               </h1>
-              <div className={styles.heroCtas}>
-                {/* The Spanish site sells a service to small companies, so that comes first there. */}
-                <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
-                  {locale === "es" ? (
-                    <a href="/es/servicios">Ver servicios</a>
-                  ) : (
+              <div ref={askRef} className={styles.heroCtas}>
+                {locale === "es" ? (
+                  <GlassButton material="tinted" size="lg" className={styles.heroCtaPrimary} onClick={() => setAsking(true)}>
+                    ¿En qué te ayudo?
+                  </GlassButton>
+                ) : (
+                  <GlassButton asChild material="tinted" size="lg" className={styles.heroCtaPrimary}>
                     <a href="#work" onClick={openWork}>See the work</a>
-                  )}
-                </GlassButton>
+                  </GlassButton>
+                )}
                 <GlassButton asChild size="lg">
                   {locale === "es" ? (
                     <a href="#work" onClick={openWork}>Ver proyectos</a>
@@ -254,6 +309,7 @@ export default function App() {
               </p>
               <span className={styles.heroScroll} aria-hidden="true">↓</span>
             </div>
+            )}
           </div>
         </section>
 

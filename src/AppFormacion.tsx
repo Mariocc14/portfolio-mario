@@ -30,9 +30,8 @@ export default function AppFormacion() {
               CRM, automatización e IA, <em>con casos reales.</em>
             </h1>
             <p className={styles.lede}>
-              Lo que propongo enseñar es lo que hago cada día. He diseñado las comunicaciones de una
-              plataforma con más de 30 millones de usuarios y he lanzado mis propios productos con
-              IA. Quiero llevar esa práctica al aula, online o presencial.
+              Lo que propongo enseñar es lo que hago cada día. He diseñado comunicaciones para más
+              de 50 millones de usuarios y he lanzado mis propios productos con IA. Quiero llevar esa práctica al aula, online o presencial.
             </p>
             <div className={styles.ctas}>
               <a href={MAIL} className={styles.primary} data-analytics-name="Contactar por email - Formación hero">Hablemos de una clase</a>

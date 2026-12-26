@@ -19,7 +19,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f7f5f0;
+  /* Same near-black as the pages: they fade in over it, and a light one flashed on every load. */
+  background: #060606;
 }
 
 html {

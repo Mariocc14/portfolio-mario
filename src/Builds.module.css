@@ -137,13 +137,6 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
 }
-.try {
-  margin: 0;
-  font-family: "Geist Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--tint);
-}
 .link {
   font-size: 0.875rem;
   white-space: nowrap;

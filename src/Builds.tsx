@@ -13,15 +13,13 @@ type Build = {
   what: string;
   // What it shows about the CRM and automation work, the reason it sits in this portfolio.
   angle: string;
-  // One line on what to do in the demo.
-  tryIt: string;
   href: string;
   linkLabel: string;
   Demo: ComponentType;
   tint: string;
   // The product's own app icon, from its repo.
   logo: string;
-  es: { kind: string; what: string; angle: string; tryIt: string; linkLabel?: string };
+  es: { kind: string; what: string; angle: string; linkLabel?: string };
 };
 
 // Each demo is built from the product's own code: see the header of each file in ./builds.
@@ -31,7 +29,6 @@ const BUILDS: Build[] = [
     kind: "AI email builder",
     what: "Paste a brief, get the campaign in your brand, ready for Klaviyo, Braze, Iterable, Salesforce or Brevo.",
     angle: "The CRM workflow as a product: one email, exported in each platform's own syntax.",
-    tryIt: "Switch platforms, watch the tags change.",
     href: "https://www.remite.app/",
     linkLabel: "remite.app",
     Demo: RemiteDemo,
@@ -41,7 +38,6 @@ const BUILDS: Build[] = [
       kind: "Emails con IA",
       what: "Pega un brief y obtén la campaña con tu marca, lista para Klaviyo, Braze, Iterable, Salesforce o Brevo.",
       angle: "El trabajo de CRM hecho producto: un email, exportado con la sintaxis de cada plataforma.",
-      tryIt: "cambia de plataforma y mira cómo cambian las etiquetas.",
     },
   },
   {
@@ -49,7 +45,6 @@ const BUILDS: Build[] = [
     kind: "AI voice assistant",
     what: "Answers every call, books and moves appointments in Google Calendar, and keeps the agenda clean.",
     angle: "Automation end to end: a voice agent calling calendar tools, with a CMS and a client portal.",
-    tryIt: "Call Ana live. Uses your mic.",
     href: "https://web-production-98b02b.up.railway.app/asistente-de-voz",
     linkLabel: "Sprintia's site",
     Demo: SprintiaDemo,
@@ -59,7 +54,6 @@ const BUILDS: Build[] = [
       kind: "Asistente de voz con IA",
       what: "Contesta todas las llamadas, reserva y mueve citas en Google Calendar y mantiene la agenda al día.",
       angle: "Automatización de principio a fin: un agente de voz conectado al calendario, con CMS y portal de cliente.",
-      tryIt: "llama a Ana en directo. Usa tu micrófono.",
       linkLabel: "Web de Sprintia",
     },
   },
@@ -68,7 +62,6 @@ const BUILDS: Build[] = [
     kind: "Habit tracker · iOS, Android",
     what: "Habits, streaks and daily progress, with paths that build routines step by step.",
     angle: "My own lifecycle lab: onboarding, streaks and a Pro paywall I design and measure myself.",
-    tryIt: "Tick a habit, watch the streak move.",
     href: "https://monkway.app",
     linkLabel: "monkway.app",
     Demo: MonkwayDemo,
@@ -78,7 +71,6 @@ const BUILDS: Build[] = [
       kind: "Hábitos · iOS, Android",
       what: "Hábitos, rachas y progreso diario, con caminos que construyen rutinas paso a paso.",
       angle: "Mi propio laboratorio de lifecycle: onboarding, rachas y un plan Pro que diseño y mido yo.",
-      tryIt: "marca un hábito y mira cómo sube la racha.",
     },
   },
   {
@@ -86,7 +78,6 @@ const BUILDS: Build[] = [
     kind: "Food diary · iOS",
     what: "Finds the food photos in your camera roll, groups them by outing and saves the places you love, city by city.",
     angle: "Activation built in: the camera roll writes the first entries, so day one is never empty.",
-    tryIt: "Scroll through the App Store screenshots.",
     href: "https://phoodie.app",
     linkLabel: "phoodie.app",
     Demo: PhoodieShots,
@@ -96,7 +87,6 @@ const BUILDS: Build[] = [
       kind: "Diario de comidas · iOS",
       what: "Encuentra las fotos de comida de tu carrete, las agrupa por salida y guarda los sitios que te gustan, ciudad por ciudad.",
       angle: "La activación viene de serie: el carrete escribe las primeras entradas, así que el primer día nunca está vacío.",
-      tryIt: "desliza por las capturas de la App Store.",
     },
   },
 ];
@@ -136,7 +126,6 @@ export default function Builds() {
               <p className={styles.what}>{b.what}</p>
               <p className={styles.angle}>{b.angle}</p>
               <div className={styles.foot}>
-                <p className={styles.try}>{t("Try it", "Pruébalo")}: {b.tryIt}</p>
                 <a
                   className={styles.link}
                   href={b.href}

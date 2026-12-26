@@ -503,8 +503,85 @@
   margin-top: 2.25rem;
   animation: heroSubIn 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.55s both;
 }
-.heroCtas a { text-decoration: none; font-weight: 500; }
+.heroCtas a { text-decoration: none; }
+.heroCtas a,
+.heroCtas button { font-weight: 500; }
+/* No preflight on this site, so a real <button> would keep the browser's font and border. */
+.heroCtas button { font-family: inherit; border: 0; cursor: pointer; }
 .heroCtaPrimary { background: #8b7bff; color: #fff; }
+
+/* The question that replaces the headline on the Spanish home. No scroll arrow or role line
+   under it, so it needs less room at the bottom and the window keeps its height. */
+.heroBody.askBody { padding-top: 2.75rem; padding-bottom: 2.25rem; }
+@media (max-width: 720px) {
+  .heroBody.askBody { padding-top: 3rem; padding-bottom: 3.5rem; }
+}
+.askTitle {
+  font-family: "Geist", sans-serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: var(--ink);
+  outline: none;
+  animation: heroSubIn 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.askTitle em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.askList {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  max-width: 44rem;
+  border-top: 1px solid var(--line-strong);
+}
+.askList li {
+  border-bottom: 1px solid var(--line-strong);
+  animation: heroSubIn 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.askList li:nth-child(1) { animation-delay: 0.06s; }
+.askList li:nth-child(2) { animation-delay: 0.12s; }
+.askList li:nth-child(3) { animation-delay: 0.18s; }
+.askOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: padding 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.25s;
+}
+.askText { display: flex; flex-direction: column; gap: 0.15rem; }
+.askText strong { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
+.askText span { font-size: 0.95rem; line-height: 1.4; color: var(--ink-2); }
+.askArrow { font-size: 1.25rem; color: var(--accent); transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.askOption:focus-visible,
+.askBack:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (hover: hover) {
+  .askOption:hover { padding-left: 1rem; padding-right: 1rem; background: rgba(var(--accent-rgb), 0.1); }
+  .askOption:hover .askArrow { transform: translateX(4px); }
+  .askBack:hover { color: var(--ink); }
+}
+.askBack {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 0.7rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .askTitle, .askList li { animation: none; }
+  .askOption, .askArrow { transition: none; }
+}
 
 .heroSub {
   position: absolute;
