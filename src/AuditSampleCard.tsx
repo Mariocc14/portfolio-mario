@@ -302,6 +302,9 @@ export default function AuditSampleCard({ sample }: { sample: AuditSample }) {
           {fix.kind === "push"
             ? t("The push that was missing, already built.", "El aviso que faltaba, ya hecho.")
             : t("The email that was missing, already built.", "La respuesta que faltaba, un minuto después.")}
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 10h14M11.5 4.5 17 10l-5.5 5.5" />
+          </svg>
         </p>
       </div>
 

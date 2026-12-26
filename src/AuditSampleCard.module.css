@@ -1,5 +1,5 @@
 /* Hero of the audit pages: what happened to a customer (left) and the message that was missing on
-   a real-looking iPhone (right). Type and hairlines only; the one loud thing is the silence, in
+   a real-looking iPhone (right). A plain timeline; the one loud thing is the silence, in
    coral. Each page sets --audit (its accent) on an ancestor, used inside the phone.
 
    Inside the phone every measure is in iOS points: --u is one point at this screen width
@@ -20,35 +20,86 @@
 
 /* ---------- What happened ---------- */
 .head { font-size: 14px; color: rgba(255, 255, 255, 0.6); }
-.journey { list-style: none; margin: 14px 0 0; padding: 0; }
+/* A vertical timeline: one rail joins the steps, and the wait nobody answered is its longest
+   stretch, dashed and in coral. */
+.journey {
+  --node: 12px;
+  --gap: 24px;
+  --rail: rgba(255, 255, 255, 0.3);
+  --leak: #ff8a7e;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
 .journey li {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 14px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0 0 var(--gap) 30px;
+}
+.journey li:last-child { padding-bottom: 0; }
+/* The node, centred on the first line of the step. */
+.journey li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  box-sizing: border-box;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  background: #fafafa;
+}
+/* The rail down to the next node. */
+.journey li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--node) / 2 - 1px);
+  top: calc(5px + var(--node) + 5px);
+  bottom: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--rail);
+}
+.journey .leak { padding-bottom: 44px; }
+.journey .leak::before { background: none; border: 2px solid var(--leak); }
+.journey .leak:not(:last-child)::after {
+  border-radius: 0;
+  background: repeating-linear-gradient(180deg, var(--leak) 0 5px, transparent 5px 11px);
+}
+/* The customer is gone: a cross ends the line. */
+.journey .lost::before {
+  border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  color: rgba(255, 255, 255, 0.7);
 }
 .stepName { font-size: 16px; line-height: 1.35; letter-spacing: -0.01em; }
 .stepStatus { font-size: 14px; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
 .leakBig {
-  margin: 4px 0 2px;
+  margin: 4px 0 0;
   font-size: 30px;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
-  color: #ff8a7e;
+  color: var(--leak);
 }
-.lost .stepName { color: rgba(255, 255, 255, 0.6); }
+.lost .stepName { color: rgba(255, 255, 255, 0.7); }
+/* Off the timeline: it names what the phone shows, so it points at it. */
 .fixLabel {
-  margin: 0;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 0;
   font-size: 14px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.85);
   text-wrap: balance;
 }
+.fixLabel svg { flex: none; width: 20px; height: 20px; }
 
 /* ---------- The phone ---------- */
 .phone {
@@ -610,4 +661,5 @@
 @media (max-width: 520px) {
   .sc { --pw: min(270px, 74vw); grid-template-columns: 1fr; row-gap: 36px; }
   .phone { justify-self: center; }
+  .fixLabel svg { transform: rotate(90deg); }
 }
