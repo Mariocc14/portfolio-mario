@@ -1,6 +1,6 @@
 # Rima privacy policy
 
-Last updated: December 22, 2026
+Last updated: December 29, 2026
 
 Rima is an app for writing songs with a coach that asks you questions and teaches you technique. You write the lyrics. This policy explains what data the app uses, what for, and what you can do about it.
 
@@ -24,13 +24,15 @@ Your songs (idea, genre, mood, sections and lines), the beats you import from Fi
 
 **Rima Pro.** If you subscribe, Apple handles the payment: we never see your card or payment details. Each time you use the AI coach, the app sends our server the proof of subscription signed by Apple, so the Pro limit applies. We don't store that proof, only a code derived from it with the date and the number of uses, which is deleted automatically after 31 days or when you use "Delete account and data".
 
+**Usage data.** Only if you give us permission, and to learn what works and improve the app, we anonymously count when it is opened, whether a song is created, whether the AI coach is used or its limit is reached, whether the Rima Pro screen is viewed, and whether a trial or subscription is started. Each record carries a random number created only for this, the language, the app version and the iOS version. It never includes your lyrics, your ideas, your name or your email, and we don't link it to your account. PostHog receives it in the European Union, and we don't store your IP address or location. You can withdraw permission at any time in Profile → "Share usage data". If you use "Delete account and data", that number is deleted from your iPhone.
+
 **YouTube beats.** If you add a beat with a YouTube link, the app asks YouTube for the video title and plays it in YouTube's official player. In that case YouTube (Google) receives your request just as when you watch a video, and Google's privacy policy applies.
 
 **Reminders.** Writing reminders are local notifications: they are scheduled on your iPhone and don't go through any server.
 
 ## What we don't do
 
-Rima has no ads, doesn't sell data, doesn't use analytics or cross-app tracking, and doesn't ask for your location. We only know your email if you sign in with Apple and choose to share it.
+Rima has no ads, doesn't sell data, doesn't track you across apps, and doesn't ask for your location. We only know your email if you sign in with Apple and choose to share it.
 
 ## Who helps us provide the service
 
@@ -41,7 +43,7 @@ Rima has no ads, doesn't sell data, doesn't use analytics or cross-app tracking,
 - **Brevo**, which sends the sign-in link for the web by email.
 - **Paddle**, which sells Rima Pro on the web as Merchant of Record: it receives your email, your country and your payment details (we never see your card) and keeps invoices for as long as the law requires.
 - **Vercel**, which serves the website.
-- **PostHog**, which counts website use anonymously.
+- **PostHog**, which counts app and website use anonymously.
 
 ## Rima in the browser
 
@@ -55,7 +57,7 @@ If you subscribe to Rima Pro on the web, we store Paddle's customer and subscrip
 
 ## Legal basis
 
-Your lyrics are sent to the AI coach only with your consent, which you can withdraw in Profile. We use the rest of your data to provide the service you ask for when using the app (beats, Rima Pro and, if you sign in, your account and cloud backup) and, for the usage limit, on the basis of our legitimate interest in preventing abuse and keeping the service running.
+Sending your lyrics to the AI coach and the app's anonymous usage data both depend on your consent, which you can withdraw in Profile. We use the rest of your data to provide the service you ask for when using the app (beats, Rima Pro and, if you sign in, your account and cloud backup) and, for the usage limit, on the basis of our legitimate interest in preventing abuse and keeping the service running.
 
 ## Your rights
 
