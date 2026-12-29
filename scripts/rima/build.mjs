@@ -5,6 +5,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { APP_STORE_URL, MAIL, en, es } from "./copy.mjs";
+import { createFinder } from "./finder.src.js";
+import * as R from "./rimas.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url)), out = join(here, "../../public/rima");
 const SITE = "https://www.marioclv.com";
@@ -26,7 +28,7 @@ const { analyse } = await import(join(out, "engine.js"));
 const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap";
 const star = '<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5c.7 5 3.5 7.8 8.5 8.5-5 .7-7.8 3.5-8.5 8.5-.7-5-3.5-7.8-8.5-8.5 5-.7 7.8-3.5 8.5-8.5z"/></svg>';
 
-function head(c, { title, desc, path, alt, ld = [], type = "website" }) {
+function head(c, { title, desc, path, alt, ld = [], type = "website", extra = "" }) {
   const [esPath, enPath] = c.lang === "es" ? [path, alt] : [alt, path];
   return `<!doctype html>
 <html lang="${c.lang}">
@@ -36,10 +38,10 @@ function head(c, { title, desc, path, alt, ld = [], type = "website" }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
-<link rel="alternate" hreflang="es" href="${SITE}${esPath}">
+${alt ? `<link rel="alternate" hreflang="es" href="${SITE}${esPath}">
 <link rel="alternate" hreflang="en" href="${SITE}${enPath}">
 <link rel="alternate" hreflang="x-default" href="${SITE}${enPath}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+` : ""}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${type}">
@@ -54,7 +56,7 @@ function head(c, { title, desc, path, alt, ld = [], type = "website" }) {
 <link rel="icon" href="/rima/icon-64.png" type="image/png"><link rel="apple-touch-icon" href="/rima/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<style>${css}</style>
+<style>${css}${extra}</style>
 ${ld.map((x) => `<script type="application/ld+json">${json({ "@context": "https://schema.org", ...x })}</script>`).join("\n")}
 </head>`;
 }
@@ -114,7 +116,7 @@ ${header(c, c.other, true)}
 </div></section>
 
 <section class="find wrap" id="${c.rhymesId}-tool"><span id="${c.rhymesId === "rhymes" ? "find" : c.rhymesId}" hidden></span>
-<div><h2>${c.findH}</h2><p>${c.findP}</p></div>
+<div><h2>${c.findH}</h2><p>${c.findP}</p>${c.findMore ? `<p><a href="${c.findMore[1]}">${c.findMore[0]}</a></p>` : ""}</div>
 <div><input class="word" id="word" aria-label="${c.findLabel}" value="${c.findWord}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30">
 <div class="res"><span class="bub" id="key" hidden></span><span class="small" id="count" role="status"></span></div><div id="found"></div></div>
 </section>
@@ -143,7 +145,47 @@ const md = (t) => t.trim().split(/\n{2,}/).map((b) => {
 }).join("\n");
 const doc = (c, o, body) => `${head(c, { ...o, type: "article" })}\n<body>\n${header(c, o.alt, false)}\n<main class="doc">\n${body}\n</main>\n${footer(c)}\n</body></html>`;
 
-const pages = [];
+/* Buscador de rimas: página propia, solo en español. Los resultados de la palabra inicial van ya en el HTML. */
+const words = await read("words-es.txt"), finderJs = await read("finder.src.js");
+await writeFile(join(out, "words-es.txt"), words);
+await writeFile(join(out, "finder.js"), finderJs);
+const rimasJs = (await read("rimas.src.js")).replace('"/rima/finder.js"', `"/rima/finder.js?v=${v(finderJs)}"`);
+await writeFile(join(out, "rimas.js"), rimasJs);
+const rimasCss = (await read("rimas.css")).replace(/\n+/g, "\n");
+function rimas(c) {
+  const r = createFinder(words.trim().split("\n"))(R.START), url = SITE + R.PATH;
+  const chip = (w) => `<button type="button" class="chip" data-word="${esc(w)}">${esc(w)}</button>`;
+  const group = (n, ws) => `<section class="grp"><h2 class="rh">${n} (${ws.length})</h2><div class="chips">${ws.slice(0, 40).map((w) => `<span class="chip" style="display:inline-flex;align-items:center">${esc(w)}</span>`).join("")}</div></section>`;
+  const ld = [
+    { "@type": "WebApplication", name: R.h1, url, description: R.desc, applicationCategory: "MusicApplication", operatingSystem: "Web", inLanguage: "es", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, author: { "@type": "Person", name: "Mario Calvo", url: SITE } },
+    { "@type": "BreadcrumbList", itemListElement: [["Rima", SITE + c.path], [R.h1, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+    { "@type": "FAQPage", mainEntity: R.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ];
+  return `${head(c, { title: R.title, desc: R.desc, path: R.PATH, ld, extra: rimasCss })}
+<body data-words="/rima/words-es.txt?v=${v(words)}">
+<a class="skip" href="#word">Ir al buscador</a>
+<header class="wrap"><a class="mark" href="${c.path}" aria-label="Rima">rima</a><nav><a href="${c.path}#${c.write}">Escribir una letra</a><a href="${c.path}#app">La app</a></nav></header>
+<main>
+<section class="tool wrap" id="tool">
+<h1>${R.h1}</h1><p class="intro">${R.lead}</p>
+<form id="search" role="search"><input class="word" id="word" aria-label="Palabra o verso" value="${R.START}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="80"></form>
+<div class="row2 sizes" role="group" aria-label="Sílabas de la rima"><span class="small">Sílabas</span>${[["Todas", 0], ["1", 1], ["2", 2], ["3", 3], ["4 o más", 4]].map(([t, n]) => `<button type="button" class="pill" data-size="${n}" aria-pressed="${n === 0}">${t}</button>`).join("")}</div>
+<div class="res"><span class="bub" id="key">-${r.ending}</span><span class="small" id="count" role="status">Rimas con «${r.word}», de ${r.syllables} sílabas</span></div>
+<div id="found">${group("Consonantes", r.full)}${group("Asonantes", r.vowels)}</div>
+<div class="row2" style="margin-top:44px"><span class="small">Muy buscadas</span>${R.popular.map(chip).join("")}</div>
+</section>
+<section class="part wrap"><h2>Rimas según tu canción</h2><div class="items">${R.styles.map(([t, p, ws]) => `<div><h3>${t}</h3><p>${p}</p><div class="chips">${ws.map(chip).join("")}</div></div>`).join("")}</div></section>
+<section class="part wrap"><h2>Cómo encontrar una rima que no suene forzada</h2><div class="items">${R.tips.map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join("")}</div></section>
+<section class="part join wrap"><h2>¿Ya tienes la rima? Escribe el verso</h2><div><p>En Rima escribes la letra completa: cuenta las sílabas, marca qué rima con qué y te hace preguntas cuando te atascas.</p><div class="cta"><a class="btn" data-cta="write_rimas" href="${c.path}#${c.write}">Escribir ahora</a>${store(c, "rimas")}</div></div></section>
+<section class="part faq wrap"><h2>${c.faqH}</h2><div>${R.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>
+<p class="credit wrap small">Lista de palabras adaptada de <a href="https://github.com/hermitdave/FrequencyWords" rel="noopener">FrequencyWords</a>, de Hermit Dave, con datos de OpenSubtitles (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license noopener">CC BY-SA 4.0</a>). <a href="/rima/words-es.txt">Descargar nuestra versión</a>, con la misma licencia.</p>
+</main>
+${footer(c)}
+<script type="module" src="/rima/rimas.js?v=${v(rimasJs)}"></script>
+</body></html>`;
+}
+
+const pages = [[R.PATH, rimas(es)]];
 for (const [c, o] of [[es, en], [en, es]]) {
   pages.push([c.path, landing(c)]);
   pages.push([c.support[1], doc(c, { title: c.supportTitle, desc: c.supportDesc, path: c.support[1], alt: o.support[1] }, c.supportHtml)]);

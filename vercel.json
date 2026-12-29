@@ -33,6 +33,10 @@
       "destination": "/rima/en/index.html"
     },
     {
+      "source": "/rima/rimas",
+      "destination": "/rima/rimas/index.html"
+    },
+    {
       "source": "/rima/soporte",
       "destination": "/rima/soporte/index.html"
     },

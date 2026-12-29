@@ -18,7 +18,7 @@ export const es = {
   underApp: "En la app, el coach lee tu letra y te pregunta por ella.",
   bigH: "El coach no te escribe la canción. Te pregunta lo que aún no has contado.",
   bigBtn: "Otra pregunta", bigP: "Contesta con una línea y ya tienes por dónde tirar.",
-  findH: "Busca con qué rima", findP: "Escribe una palabra. Primero salen las rimas consonantes, que suenan igual hasta el final, y después las asonantes, que solo comparten las vocales.", findLabel: "Palabra", findWord: "canción",
+  findH: "Busca con qué rima", findP: "Escribe una palabra. Primero salen las rimas consonantes, que suenan igual hasta el final, y después las asonantes, que solo comparten las vocales.", findLabel: "Palabra", findMore: ["Abrir el buscador de rimas completo", "/rima/rimas"], findWord: "canción",
   appH: "En el iPhone, la canción entera", appP: "La web es una muestra. La app guarda todas tus canciones y va contigo donde se te ocurra la línea.",
   feats: [
     ["Pide una línea", "Si te atascas, la IA te propone una que sigue tu historia y rima con lo anterior. La usas, la cambias o la tiras."],
