@@ -24,7 +24,7 @@ export function sound(raw) {
     if (joined) nuclei.at(-1)[1] = i + 1; else nuclei.push([i, i + 1]);
   }
   if (!nuclei.length) return null;
-  let k = nuclei.findIndex(([x, y]) => [...p.slice(x, y)].some(tilde));
+  let k = word.length > 5 && word.endsWith("mente") ? -1 : nuclei.findIndex(([x, y]) => [...p.slice(x, y)].some(tilde));
   if (k < 0) k = /[aeiouns]$/.test(word) && nuclei.length > 1 ? nuclei.length - 2 : nuclei.length - 1;
   // Vocal que manda en cada sílaba: la que lleva tilde, la fuerte o la última. En «muy», la u.
   const peak = ([x, y]) => {

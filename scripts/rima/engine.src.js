@@ -14,18 +14,29 @@ const PLAIN = { á: "a", é: "e", í: "i", ó: "o", ú: "u", ü: "u" }, TILDE = 
 const wordsES = (line) =>
   line.normalize("NFC").toLowerCase().replace(/[^a-záéíóúüñ\s]/g, "").split(/\s+/).filter(Boolean);
 
+/* Un núcleo por sílaba. Se separan dos fuertes (pa-se-o) o una débil con tilde y una fuerte (frí-o). */
+function nuclei(c) {
+  const out = [];
+  c.forEach((b, i) => {
+    if (!V.has(b)) return;
+    const a = c[i - 1], last = out.at(-1);
+    const hiatus = a === b || (STRONG.has(a) && STRONG.has(b)) || (WEAKT.has(a) && STRONG.has(b)) || (STRONG.has(a) && WEAKT.has(b));
+    if (last && last[1] === i && !hiatus) last[1] = i + 1; else out.push([i, i + 1]);
+  });
+  return out;
+}
+
+/* Vocal que manda en la sílaba: la que lleva tilde, la fuerte o, entre dos débiles, la segunda. */
+function peak([x, y], c) {
+  for (const set of [ACC, STRONG]) for (let i = x; i < y; i++) if (set.has(c[i])) return i;
+  return y - 1;
+}
+
 function syllablesES(line) {
   const ws = wordsES(line);
   let n = 0;
   ws.forEach((w, k) => {
-    let c = 0, prev = "";
-    for (const ch of w) {
-      if (V.has(ch)) {
-        if (!V.has(prev) || (STRONG.has(prev) && STRONG.has(ch)) || WEAKT.has(ch) || WEAKT.has(prev)) c++;
-      }
-      prev = ch;
-    }
-    if (w === "y") c = 1;
+    const c = w === "y" ? 1 : nuclei([...w]).length;
     n += c;
     const next = ws[k + 1];
     if (next && (V.has(w.at(-1)) || w === "y") && (V.has(next[0]) || (next[0] === "h" && next.length > 1 && V.has(next[1])))) n--;
@@ -37,26 +48,16 @@ function rhymeES(line) {
   const none = { key: "?", label: "—" };
   const w = wordsES(line).at(-1);
   if (!w) return none;
-  const c = [...w];
-  let pos = c.findLastIndex((x) => ACC.has(x));
-  if (pos < 0) {
-    const groups = [];
-    for (let i = 0; i < c.length; ) {
-      if (!V.has(c[i])) { i++; continue; }
-      let j = i;
-      while (j < c.length && V.has(c[j])) j++;
-      groups.push([i, j]);
-      i = j;
-    }
-    if (!groups.length) return none;
-    const [a, b] = "aeiouns".includes(c.at(-1)) && groups.length > 1 ? groups.at(-2) : groups.at(-1);
-    pos = b - 1;
-    for (let k = a; k < b; k++) if (STRONG.has(c[k])) pos = k;
-  }
-  const v = PLAIN[c[pos]] ?? c[pos], rest = c.slice(pos + 1);
-  const end = [v, ...rest].map((x) => PLAIN[x] ?? x).join("");
-  const f = rest.filter((x) => V.has(x)).map((x) => PLAIN[x] ?? x).at(-1);
-  return f ? { key: `${v}-${f}`, label: `${TILDE[v] ?? v}-${f}`, end } : { key: v, label: `-${TILDE[v] ?? v}${rest.join("")}`, end };
+  const c = [...w], syl = nuclei(c), last = syl.length - 1;
+  if (last < 0) return none;
+  // Los adverbios en -mente llevan la tilde del adjetivo, pero riman por «mente».
+  let k = c.length > 5 && w.endsWith("mente") ? -1 : syl.findLastIndex(([x, y]) => c.slice(x, y).some((ch) => ACC.has(ch)));
+  if (k < 0) k = "aeiouns".includes(c.at(-1)) && last > 0 ? last - 1 : last;
+  const plain = (x) => PLAIN[x] ?? x, pos = peak(syl[k], c), v = plain(c[pos]);
+  const end = c.slice(pos).map(plain).join("");
+  if (k === last) return { key: v, label: `-${TILDE[v] ?? v}${c.slice(pos + 1).join("")}`, end };
+  const f = plain(c[peak(syl[last], c)]);
+  return { key: `${v}-${f}`, label: `${TILDE[v] ?? v}-${f}`, end };
 }
 
 /* ---------- Inglés ---------- */

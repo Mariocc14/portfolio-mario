@@ -37,3 +37,4 @@ test("filtra por sílabas; 4 significa cuatro o más", () => {
   assert.deepEqual(f("vida", 3).full, ["comida", "herida"]);
   assert.deepEqual(f("vida", 4).full, ["despedida"]);
 });
+test("los adverbios en -mente riman por «mente»", () => { for (const w of ["rápidamente", "fácilmente", "lentamente"]) assert.equal(s(w)[1], "ente", w); });

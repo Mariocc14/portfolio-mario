@@ -1,4 +1,4 @@
-import { analyse, detect, lastWord, rhyme, suggest } from "/rima/engine.js?v=7ee147a0";
+import { analyse, detect, lastWord, rhyme, suggest } from "/rima/engine.js?v=069c24be";
 
 const T = JSON.parse(document.getElementById("t").textContent);
 const $ = (s, r = document) => r.querySelector(s);
@@ -8,8 +8,10 @@ const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 
 /* Medición anónima: visitas y qué botones se usan. Nunca se envía nada de lo que se escribe. */
 const id = crypto.randomUUID?.() ?? String(Math.random());
+/* Abrir cualquier página con ?no-contar deja de contar las visitas de ese navegador. */
+const uncounted = (() => { try { if (new URLSearchParams(location.search).has("no-contar")) localStorage.setItem("rima-no-contar", "1"); return localStorage.getItem("rima-no-contar") === "1"; } catch { return false; } })();
 function track(event, props = {}) {
-  if (!/marioclv\.com$/.test(location.hostname)) return;
+  if (uncounted || !/marioclv\.com$/.test(location.hostname)) return;
   fetch("https://eu.i.posthog.com/i/v0/e/", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({
     api_key: "phc_QPwTqqZbVEIwjiRz7bRvM2W8PXmBEgyjpIjHLq0zJQH", event, distinct_id: id,
     properties: { $process_person_profile: false, site: "rima", lang: T.lang, $current_url: location.origin + location.pathname, $pathname: location.pathname, $host: location.hostname, $referrer: document.referrer || "$direct", utm_source: new URLSearchParams(location.search).get("utm_source"), ...props } }) }).catch(() => {});
